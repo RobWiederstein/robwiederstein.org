@@ -18,6 +18,8 @@ website:
     right:
       - text: Posts
         href: posts.qmd
+      - text: Projects
+        href: projects.qmd
       - text: Recipes
         href: https://recipes.robwiederstein.org
       - about.qmd
