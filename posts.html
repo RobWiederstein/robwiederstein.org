@@ -8,7 +8,7 @@
 
 <meta name="description" content="Every post on coding, data analysis in R, and public policy, newest first.">
 
-<title>All Posts – Rob Wiederstein</title>
+<title>Posts – Rob Wiederstein</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,10 +76,10 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-project','listing-website','listing-format','listing-engines','listing-language','listing-draft-mode','listing-author','listing-freeze','listing-title-block-banner','listing-title','listing-date','listing-description','listing-categories','listing-image','listing-open-graph','listing-image-alt','listing-resources','listing-engine','listing-path','listing-outputHref','listing-date-modified','listing-filename','listing-file-modified','listing-reading-time','listing-word-count',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
-      page: 25,
+      valueNames: ['listing-image','listing-date','listing-title','listing-description','listing-categories','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      page: 10,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-draft-mode","listing-author","listing-freeze","listing-title-block-banner","listing-title","listing-date","listing-description","listing-categories","listing-image","listing-open-graph","listing-image-alt","listing-resources","listing-engine","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -96,15 +96,19 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="All Posts – Rob Wiederstein">
+<link rel="alternate" type="application/rss+xml" title="Rob Wiederstein" href="posts.xml" data-external="1"><meta property="og:title" content="Posts – Rob Wiederstein">
 <meta property="og:description" content="Every post on coding, data analysis in R, and public policy, newest first.">
+<meta property="og:image" content="https://www.robwiederstein.org/posts/2026-12-15-good-enough-ai/thumb.webp">
 <meta property="og:site_name" content="Rob Wiederstein">
-<meta name="twitter:title" content="All Posts – Rob Wiederstein">
+<meta property="og:image:alt" content="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI">
+<meta name="twitter:title" content="Posts – Rob Wiederstein">
 <meta name="twitter:description" content="Every post on coding, data analysis in R, and public policy, newest first.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.robwiederstein.org/posts/2026-12-15-good-enough-ai/thumb.webp">
+<meta name="twitter:image:alt" content="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -332,15 +336,14 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(63)</span></div><div class="category" data-category="YWk=">ai <span class="quarto-category-count">(5)</span></div><div class="category" data-category="YmlvbG9neQ==">biology <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmxvZ2Rvd24=">blogdown <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZHBseXI=">dplyr <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RFQ=">DT <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZWR1Y2F0aW9u">education <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZXBvY2gtYWk=">epoch-ai <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmxleGRhc2hib2FyZA==">flexdashboard <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Zm9yZWNhc3Q=">forecast <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2dhbmltYXRl">gganimate <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2dwbG90Mg==">ggplot2 <span class="quarto-category-count">(5)</span></div><div class="category" data-category="Z2ltcA==">gimp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z28=">go <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Z29sZW0=">golem <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aGFyZHdhcmU=">hardware <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aGVhbHRo">health <span class="quarto-category-count">(2)</span></div><div class="category" data-category="aHRtbHdpZGdldA==">htmlwidget <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aHVnbw==">hugo <span class="quarto-category-count">(4)</span></div><div class="category" data-category="aHVnby10aGVtZQ==">hugo-theme <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aWdyYXBo">igraph <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW1taWdyYXRpb24=">immigration <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bGVhZmxldA==">leaflet <span class="quarto-category-count">(8)</span></div><div class="category" data-category="bGlzdA==">list <span class="quarto-category-count">(6)</span></div><div class="category" data-category="bGxt">llm <span class="quarto-category-count">(5)</span></div><div class="category" data-category="bWFncml0dHI=">magrittr <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFwcw==">maps <span class="quarto-category-count">(3)</span></div><div class="category" data-category="bW9kZWwtc2VsZWN0aW9u">model-selection <span class="quarto-category-count">(3)</span></div><div class="category" data-category="b2xsYW1h">ollama <span class="quarto-category-count">(1)</span></div><div class="category" data-category="b3BlbnJvdXRlcg==">openrouter <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cGxvdGx5">plotly <span class="quarto-category-count">(2)</span></div><div class="category" data-category="cHJvZHVjdGl2aXR5">productivity <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHVycnI=">purrr <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cWdpcw==">qgis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(52)</span></div><div class="category" data-category="cmVhZHhs">readxl <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmlv">rio <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cnZlc3Q=">rvest <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2Y=">sf <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c2hpbnk=">shiny <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c2lnbWFqcw==">sigmajs <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c3RyaW5ncg==">stringr <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGliYmxl">tibble <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGlkeXI=">tidyr <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dGlkeXRleHQ=">tidytext <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dHJlbGxpc2NvcGU=">trelliscope <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHM=">ts <span class="quarto-category-count">(2)</span></div><div class="category" data-category="d29yZGNsb3Vk">wordcloud <span class="quarto-category-count">(1)</span></div><div class="category" data-category="eGxtMg==">xlm2 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="eG1s">xml <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Wm90ZXJv">Zotero <span class="quarto-category-count">(1)</span></div></div></div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">All Posts</h1>
+<h1 class="title">Posts</h1>
 </div>
 
 <div>
@@ -366,227 +369,2070 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-listing quarto-listing-container-custom" id="listing-listing">
-<div class="archive">
-<h2>
-2026
-</h2>
-<ul>
-<li data-index="0" data-categories="YWklMkNsbG0lMkNwcm9kdWN0aXZpdHklMkNlcG9jaC1haQ==" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634711" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4369">
-<a href="./posts/2026-12-15-good-enough-ai/index.html">Part 5: Good enough AI</a><span class="date">12-15</span>
-</li>
-<li data-index="1" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24lMkNvcGVucm91dGVy" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634709" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3511">
-<a href="./posts/2026-12-15-dynamic-selection-of-ai-models/index.html">Part 4: Dynamic selection of AI models</a><span class="date">12-15</span>
-</li>
-<li data-index="2" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24lMkNvcGVucm91dGVy" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634712" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3791">
-<a href="./posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/index.html">Part 3: The Pareto frontier in AI model selection</a><span class="date">12-15</span>
-</li>
-<li data-index="3" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24=" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634708" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3509">
-<a href="./posts/2026-12-15-being-thrifty-in-ai-model-selection/index.html">Part 2: Being thrifty in AI model selection</a><span class="date">12-15</span>
-</li>
-<li data-index="4" data-categories="YWklMkNsbG0lMkNvcGVucm91dGVyJTJDb2xsYW1h" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634707" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3950">
-<a href="./posts/2026-12-15-an-opinionated-ai-stack/index.html">Part 1: An opinionated AI stack</a><span class="date">12-15</span>
-</li>
-</ul>
-<h2>
-2025
-</h2>
-<ul>
-<li data-index="5" data-categories="aGFyZHdhcmU=" data-listing-date-sort="1751155200000" data-listing-file-modified-sort="1797515634704" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2742">
-<a href="./posts/2025-06-29-the-amd-epyc-chips-for-home-servers/index.html">The AMD EPYC Chips for Home Servers</a><span class="date">06-29</span>
-</li>
-</ul>
-<h2>
-2024
-</h2>
-<ul>
-<li data-index="6" data-categories="UiUyQ3NmJTJDZ2dwbG90Mg==" data-listing-date-sort="1733356800000" data-listing-file-modified-sort="1797515634702" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2355">
-<a href="./posts/2024-12-05-map-of-central-america/index.html">Map of Central America</a><span class="date">12-05</span>
-</li>
-<li data-index="7" data-categories="UiUyQ3NmJTJDZ2dwbG90Mg==" data-listing-date-sort="1730851200000" data-listing-file-modified-sort="1797515634701" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3752">
-<a href="./posts/2024-11-06-ggplot2-map-of-amelia-earhart-s-last-flight/index.html">ggplot2 Map of Amelia Earhart’s Last Flight</a><span class="date">11-06</span>
-</li>
-<li data-index="8" data-categories="ZHBseXI=" data-listing-date-sort="1728345600000" data-listing-file-modified-sort="1797515634699" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3496">
-<a href="./posts/2024-10-08-monthly-percentage-change-in-prod/index.html">Monthly Percentage Change in Production with Dplyr</a><span class="date">10-08</span>
-</li>
-<li data-index="9" data-categories="UiUyQ2ZvcmVjYXN0" data-listing-date-sort="1728086400000" data-listing-file-modified-sort="1797521257251" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2729">
-<a href="./posts/2024-10-05-forecasting-u-s-high-school-football-participation/index.html">Forecasting U.S. High School Football Participation</a><span class="date">10-05</span>
-</li>
-<li data-index="10" data-categories="UiUyQ21hcHM=" data-listing-date-sort="1726963200000" data-listing-file-modified-sort="1797515634697" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3949">
-<a href="./posts/2024-09-22-u-s-high-school-football-participation-rates/index.html">U.S. High School Football Participation Rates</a><span class="date">09-22</span>
-</li>
-<li data-index="11" data-categories="cWdpcyUyQ2dpbXAlMkNtYXBz" data-listing-date-sort="1726444800000" data-listing-file-modified-sort="1797515634696" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3121">
-<a href="./posts/2024-09-16-color-palette-selection-from-historic-maps/index.html">Color Palette Selection from Historic Maps</a><span class="date">09-16</span>
-</li>
-</ul>
-<h2>
-2023
-</h2>
-<ul>
-<li data-index="12" data-categories="UiUyQ3Rz" data-listing-date-sort="1674000000000" data-listing-file-modified-sort="1797536554898" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1119" data-listing-word-count-sort="223787">
-<a href="./posts/2023-01-18-predicting-building-energy-usage/index.html">Predicting Building Energy Usage</a><span class="date">01-18</span>
-</li>
-<li data-index="13" data-categories="UiUyQ3Rz" data-listing-date-sort="1673395200000" data-listing-file-modified-sort="1797515634685" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3737">
-<a href="./posts/2023-01-11-building-energy-usage-exploratory-data-analysis/index.html">Building Energy Usage Exploratory Data Analysis</a><span class="date">01-11</span>
-</li>
-</ul>
-<h2>
-2022
-</h2>
-<ul>
-<li data-index="14" data-categories="Ug==" data-listing-date-sort="1670457600000" data-listing-file-modified-sort="1797515634684" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2797">
-<a href="./posts/2022-12-08-package-management-in-r/index.html">Package Management in R</a><span class="date">12-08</span>
-</li>
-<li data-index="15" data-categories="UiUyQ3RyZWxsaXNjb3Bl" data-listing-date-sort="1666396800000" data-listing-file-modified-sort="1797515634683" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2151">
-<a href="./posts/2022-10-22-embedding-a-trelliscope-widget-in-github-pages/index.html">Embedding a Trelliscope Widget in GitHub Pages</a><span class="date">10-22</span>
-</li>
-<li data-index="16" data-categories="Ug==" data-listing-date-sort="1666310400000" data-listing-file-modified-sort="1797515634682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2940">
-<a href="./posts/2022-10-21-great-hack-for-documenting-r-package-data/index.html">Great Hack for Documenting R Package Data</a><span class="date">10-21</span>
-</li>
-<li data-index="17" data-categories="UiUyQ3RpZHl0ZXh0" data-listing-date-sort="1666137600000" data-listing-file-modified-sort="1797515634681" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2741">
-<a href="./posts/2022-10-19-multilingual-letter-frequency-in-literature/index.html">Multilingual Letter Frequency in Literature</a><span class="date">10-19</span>
-</li>
-<li data-index="18" data-categories="UiUyQ1pvdGVybw==" data-listing-date-sort="1662768000000" data-listing-file-modified-sort="1797515634680" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2109">
-<a href="./posts/2022-09-10-a-zotero-and-rmarkdown-workflow/index.html">A Zotero and Rmarkdown Workflow</a><span class="date">09-10</span>
-</li>
-<li data-index="19" data-categories="UiUyQ3NmJTJDbGVhZmxldA==" data-listing-date-sort="1662249600000" data-listing-file-modified-sort="1797515634679" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2146">
-<a href="./posts/2022-09-04-alexandria-population-by-block/index.html">Alexandria Population by Block</a><span class="date">09-04</span>
-</li>
-<li data-index="20" data-categories="" data-listing-date-sort="1661644800000" data-listing-file-modified-sort="1797515634677" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2366">
-<a href="./posts/2022-08-28-a-zotero-tutorial-for-beginners/index.html">A Zotero Tutorial for Beginners</a><span class="date">08-28</span>
-</li>
-<li data-index="21" data-categories="UiUyQ2xlYWZsZXQ=" data-listing-date-sort="1661558400000" data-listing-file-modified-sort="1797515634676" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2669">
-<a href="./posts/2022-08-27-choropleth-map-of-job-change-by-county/index.html">Choropleth Map of Job Change by County</a><span class="date">08-27</span>
-</li>
-<li data-index="22" data-categories="UiUyQ2dncGxvdDI=" data-listing-date-sort="1659225600000" data-listing-file-modified-sort="1797515634675" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2903">
-<a href="./posts/2022-07-31-using-color-in-r-plots/index.html">Using Color in R Plots</a><span class="date">07-31</span>
-</li>
-<li data-index="23" data-categories="Ug==" data-listing-date-sort="1658880000000" data-listing-file-modified-sort="1797515634674" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3426">
-<a href="./posts/2022-07-27-laser-incidents-on-u-s-airplanes/index.html">Laser Incidents on U.S. Aircraft</a><span class="date">07-27</span>
-</li>
-<li data-index="24" data-categories="UiUyQ3RpZHl0ZXh0JTJDaWdyYXBo" data-listing-date-sort="1651017600000" data-listing-file-modified-sort="1797515634673" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="126" data-listing-word-count-sort="25104">
-<a href="./posts/2022-04-27-tidy-tuesday-hidden-gems/index.html">Tidy Tuesday Hidden Gems</a><span class="date">04-27</span>
-</li>
-<li data-index="25" data-categories="UiUyQ3htbCUyQ2xpc3QlMkNwdXJyciUyQ3RpZHly" data-listing-date-sort="1650844800000" data-listing-file-modified-sort="1797515634671" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3530">
-<a href="./posts/2022-04-25-rectangling-irs-990s-part-06/index.html">Rectangling IRS 990s-Part-06</a><span class="date">04-25</span>
-</li>
-<li data-index="26" data-categories="UiUyQ2xpc3QlMkNwdXJyciUyQ3RpZHly" data-listing-date-sort="1649980800000" data-listing-file-modified-sort="1797515634670" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="40" data-listing-word-count-sort="7892">
-<a href="./posts/2022-04-15-rectangling-part-05/index.html">Rectangling-Part-05</a><span class="date">04-15</span>
-</li>
-<li data-index="27" data-categories="Ug==" data-listing-date-sort="1649980800000" data-listing-file-modified-sort="1797515634669" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2568">
-<a href="./posts/2022-04-15-list-inspection-part-04/index.html">List Inspection-Part-04</a><span class="date">04-15</span>
-</li>
-<li data-index="28" data-categories="UiUyQ3RpYmJsZSUyQ2xpc3Q=" data-listing-date-sort="1649808000000" data-listing-file-modified-sort="1797515634667" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4554">
-<a href="./posts/2022-04-13-list-into-tibble-part-03/index.html">List into Tibble-Part-03</a><span class="date">04-13</span>
-</li>
-<li data-index="29" data-categories="UiUyQ3B1cnJyJTJDbGlzdA==" data-listing-date-sort="1649721600000" data-listing-file-modified-sort="1797515634666" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3450">
-<a href="./posts/2022-04-12-list-iteration-part-02/index.html">List Iteration-Part-02</a><span class="date">04-12</span>
-</li>
-<li data-index="30" data-categories="UiUyQ2xpc3Q=" data-listing-date-sort="1649635200000" data-listing-file-modified-sort="1797515634665" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2774">
-<a href="./posts/2022-04-11-list-basics-part-01/index.html">List Basics-Part-01</a><span class="date">04-11</span>
-</li>
-<li data-index="31" data-categories="UiUyQ2xlYWZsZXQlMkNEVA==" data-listing-date-sort="1648944000000" data-listing-file-modified-sort="1797515634664" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3278">
-<a href="./posts/2022-04-03-indiana-school-enrollments-2006-to-2022/index.html">Indiana School Enrollments 2006 to 2022</a><span class="date">04-03</span>
-</li>
-<li data-index="32" data-categories="UiUyQ3NmJTJDbGVhZmxldA==" data-listing-date-sort="1648425600000" data-listing-file-modified-sort="1797515634663" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3787">
-<a href="./posts/2022-03-28-simple-features-tutorial-in-r-number-2/index.html">Simple Features Tutorial in R</a><span class="date">03-28</span>
-</li>
-<li data-index="33" data-categories="Ug==" data-listing-date-sort="1646006400000" data-listing-file-modified-sort="1797515634661" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2920">
-<a href="./posts/2022-03-09-styling-r-code-for-better-development/index.html">Styling R Code for Better Development</a><span class="date">02-28</span>
-</li>
-<li data-index="34" data-categories="UiUyQ3JlYWR4bCUyQ3Jpbw==" data-listing-date-sort="1642636800000" data-listing-file-modified-sort="1797515634660" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2683">
-<a href="./posts/2022-01-20-importing-excel-spreadsheet-into-r/index.html">Freddie Mac Mortgage Rates in R</a><span class="date">01-20</span>
-</li>
-</ul>
-<h2>
-2021
-</h2>
-<ul>
-<li data-index="35" data-categories="UiUyQ2dvbGVtJTJDc2hpbnk=" data-listing-date-sort="1634083200000" data-listing-file-modified-sort="1797515634658" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3735">
-<a href="./posts/2021-10-13-retirement-locations-dashboard/index.html">Retirement Locations Dashboard</a><span class="date">10-13</span>
-</li>
-<li data-index="36" data-categories="UiUyQ3N0cmluZ3I=" data-listing-date-sort="1630195200000" data-listing-file-modified-sort="1797515634656" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2532">
-<a href="./posts/2021-08-29-prepend-character-to-string/index.html">Prepend or Pad Character to String</a><span class="date">08-29</span>
-</li>
-<li data-index="37" data-categories="UiUyQ2hlYWx0aA==" data-listing-date-sort="1628467200000" data-listing-file-modified-sort="1797515634655" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4488">
-<a href="./posts/2021-08-09-motorcycle-and-moped-accidents-in-florida/index.html">Motorcycle and Moped Accidents in Florida</a><span class="date">08-09</span>
-</li>
-<li data-index="38" data-categories="Ug==" data-listing-date-sort="1626739200000" data-listing-file-modified-sort="1797515634654" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4400">
-<a href="./posts/2021-07-20-staying-organized/index.html">Staying Organized in R</a><span class="date">07-20</span>
-</li>
-<li data-index="39" data-categories="UiUyQ2ZsZXhkYXNoYm9hcmQ=" data-listing-date-sort="1625443200000" data-listing-file-modified-sort="1797515634652" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2450">
-<a href="./posts/2021-07-05-footer-for-flexdashboard/index.html">Footer for Flexdashboard</a><span class="date">07-05</span>
-</li>
-<li data-index="40" data-categories="UiUyQ2hlYWx0aA==" data-listing-date-sort="1624579200000" data-listing-file-modified-sort="1797515634651" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2925">
-<a href="./posts/2021-06-25-indiana-birth-outcomes/index.html">Indiana Birth Outcomes</a><span class="date">06-25</span>
-</li>
-<li data-index="41" data-categories="UiUyQ2dncGxvdDI=" data-listing-date-sort="1624320000000" data-listing-file-modified-sort="1797515634650" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2472">
-<a href="./posts/2021-06-22-women-justices/index.html">Women Justices - An International Comparison</a><span class="date">06-22</span>
-</li>
-<li data-index="42" data-categories="Ug==" data-listing-date-sort="1622851200000" data-listing-file-modified-sort="1797515634716" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="25" data-listing-word-count-sort="4997">
-<a href="./posts/2021-06-05-us-lynchings/index.html">US Lynchings</a><span class="date">06-05</span>
-</li>
-<li data-index="43" data-categories="Ug==" data-listing-date-sort="1622332800000" data-listing-file-modified-sort="1797515634648" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2013">
-<a href="./posts/2021-05-30-tidymodel-tutorial-scripts/index.html">Tidymodel Tutorials As Scripts</a><span class="date">05-30</span>
-</li>
-<li data-index="44" data-categories="UiUyQ2VkdWNhdGlvbg==" data-listing-date-sort="1621209600000" data-listing-file-modified-sort="1797515634647" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4069">
-<a href="./posts/2021-05-17-2020-law-school-attrition-rates-part-2/index.html">2020 Law School Attrition Rates Part 2</a><span class="date">05-17</span>
-</li>
-<li data-index="45" data-categories="UiUyQ2VkdWNhdGlvbg==" data-listing-date-sort="1620777600000" data-listing-file-modified-sort="1797515634646" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="28" data-listing-word-count-sort="5515">
-<a href="./posts/2021-05-12-2020-law-school-attrition-rates/index.html">2020 Law School Attrition Rates Part 1</a><span class="date">05-12</span>
-</li>
-<li data-index="46" data-categories="UiUyQ21hZ3JpdHRy" data-listing-date-sort="1620518400000" data-listing-file-modified-sort="1797515634644" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4046">
-<a href="./posts/2021-05-09-piping-r-code-with-magrittr/index.html">Piping R Code with Magrittr</a><span class="date">05-09</span>
-</li>
-<li data-index="47" data-categories="UiUyQ3NoaW55" data-listing-date-sort="1620259200000" data-listing-file-modified-sort="1797515634643" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2096">
-<a href="./posts/2021-05-06-first-predictive-shiny-app/index.html">A First Predictive Shiny App</a><span class="date">05-06</span>
-</li>
-<li data-index="48" data-categories="UiUyQ3Bsb3RseQ==" data-listing-date-sort="1618790400000" data-listing-file-modified-sort="1797515634642" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4554">
-<a href="./posts/2021-04-19-commercial-fish-production-in-the-great-lakes/index.html">Commercial Fish Production in the Great Lakes</a><span class="date">04-19</span>
-</li>
-<li data-index="49" data-categories="UiUyQ21hcHMlMkNsZWFmbGV0JTJDZ2dhbmltYXRlJTJDZ2dwbG90Mg==" data-listing-date-sort="1618012800000" data-listing-file-modified-sort="1797515634641" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2737">
-<a href="./posts/2021-04-10-us-post-offices-in-kentucky/index.html">US Post Offices in Kentucky</a><span class="date">04-10</span>
-</li>
-<li data-index="50" data-categories="UiUyQ2xpc3Q=" data-listing-date-sort="1617494400000" data-listing-file-modified-sort="1797515634640" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2496">
-<a href="./posts/2021-04-04-convert-list-of-unequal-length-to-dataframe/index.html">Convert List of Unequal Length to Dataframe</a><span class="date">04-04</span>
-</li>
-<li data-index="51" data-categories="UiUyQ2ltbWlncmF0aW9uJTJDcnZlc3Q=" data-listing-date-sort="1617235200000" data-listing-file-modified-sort="1797515634639" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2172">
-<a href="./posts/2021-04-01-us-immigration-policies-in-the-trump-administration/index.html">US Immigration Policies in the Trump Administration</a><span class="date">04-01</span>
-</li>
-<li data-index="52" data-categories="UiUyQ2Jpb2xvZ3k=" data-listing-date-sort="1616803200000" data-listing-file-modified-sort="1797515634638" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3516">
-<a href="./posts/2021-03-27-animal-ageing-and-longevity/index.html">Animal Ageing and Longevity</a><span class="date">03-27</span>
-</li>
-<li data-index="53" data-categories="UiUyQ3dvcmRjbG91ZA==" data-listing-date-sort="1616198400000" data-listing-file-modified-sort="1797515634636" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4466">
-<a href="./posts/2021-03-20-lost-cargo-in-wisconsin-shipwrecks/index.html">Lost Cargo in Wisconsin Shipwrecks</a><span class="date">03-20</span>
-</li>
-<li data-index="54" data-categories="UiUyQ2xlYWZsZXQ=" data-listing-date-sort="1616112000000" data-listing-file-modified-sort="1797515634635" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="17">
-<a href="./posts/2021-03-19-shipwrecks-of-wisconsin/index.html">Shipwrecks of Wisconsin</a><span class="date">03-19</span>
-</li>
-<li data-index="55" data-categories="Ug==" data-listing-date-sort="1615334400000" data-listing-file-modified-sort="1797515634634" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2619">
-<a href="./posts/2021-03-10-navigational-aid-characteristics-in-the-great-lakes/index.html">Navigational Aid Characteristics in the Great Lakes</a><span class="date">03-10</span>
-</li>
-<li data-index="56" data-categories="UiUyQ2xlYWZsZXQ=" data-listing-date-sort="1615075200000" data-listing-file-modified-sort="1797515634633" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="109" data-listing-word-count-sort="21654">
-<a href="./posts/2021-03-07-michigan-lighthouses/index.html">Lighthouses of the Great Lakes</a><span class="date">03-07</span>
-</li>
-<li data-index="57" data-categories="UiUyQ2h1Z28lMkNibG9nZG93bg==" data-listing-date-sort="1614988800000" data-listing-file-modified-sort="1797515634632" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2073">
-<a href="./posts/2021-03-06-my-hugo-archetype-for-r-blogdown/index.html">My Hugo Archetype for R Blogdown</a><span class="date">03-06</span>
-</li>
-<li data-index="58" data-categories="UiUyQ3hsbTI=" data-listing-date-sort="1614902400000" data-listing-file-modified-sort="1797515634630" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4002">
-<a href="./posts/2021-03-05-xml-to-dataframe/index.html">How to Convert XML to Dataframe Using Xlm2</a><span class="date">03-05</span>
-</li>
-<li data-index="59" data-categories="Z28lMkNodWdv" data-listing-date-sort="1613692800000" data-listing-file-modified-sort="1797515634629" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="562">
-<a href="./posts/2021-02-19-ten-tips-to-working-with-go-templates/index.html">Primer on Working with Go Templates</a><span class="date">02-19</span>
-</li>
-<li data-index="60" data-categories="aHVnbyUyQ2dv" data-listing-date-sort="1613692800000" data-listing-file-modified-sort="1797515634627" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="261">
-<a href="./posts/2021-02-19-hugo-site-variables/index.html">HUGO Variables</a><span class="date">02-19</span>
-</li>
-<li data-index="61" data-categories="UiUyQ2h0bWx3aWRnZXQlMkNEVCUyQ2xlYWZsZXQlMkNwbG90bHklMkNzaWdtYWpz" data-listing-date-sort="1613347200000" data-listing-file-modified-sort="1797515634626" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="257" data-listing-word-count-sort="51360">
-<a href="./posts/2021-02-15-insert-htmlwidget/index.html">Insert HTML Widgets in Blogdown</a><span class="date">02-15</span>
-</li>
-<li data-index="62" data-categories="UiUyQ2h1Z28lMkNibG9nZG93biUyQ2h1Z28tdGhlbWU=" data-listing-date-sort="1613001600000" data-listing-file-modified-sort="1797515634623" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="537">
-<a href="./posts/2021-02-11-ten-things-to-remember-with-blogdown/index.html">Ten Tips to Working with Blogdown</a><span class="date">02-11</span>
-</li>
-</ul>
+<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-categories="YWklMkNsbG0lMkNwcm9kdWN0aXZpdHklMkNlcG9jaC1haQ==" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634711" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4369">
+<div class="thumbnail"><a href="./posts/2026-12-15-good-enough-ai/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2026-12-15-good-enough-ai/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2026-12-15-good-enough-ai/index.html" class="no-external-icon">Part 5: Good enough AI</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWk='); return false;">ai</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHJvZHVjdGl2aXR5'); return false;">productivity</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZXBvY2gtYWk='); return false;">epoch-ai</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2026-12-15-good-enough-ai/index.html" class="no-external-icon">
+<p>For everyday work, I no longer need the best AI models. This post looks at who tracks AI progress, how fast models are improving, how much economists expect AI to raise productivity, and why falling prices haven’t cut spending.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2026-12-15-good-enough-ai/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 15, 2026
+</div>
+<div class="listing-reading-time">22 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24lMkNvcGVucm91dGVy" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634709" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3511">
+<div class="thumbnail"><a href="./posts/2026-12-15-dynamic-selection-of-ai-models/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2026-12-15-dynamic-selection-of-ai-models/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection of AI models">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2026-12-15-dynamic-selection-of-ai-models/index.html" class="no-external-icon">Part 4: Dynamic selection of AI models</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWk='); return false;">ai</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bW9kZWwtc2VsZWN0aW9u'); return false;">model-selection</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('b3BlbnJvdXRlcg=='); return false;">openrouter</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2026-12-15-dynamic-selection-of-ai-models/index.html" class="no-external-icon">
+<p>Semantic routing promises cheap, effective AI by sending each question to the right model. I tested the idea on my own prompts, and for a solo developer with one 16 GB GPU, it didn’t pay off.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2026-12-15-dynamic-selection-of-ai-models/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 15, 2026
+</div>
+<div class="listing-reading-time">18 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24lMkNvcGVucm91dGVy" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634712" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3791">
+<div class="thumbnail"><a href="./posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier in AI model selection">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/index.html" class="no-external-icon">Part 3: The Pareto frontier in AI model selection</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWk='); return false;">ai</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bW9kZWwtc2VsZWN0aW9u'); return false;">model-selection</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('b3BlbnJvdXRlcg=='); return false;">openrouter</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/index.html" class="no-external-icon">
+<p>The Pareto frontier is the set of options where you can’t improve one measure without making another worse. This post uses it to compare AI models on cost, time, and accuracy, and ranks them with a three-factor index.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 15, 2026
+</div>
+<div class="listing-reading-time">19 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="3" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24=" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634708" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3509">
+<div class="thumbnail"><a href="./posts/2026-12-15-being-thrifty-in-ai-model-selection/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2026-12-15-being-thrifty-in-ai-model-selection/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 2 of 5: Being thrifty in AI model selection">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2026-12-15-being-thrifty-in-ai-model-selection/index.html" class="no-external-icon">Part 2: Being thrifty in AI model selection</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWk='); return false;">ai</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bW9kZWwtc2VsZWN0aW9u'); return false;">model-selection</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2026-12-15-being-thrifty-in-ai-model-selection/index.html" class="no-external-icon">
+<p>If an AI system were a race car, the model would be its engine and the agent its driver. This post shows how to read model names, estimate memory needs, and weigh cost against accuracy when choosing a model.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2026-12-15-being-thrifty-in-ai-model-selection/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 15, 2026
+</div>
+<div class="listing-reading-time">18 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4" data-categories="YWklMkNsbG0lMkNvcGVucm91dGVyJTJDb2xsYW1h" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634707" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3950">
+<div class="thumbnail"><a href="./posts/2026-12-15-an-opinionated-ai-stack/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2026-12-15-an-opinionated-ai-stack/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 1 of 5: An opinionated AI stack">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2026-12-15-an-opinionated-ai-stack/index.html" class="no-external-icon">Part 1: An opinionated AI stack</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWk='); return false;">ai</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGxt'); return false;">llm</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('b3BlbnJvdXRlcg=='); return false;">openrouter</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('b2xsYW1h'); return false;">ollama</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2026-12-15-an-opinionated-ai-stack/index.html" class="no-external-icon">
+<p>Using AI can be as easy as opening a chatbot, but behind that screen are a model, software to interact with it, and sometimes tools that let it act. This post explains each part and recommends a customizable AI stack.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2026-12-15-an-opinionated-ai-stack/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 15, 2026
+</div>
+<div class="listing-reading-time">20 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-categories="aGFyZHdhcmU=" data-listing-date-sort="1751155200000" data-listing-file-modified-sort="1797515634704" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2742">
+<div class="thumbnail"><a href="./posts/2025-06-29-the-amd-epyc-chips-for-home-servers/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2025-06-29-the-amd-epyc-chips-for-home-servers/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="AMD 4564P CPU">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2025-06-29-the-amd-epyc-chips-for-home-servers/index.html" class="no-external-icon">The AMD EPYC Chips for Home Servers</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('aGFyZHdhcmU='); return false;">hardware</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2025-06-29-the-amd-epyc-chips-for-home-servers/index.html" class="no-external-icon">
+<p>Creating websites and apps is an exciting, creative endeavor. However, managing services across Netlify (websites), shinyapps.io (R apps), GitHub (static sites), and Digital Ocean (websites) has led to “service sprawl,” becoming both expensive and confusing. A home server offers a streamlined solution. This post will explore Intel and AMD’s entry-level CPU lineups to help determine the best processor for this purpose. The AMD EPYC series 4004 4564P offers outstanding power at a bargain price for a home server.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2025-06-29-the-amd-epyc-chips-for-home-servers/index.html" class="no-external-icon">
+<div class="listing-date">
+Jun 29, 2025
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6" data-categories="UiUyQ3NmJTJDZ2dwbG90Mg==" data-listing-date-sort="1733356800000" data-listing-file-modified-sort="1797515634702" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2355">
+<div class="thumbnail"><a href="./posts/2024-12-05-map-of-central-america/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2024-12-05-map-of-central-america/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Map of Central America">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2024-12-05-map-of-central-america/index.html" class="no-external-icon">Map of Central America</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2Y='); return false;">sf</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2dwbG90Mg=='); return false;">ggplot2</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2024-12-05-map-of-central-america/index.html" class="no-external-icon">
+<p>This blog post shows how to create a map of Central America using ggplot2 and sf.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2024-12-05-map-of-central-america/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 5, 2024
+</div>
+<div class="listing-reading-time">12 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="7" data-categories="UiUyQ3NmJTJDZ2dwbG90Mg==" data-listing-date-sort="1730851200000" data-listing-file-modified-sort="1797515634701" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3752">
+<div class="thumbnail"><a href="./posts/2024-11-06-ggplot2-map-of-amelia-earhart-s-last-flight/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2024-11-06-ggplot2-map-of-amelia-earhart-s-last-flight/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Front page of the Bismarck Tribune, July 2, 1937">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2024-11-06-ggplot2-map-of-amelia-earhart-s-last-flight/index.html" class="no-external-icon">ggplot2 Map of Amelia Earhart’s Last Flight</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2Y='); return false;">sf</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2dwbG90Mg=='); return false;">ggplot2</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2024-11-06-ggplot2-map-of-amelia-earhart-s-last-flight/index.html" class="no-external-icon">
+<p>Amelia Earhart’s attempt to circumnavigate the world by airplane ended in tragedy. This post uses <code>ggplot2</code> to map her last flight. There were 33 stops in the journey with the most dangerous being the three spanning the Pacific Ocean. From Lae, New Guinea, she and her navigator Fred Noonan departed and were to land at Howland Island. They never arrived. A map was generated with <code>ggplot2</code> and shows the trip.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2024-11-06-ggplot2-map-of-amelia-earhart-s-last-flight/index.html" class="no-external-icon">
+<div class="listing-date">
+Nov 6, 2024
+</div>
+<div class="listing-reading-time">19 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="8" data-categories="ZHBseXI=" data-listing-date-sort="1728345600000" data-listing-file-modified-sort="1797515634699" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3496">
+<div class="thumbnail"><a href="./posts/2024-10-08-monthly-percentage-change-in-prod/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2024-10-08-monthly-percentage-change-in-prod/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="plot of aus_production">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2024-10-08-monthly-percentage-change-in-prod/index.html" class="no-external-icon">Monthly Percentage Change in Production with Dplyr</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZHBseXI='); return false;">dplyr</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2024-10-08-monthly-percentage-change-in-prod/index.html" class="no-external-icon">
+<p>This post demonstrates how to calculate the monthly percentage change in production, or other indicator, using <code>dplyr</code>.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2024-10-08-monthly-percentage-change-in-prod/index.html" class="no-external-icon">
+<div class="listing-date">
+Oct 8, 2024
+</div>
+<div class="listing-reading-time">18 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="9" data-categories="UiUyQ2ZvcmVjYXN0" data-listing-date-sort="1728086400000" data-listing-file-modified-sort="1797521257251" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2729">
+<div class="thumbnail"><a href="./posts/2024-10-05-forecasting-u-s-high-school-football-participation/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/2024-10-05-forecasting-u-s-high-school-football-participation/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="football helmet">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2024-10-05-forecasting-u-s-high-school-football-participation/index.html" class="no-external-icon">Forecasting U.S. High School Football Participation</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Zm9yZWNhc3Q='); return false;">forecast</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2024-10-05-forecasting-u-s-high-school-football-participation/index.html" class="no-external-icon">
+<p>U.S. High School football participation rates have been in decline since 2003. This blog post uses a time series model to forecast participation rates for the next five years.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2024-10-05-forecasting-u-s-high-school-football-participation/index.html" class="no-external-icon">
+<div class="listing-date">
+Oct 5, 2024
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="10" data-categories="UiUyQ21hcHM=" data-listing-date-sort="1726963200000" data-listing-file-modified-sort="1797515634697" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3949">
+<div class="thumbnail"><a href="./posts/2024-09-22-u-s-high-school-football-participation-rates/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2024-09-22-u-s-high-school-football-participation-rates/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="football helmet">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2024-09-22-u-s-high-school-football-participation-rates/index.html" class="no-external-icon">U.S. High School Football Participation Rates</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFwcw=='); return false;">maps</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2024-09-22-u-s-high-school-football-participation-rates/index.html" class="no-external-icon">
+<p>Concerns over injuries and specifically concussions have caused many parents to reconsider whether their children should participate in traditional 11-player contact football. This post looks at a twelve year window 2010-2022 and finds that high school footbal participation rates have declined at the state level.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2024-09-22-u-s-high-school-football-participation-rates/index.html" class="no-external-icon">
+<div class="listing-date">
+Sep 22, 2024
+</div>
+<div class="listing-reading-time">20 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="11" data-categories="cWdpcyUyQ2dpbXAlMkNtYXBz" data-listing-date-sort="1726444800000" data-listing-file-modified-sort="1797515634696" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3121">
+<div class="thumbnail"><a href="./posts/2024-09-16-color-palette-selection-from-historic-maps/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2024-09-16-color-palette-selection-from-historic-maps/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Cassini map of Besancon France 1780">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2024-09-16-color-palette-selection-from-historic-maps/index.html" class="no-external-icon">Color Palette Selection from Historic Maps</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cWdpcw=='); return false;">qgis</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2ltcA=='); return false;">gimp</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFwcw=='); return false;">maps</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2024-09-16-color-palette-selection-from-historic-maps/index.html" class="no-external-icon">
+<p>Historic maps can provide examples of coloring that can inspire contemporary work. Here, the colors from a 1780 map of Besancon France are indexed using GIMP and then used to color map tiles from Open Streeet Maps.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2024-09-16-color-palette-selection-from-historic-maps/index.html" class="no-external-icon">
+<div class="listing-date">
+Sep 16, 2024
+</div>
+<div class="listing-reading-time">16 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="12" data-categories="UiUyQ3Rz" data-listing-date-sort="1674000000000" data-listing-file-modified-sort="1797536554898" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1119" data-listing-word-count-sort="223787">
+<div class="thumbnail"><a href="./posts/2023-01-18-predicting-building-energy-usage/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2023-01-18-predicting-building-energy-usage/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="apartments">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2023-01-18-predicting-building-energy-usage/index.html" class="no-external-icon">Predicting Building Energy Usage</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dHM='); return false;">ts</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2023-01-18-predicting-building-energy-usage/index.html" class="no-external-icon">
+<p>This post predicts appliance energy usage.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2023-01-18-predicting-building-energy-usage/index.html" class="no-external-icon">
+<div class="listing-date">
+Jan 18, 2023
+</div>
+<div class="listing-reading-time">1119 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="13" data-categories="UiUyQ3Rz" data-listing-date-sort="1673395200000" data-listing-file-modified-sort="1797515634685" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3737">
+<div class="thumbnail"><a href="./posts/2023-01-11-building-energy-usage-exploratory-data-analysis/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2023-01-11-building-energy-usage-exploratory-data-analysis/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="apartments">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2023-01-11-building-energy-usage-exploratory-data-analysis/index.html" class="no-external-icon">Building Energy Usage Exploratory Data Analysis</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dHM='); return false;">ts</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2023-01-11-building-energy-usage-exploratory-data-analysis/index.html" class="no-external-icon">
+<p>Exploratory data analysis of building energy usage.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2023-01-11-building-energy-usage-exploratory-data-analysis/index.html" class="no-external-icon">
+<div class="listing-date">
+Jan 11, 2023
+</div>
+<div class="listing-reading-time">19 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="14" data-categories="Ug==" data-listing-date-sort="1670457600000" data-listing-file-modified-sort="1797515634684" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2797">
+<div class="thumbnail"><a href="./posts/2022-12-08-package-management-in-r/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-12-08-package-management-in-r/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="dozens of cardboard boxes">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-12-08-package-management-in-r/index.html" class="no-external-icon">Package Management in R</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-12-08-package-management-in-r/index.html" class="no-external-icon">
+<p>Managing dependencies is required when building packages. This post reviews some common functions and strategies. It doesn’t discuss including packages in the description or namespaces.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-12-08-package-management-in-r/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 8, 2022
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="15" data-categories="UiUyQ3RyZWxsaXNjb3Bl" data-listing-date-sort="1666396800000" data-listing-file-modified-sort="1797515634683" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2151">
+<div class="thumbnail"><a href="./posts/2022-10-22-embedding-a-trelliscope-widget-in-github-pages/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-10-22-embedding-a-trelliscope-widget-in-github-pages/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="a trellis for a plant">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-10-22-embedding-a-trelliscope-widget-in-github-pages/index.html" class="no-external-icon">Embedding a Trelliscope Widget in GitHub Pages</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dHJlbGxpc2NvcGU='); return false;">trelliscope</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-10-22-embedding-a-trelliscope-widget-in-github-pages/index.html" class="no-external-icon">
+<p>By default, Hugo automatically takes the first 70 words of your content as its summary and stores it into the <code>.Summary</code> page variable for use in your templates. You may customize the summary length by setting <code>summaryLength</code> in your site configuration <em>or</em> you can set it in the front matter.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-10-22-embedding-a-trelliscope-widget-in-github-pages/index.html" class="no-external-icon">
+<div class="listing-date">
+Oct 22, 2022
+</div>
+<div class="listing-reading-time">11 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="16" data-categories="Ug==" data-listing-date-sort="1666310400000" data-listing-file-modified-sort="1797515634682" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2940">
+<div class="thumbnail"><a href="./posts/2022-10-21-great-hack-for-documenting-r-package-data/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-10-21-great-hack-for-documenting-r-package-data/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="confusing grid of white square tiles with black seams">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-10-21-great-hack-for-documenting-r-package-data/index.html" class="no-external-icon">Great Hack for Documenting R Package Data</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-10-21-great-hack-for-documenting-r-package-data/index.html" class="no-external-icon">
+<p>When creating a package, documenting your data is a crucial step. While important, it can also be time-consuming. A high-dimensional dataset would require describing each variable. This post gives a quick method to pass an R-CMD-check and document data.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-10-21-great-hack-for-documenting-r-package-data/index.html" class="no-external-icon">
+<div class="listing-date">
+Oct 21, 2022
+</div>
+<div class="listing-reading-time">15 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="17" data-categories="UiUyQ3RpZHl0ZXh0" data-listing-date-sort="1666137600000" data-listing-file-modified-sort="1797515634681" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2741">
+<div class="thumbnail"><a href="./posts/2022-10-19-multilingual-letter-frequency-in-literature/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-10-19-multilingual-letter-frequency-in-literature/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="an Enigma encoding machine">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-10-19-multilingual-letter-frequency-in-literature/index.html" class="no-external-icon">Multilingual Letter Frequency in Literature</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGlkeXRleHQ='); return false;">tidytext</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-10-19-multilingual-letter-frequency-in-literature/index.html" class="no-external-icon">
+<p>This post is about letter frequency from four works of literature. Each one is in a different language. Letter frequency analysis is how simple substitution ciphers are cracked in cryptography.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-10-19-multilingual-letter-frequency-in-literature/index.html" class="no-external-icon">
+<div class="listing-date">
+Oct 19, 2022
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="18" data-categories="UiUyQ1pvdGVybw==" data-listing-date-sort="1662768000000" data-listing-file-modified-sort="1797515634680" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2109">
+<div class="thumbnail"><a href="./posts/2022-09-10-a-zotero-and-rmarkdown-workflow/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-09-10-a-zotero-and-rmarkdown-workflow/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="rmarkdown plus zotero">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-09-10-a-zotero-and-rmarkdown-workflow/index.html" class="no-external-icon">A Zotero and Rmarkdown Workflow</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Wm90ZXJv'); return false;">Zotero</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-09-10-a-zotero-and-rmarkdown-workflow/index.html" class="no-external-icon">
+<p>You can use Rmarkdown to generate LaTeK documents and Zotero to track your citations. This post explains a possible workflow.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-09-10-a-zotero-and-rmarkdown-workflow/index.html" class="no-external-icon">
+<div class="listing-date">
+Sep 10, 2022
+</div>
+<div class="listing-reading-time">11 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="19" data-categories="UiUyQ3NmJTJDbGVhZmxldA==" data-listing-date-sort="1662249600000" data-listing-file-modified-sort="1797515634679" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2146">
+<div class="thumbnail"><a href="./posts/2022-09-04-alexandria-population-by-block/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-09-04-alexandria-population-by-block/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Welcome to Alexandria Virginia">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-09-04-alexandria-population-by-block/index.html" class="no-external-icon">Alexandria Population by Block</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2Y='); return false;">sf</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZmxldA=='); return false;">leaflet</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-09-04-alexandria-population-by-block/index.html" class="no-external-icon">
+<p>This post is a choropleth map of Alexandria, Virginia. The project required a geographic file at the block level and a demographic file for population. Both were downloaded from the US Census Bureau.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-09-04-alexandria-population-by-block/index.html" class="no-external-icon">
+<div class="listing-date">
+Sep 4, 2022
+</div>
+<div class="listing-reading-time">11 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="20" data-categories="" data-listing-date-sort="1661644800000" data-listing-file-modified-sort="1797515634677" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2366">
+<div class="thumbnail"><a href="./posts/2022-08-28-a-zotero-tutorial-for-beginners/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-08-28-a-zotero-tutorial-for-beginners/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Zotero logo">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-08-28-a-zotero-tutorial-for-beginners/index.html" class="no-external-icon">A Zotero Tutorial for Beginners</a>
+</h3>
+<div class="listing-categories">
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-08-28-a-zotero-tutorial-for-beginners/index.html" class="no-external-icon">
+<p>Zotero is a database for research. Authors use it to organize their citations and notes. Regardless of project size, Zotero facilitates recall, summarization, discoverability and reproducibility. This post explains the first steps in using Zotero for a research paper in LaTeX.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-08-28-a-zotero-tutorial-for-beginners/index.html" class="no-external-icon">
+<div class="listing-date">
+Aug 28, 2022
+</div>
+<div class="listing-reading-time">12 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="21" data-categories="UiUyQ2xlYWZsZXQ=" data-listing-date-sort="1661558400000" data-listing-file-modified-sort="1797515634676" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2669">
+<div class="thumbnail"><a href="./posts/2022-08-27-choropleth-map-of-job-change-by-county/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-08-27-choropleth-map-of-job-change-by-county/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="People at computers in large work space">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-08-27-choropleth-map-of-job-change-by-county/index.html" class="no-external-icon">Choropleth Map of Job Change by County</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZmxldA=='); return false;">leaflet</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-08-27-choropleth-map-of-job-change-by-county/index.html" class="no-external-icon">
+<p>The annual employment data from the Bureau of Labor Statistics (BLS) was downloaded for the years 1990 through 2021. The average annual growth rate was computed by county and plotted as a choropleth map.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-08-27-choropleth-map-of-job-change-by-county/index.html" class="no-external-icon">
+<div class="listing-date">
+Aug 27, 2022
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="22" data-categories="UiUyQ2dncGxvdDI=" data-listing-date-sort="1659225600000" data-listing-file-modified-sort="1797515634675" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2903">
+<div class="thumbnail"><a href="./posts/2022-07-31-using-color-in-r-plots/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-07-31-using-color-in-r-plots/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="swirled primary colors">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-07-31-using-color-in-r-plots/index.html" class="no-external-icon">Using Color in R Plots</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2dwbG90Mg=='); return false;">ggplot2</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-07-31-using-color-in-r-plots/index.html" class="no-external-icon">
+<p>Using color effectively is key for informative and accurate plots. R packages can provide tried-and-true palettes to ease the process.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-07-31-using-color-in-r-plots/index.html" class="no-external-icon">
+<div class="listing-date">
+Jul 31, 2022
+</div>
+<div class="listing-reading-time">15 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="23" data-categories="Ug==" data-listing-date-sort="1658880000000" data-listing-file-modified-sort="1797515634674" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3426">
+<div class="thumbnail"><a href="./posts/2022-07-27-laser-incidents-on-u-s-airplanes/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-07-27-laser-incidents-on-u-s-airplanes/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="green laser">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-07-27-laser-incidents-on-u-s-airplanes/index.html" class="no-external-icon">Laser Incidents on U.S. Aircraft</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-07-27-laser-incidents-on-u-s-airplanes/index.html" class="no-external-icon">
+<p>U.S. pilots have reported an increasing number of laser incidents in the last few years. The Federal Aviation Administration (FAA) collects the reports and publishes them in a database.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-07-27-laser-incidents-on-u-s-airplanes/index.html" class="no-external-icon">
+<div class="listing-date">
+Jul 27, 2022
+</div>
+<div class="listing-reading-time">18 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="24" data-categories="UiUyQ3RpZHl0ZXh0JTJDaWdyYXBo" data-listing-date-sort="1651017600000" data-listing-file-modified-sort="1797515634673" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="126" data-listing-word-count-sort="25104">
+<div class="thumbnail"><a href="./posts/2022-04-27-tidy-tuesday-hidden-gems/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-04-27-tidy-tuesday-hidden-gems/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="broken stone revealing jeweled interior">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-04-27-tidy-tuesday-hidden-gems/index.html" class="no-external-icon">Tidy Tuesday Hidden Gems</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGlkeXRleHQ='); return false;">tidytext</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aWdyYXBo'); return false;">igraph</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-04-27-tidy-tuesday-hidden-gems/index.html" class="no-external-icon">
+<p>The #tidytuesday release was the hidden gems project, a collection of notebook reviews from Kaggle.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-04-27-tidy-tuesday-hidden-gems/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 27, 2022
+</div>
+<div class="listing-reading-time">126 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="25" data-categories="UiUyQ3htbCUyQ2xpc3QlMkNwdXJyciUyQ3RpZHly" data-listing-date-sort="1650844800000" data-listing-file-modified-sort="1797515634671" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3530">
+<div class="thumbnail"><a href="./posts/2022-04-25-rectangling-irs-990s-part-06/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-04-25-rectangling-irs-990s-part-06/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="irs 990s xml">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-04-25-rectangling-irs-990s-part-06/index.html" class="no-external-icon">Rectangling IRS 990s-Part-06</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('eG1s'); return false;">xml</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGlzdA=='); return false;">list</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHVycnI='); return false;">purrr</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGlkeXI='); return false;">tidyr</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-04-25-rectangling-irs-990s-part-06/index.html" class="no-external-icon">
+<p>This posts converts an IRS 990 in xml format to tabular data.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-04-25-rectangling-irs-990s-part-06/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 25, 2022
+</div>
+<div class="listing-reading-time">18 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="26" data-categories="UiUyQ2xpc3QlMkNwdXJyciUyQ3RpZHly" data-listing-date-sort="1649980800000" data-listing-file-modified-sort="1797515634670" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="40" data-listing-word-count-sort="7892">
+<div class="thumbnail"><a href="./posts/2022-04-15-rectangling-part-05/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-04-15-rectangling-part-05/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="rectangling">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-04-15-rectangling-part-05/index.html" class="no-external-icon">Rectangling-Part-05</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGlzdA=='); return false;">list</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHVycnI='); return false;">purrr</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGlkeXI='); return false;">tidyr</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-04-15-rectangling-part-05/index.html" class="no-external-icon">
+<p>Rectangling is the process of untangling lists into tables.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-04-15-rectangling-part-05/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 15, 2022
+</div>
+<div class="listing-reading-time">40 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="27" data-categories="Ug==" data-listing-date-sort="1649980800000" data-listing-file-modified-sort="1797515634669" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2568">
+<div class="thumbnail"><a href="./posts/2022-04-15-list-inspection-part-04/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-04-15-list-inspection-part-04/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="list inspection">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-04-15-list-inspection-part-04/index.html" class="no-external-icon">List Inspection-Part-04</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-04-15-list-inspection-part-04/index.html" class="no-external-icon">
+<p>List inspection is key to the effective manipulation and transformation of the data.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-04-15-list-inspection-part-04/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 15, 2022
+</div>
+<div class="listing-reading-time">13 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="28" data-categories="UiUyQ3RpYmJsZSUyQ2xpc3Q=" data-listing-date-sort="1649808000000" data-listing-file-modified-sort="1797515634667" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4554">
+<div class="thumbnail"><a href="./posts/2022-04-13-list-into-tibble-part-03/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-04-13-list-into-tibble-part-03/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="lists into tibbles">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-04-13-list-into-tibble-part-03/index.html" class="no-external-icon">List into Tibble-Part-03</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGliYmxl'); return false;">tibble</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGlzdA=='); return false;">list</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-04-13-list-into-tibble-part-03/index.html" class="no-external-icon">
+<p>Function returns and data are often in list form. Some, like myself, prefer to convert them to a table or data frame to perform computations. Lists of equal lengths are easy to convert to a table, but lists of unequal lengths can be problematic. The tibble package allows for lists to be stored in the column of a data frame.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-04-13-list-into-tibble-part-03/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 13, 2022
+</div>
+<div class="listing-reading-time">23 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="29" data-categories="UiUyQ3B1cnJyJTJDbGlzdA==" data-listing-date-sort="1649721600000" data-listing-file-modified-sort="1797515634666" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3450">
+<div class="thumbnail"><a href="./posts/2022-04-12-list-iteration-part-02/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-04-12-list-iteration-part-02/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="iterating over a list in R">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-04-12-list-iteration-part-02/index.html" class="no-external-icon">List Iteration-Part-02</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cHVycnI='); return false;">purrr</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGlzdA=='); return false;">list</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-04-12-list-iteration-part-02/index.html" class="no-external-icon">
+<p>This post is about how to iterate over and extract from a list. It begins with the function lapply() since many people are familiar with it and then expounds on functions in the purrr package.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-04-12-list-iteration-part-02/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 12, 2022
+</div>
+<div class="listing-reading-time">18 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="30" data-categories="UiUyQ2xpc3Q=" data-listing-date-sort="1649635200000" data-listing-file-modified-sort="1797515634665" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2774">
+<div class="thumbnail"><a href="./posts/2022-04-11-list-basics-part-01/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-04-11-list-basics-part-01/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: Lists, part 01 (basics)">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-04-11-list-basics-part-01/index.html" class="no-external-icon">List Basics-Part-01</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGlzdA=='); return false;">list</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-04-11-list-basics-part-01/index.html" class="no-external-icon">
+<p>This post deals with list basics.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-04-11-list-basics-part-01/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 11, 2022
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="31" data-categories="UiUyQ2xlYWZsZXQlMkNEVA==" data-listing-date-sort="1648944000000" data-listing-file-modified-sort="1797515634664" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3278">
+<div class="thumbnail"><a href="./posts/2022-04-03-indiana-school-enrollments-2006-to-2022/index.html" class="no-external-icon">
+
+<p class="card-img-top"><img loading='lazy' data-src="posts/2022-04-03-indiana-school-enrollments-2006-to-2022/nces_enrollment.webp" alt="U.S. Department of Education, National Center for Education Statistics. (2021). Digest of Education Statistics, 2019 (NCES 2021-009), Chapter 1." style="height: 120px;"  class="thumbnail-image card-img"/></p>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-04-03-indiana-school-enrollments-2006-to-2022/index.html" class="no-external-icon">Indiana School Enrollments 2006 to 2022</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZmxldA=='); return false;">leaflet</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RFQ='); return false;">DT</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-04-03-indiana-school-enrollments-2006-to-2022/index.html" class="no-external-icon">
+<p>This post examines trends in student enrollments for Indiana public schools.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-04-03-indiana-school-enrollments-2006-to-2022/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 3, 2022
+</div>
+<div class="listing-reading-time">17 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="32" data-categories="UiUyQ3NmJTJDbGVhZmxldA==" data-listing-date-sort="1648425600000" data-listing-file-modified-sort="1797515634663" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3787">
+<div class="thumbnail"><a href="./posts/2022-03-28-simple-features-tutorial-in-r-number-2/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-03-28-simple-features-tutorial-in-r-number-2/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="sf_package">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-03-28-simple-features-tutorial-in-r-number-2/index.html" class="no-external-icon">Simple Features Tutorial in R</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2Y='); return false;">sf</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZmxldA=='); return false;">leaflet</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-03-28-simple-features-tutorial-in-r-number-2/index.html" class="no-external-icon">
+<p>This post is an introduction to working with the <code>sf</code> package. “sf” is short for “simple features” and is an open source standard to interact with vector geometries. Downloads of the <code>sf</code> package now exceed other R packages dealing with spatial data.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-03-28-simple-features-tutorial-in-r-number-2/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 28, 2022
+</div>
+<div class="listing-reading-time">19 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="33" data-categories="Ug==" data-listing-date-sort="1646006400000" data-listing-file-modified-sort="1797515634661" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2920">
+<div class="thumbnail"><a href="./posts/2022-03-09-styling-r-code-for-better-development/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-03-09-styling-r-code-for-better-development/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="maze">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-03-09-styling-r-code-for-better-development/index.html" class="no-external-icon">Styling R Code for Better Development</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-03-09-styling-r-code-for-better-development/index.html" class="no-external-icon">
+<p>As a script grows in both length and complexity, it can become a maze unless there are well-marked paths to aid understanding. Consistent styling is crucial to being able to debug problematic code and can help one find the way. This post offers some tips.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-03-09-styling-r-code-for-better-development/index.html" class="no-external-icon">
+<div class="listing-date">
+Feb 28, 2022
+</div>
+<div class="listing-reading-time">15 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="34" data-categories="UiUyQ3JlYWR4bCUyQ3Jpbw==" data-listing-date-sort="1642636800000" data-listing-file-modified-sort="1797515634660" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2683">
+<div class="thumbnail"><a href="./posts/2022-01-20-importing-excel-spreadsheet-into-r/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2022-01-20-importing-excel-spreadsheet-into-r/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="houses">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2022-01-20-importing-excel-spreadsheet-into-r/index.html" class="no-external-icon">Freddie Mac Mortgage Rates in R</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVhZHhs'); return false;">readxl</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmlv'); return false;">rio</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2022-01-20-importing-excel-spreadsheet-into-r/index.html" class="no-external-icon">
+<p>Data is sometimes stored as an Excel spreadsheet. To work with it in <code>R</code>, it must be imported using a package. This project imports an excel spreadsheet of Freddie Mac mortgage rates using the <code>rio</code> and <code>readxl</code> packages.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2022-01-20-importing-excel-spreadsheet-into-r/index.html" class="no-external-icon">
+<div class="listing-date">
+Jan 20, 2022
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="35" data-categories="UiUyQ2dvbGVtJTJDc2hpbnk=" data-listing-date-sort="1634083200000" data-listing-file-modified-sort="1797515634658" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3735">
+<div class="thumbnail"><a href="./posts/2021-10-13-retirement-locations-dashboard/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-10-13-retirement-locations-dashboard/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="retirement location dashboard">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-10-13-retirement-locations-dashboard/index.html" class="no-external-icon">Retirement Locations Dashboard</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z29sZW0='); return false;">golem</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2hpbnk='); return false;">shiny</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-10-13-retirement-locations-dashboard/index.html" class="no-external-icon">
+<p>A dashboard to help find appealing retirement locations in the U.S.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-10-13-retirement-locations-dashboard/index.html" class="no-external-icon">
+<div class="listing-date">
+Oct 13, 2021
+</div>
+<div class="listing-reading-time">19 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="36" data-categories="UiUyQ3N0cmluZ3I=" data-listing-date-sort="1630195200000" data-listing-file-modified-sort="1797515634656" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2532">
+<div class="thumbnail"><a href="./posts/2021-08-29-prepend-character-to-string/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-08-29-prepend-character-to-string/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="odometer">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-08-29-prepend-character-to-string/index.html" class="no-external-icon">Prepend or Pad Character to String</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c3RyaW5ncg=='); return false;">stringr</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-08-29-prepend-character-to-string/index.html" class="no-external-icon">
+<p>With the ubiquitous “FIPS” codes, there is no consistency in how they are formatted. It seems like on every project, the merge is dependent upon the format matching in the datasets and then I’ve usually got a mess on my hands. A missing “0” is often the problem.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-08-29-prepend-character-to-string/index.html" class="no-external-icon">
+<div class="listing-date">
+Aug 29, 2021
+</div>
+<div class="listing-reading-time">13 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="37" data-categories="UiUyQ2hlYWx0aA==" data-listing-date-sort="1628467200000" data-listing-file-modified-sort="1797515634655" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4488">
+<div class="thumbnail"><a href="./posts/2021-08-09-motorcycle-and-moped-accidents-in-florida/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-08-09-motorcycle-and-moped-accidents-in-florida/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="moped with two riders">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-08-09-motorcycle-and-moped-accidents-in-florida/index.html" class="no-external-icon">Motorcycle and Moped Accidents in Florida</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aGVhbHRo'); return false;">health</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-08-09-motorcycle-and-moped-accidents-in-florida/index.html" class="no-external-icon">
+<p>Florida is the destination for many vacationers. Different transportation modes are available like cars, motorcycles, scooters, mopeds and golf carts. This post explores the accident rate of motorcyles and mopeds at the city level.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-08-09-motorcycle-and-moped-accidents-in-florida/index.html" class="no-external-icon">
+<div class="listing-date">
+Aug 9, 2021
+</div>
+<div class="listing-reading-time">23 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="38" data-categories="Ug==" data-listing-date-sort="1626739200000" data-listing-file-modified-sort="1797515634654" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4400">
+<div class="thumbnail"><a href="./posts/2021-07-20-staying-organized/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-07-20-staying-organized/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="jumbled lego blocks">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-07-20-staying-organized/index.html" class="no-external-icon">Staying Organized in R</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-07-20-staying-organized/index.html" class="no-external-icon">
+<p>When code starts to run into the dozens of lines, it can begin to look like a jumbled box of legos. The parts all go together, but you can easily forget the order and the ultimate goal of the project. Here’s a post to offer an organizational strategy for writing code in Rstudio.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-07-20-staying-organized/index.html" class="no-external-icon">
+<div class="listing-date">
+Jul 20, 2021
+</div>
+<div class="listing-reading-time">22 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="39" data-categories="UiUyQ2ZsZXhkYXNoYm9hcmQ=" data-listing-date-sort="1625443200000" data-listing-file-modified-sort="1797515634652" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2450">
+<div class="thumbnail"><a href="./posts/2021-07-05-footer-for-flexdashboard/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-07-05-footer-for-flexdashboard/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="dashboard with footer">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-07-05-footer-for-flexdashboard/index.html" class="no-external-icon">Footer for Flexdashboard</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZmxleGRhc2hib2FyZA=='); return false;">flexdashboard</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-07-05-footer-for-flexdashboard/index.html" class="no-external-icon">
+<p>You can create a data dashboard in <code>R</code> using the <code>flexdashboard</code> package. In the background, there are a handful of other packages like bootstrap, bootswatch and fontawesome. The generated website did not have a footer though. Here is a mashup of some html and css. The code was posted in a codepen repo.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-07-05-footer-for-flexdashboard/index.html" class="no-external-icon">
+<div class="listing-date">
+Jul 5, 2021
+</div>
+<div class="listing-reading-time">13 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="40" data-categories="UiUyQ2hlYWx0aA==" data-listing-date-sort="1624579200000" data-listing-file-modified-sort="1797515634651" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2925">
+<div class="thumbnail"><a href="./posts/2021-06-25-indiana-birth-outcomes/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-06-25-indiana-birth-outcomes/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="young children playing">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-06-25-indiana-birth-outcomes/index.html" class="no-external-icon">Indiana Birth Outcomes</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aGVhbHRo'); return false;">health</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-06-25-indiana-birth-outcomes/index.html" class="no-external-icon">
+<p>Indiana’s birth outcomes are examined using data from the Annie E. Casey foundation Kids Count website.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-06-25-indiana-birth-outcomes/index.html" class="no-external-icon">
+<div class="listing-date">
+Jun 25, 2021
+</div>
+<div class="listing-reading-time">15 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="41" data-categories="UiUyQ2dncGxvdDI=" data-listing-date-sort="1624320000000" data-listing-file-modified-sort="1797515634650" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2472">
+<div class="thumbnail"><a href="./posts/2021-06-22-women-justices/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-06-22-women-justices/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Justice Sandra Day O&amp;#039;Connor">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-06-22-women-justices/index.html" class="no-external-icon">Women Justices - An International Comparison</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2dwbG90Mg=='); return false;">ggplot2</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-06-22-women-justices/index.html" class="no-external-icon">
+<p>Women serving on their country’s highest courts are a relatively new phenomena. The trend accelerated beginning in the 1990s and now includes countries all over the world of differing economic levels. Women impact both the process and outcome of court decisions when appointed. Additionally, women bolster court legitmacy among marginalized and unrepresented constituencies.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-06-22-women-justices/index.html" class="no-external-icon">
+<div class="listing-date">
+Jun 22, 2021
+</div>
+<div class="listing-reading-time">13 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="42" data-categories="Ug==" data-listing-date-sort="1622851200000" data-listing-file-modified-sort="1797515634716" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="25" data-listing-word-count-sort="4997">
+<div class="thumbnail"><a href="./posts/2021-06-05-us-lynchings/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-06-05-us-lynchings/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Senator Ellender celebrates the blocking of the anti-lynching bill in 1938">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-06-05-us-lynchings/index.html" class="no-external-icon">US Lynchings</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-06-05-us-lynchings/index.html" class="no-external-icon">
+<p>4134 people were killed outside of the judicial process in the United States between 1882 and 1936. Most of the victims were black males living in former slave states of the deep South and were killed by lynching. However, lynchings were not unique to the South and occurred in other places as well.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-06-05-us-lynchings/index.html" class="no-external-icon">
+<div class="listing-date">
+Jun 5, 2021
+</div>
+<div class="listing-reading-time">25 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="43" data-categories="Ug==" data-listing-date-sort="1622332800000" data-listing-file-modified-sort="1797515634648" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2013">
+<div class="thumbnail"><a href="./posts/2021-05-30-tidymodel-tutorial-scripts/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-05-30-tidymodel-tutorial-scripts/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="tidymodels packages">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-05-30-tidymodel-tutorial-scripts/index.html" class="no-external-icon">Tidymodel Tutorials As Scripts</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-05-30-tidymodel-tutorial-scripts/index.html" class="no-external-icon">
+<p>This post is a distillation of the tidymodels tutorials on machine learning. Formatting from the original was shortened and converted to a script with comments. Original tutorials are <span>here</span>. This post is basically my notes from the those tutorials.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-05-30-tidymodel-tutorial-scripts/index.html" class="no-external-icon">
+<div class="listing-date">
+May 30, 2021
+</div>
+<div class="listing-reading-time">11 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="44" data-categories="UiUyQ2VkdWNhdGlvbg==" data-listing-date-sort="1621209600000" data-listing-file-modified-sort="1797515634647" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4069">
+<div class="thumbnail"><a href="./posts/2021-05-17-2020-law-school-attrition-rates-part-2/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-05-17-2020-law-school-attrition-rates-part-2/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="law student">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-05-17-2020-law-school-attrition-rates-part-2/index.html" class="no-external-icon">2020 Law School Attrition Rates Part 2</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZWR1Y2F0aW9u'); return false;">education</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-05-17-2020-law-school-attrition-rates-part-2/index.html" class="no-external-icon">
+<p>This post is part 2 of the law student attrition numbers at ABA-accredited law schools. It attempts to separate the law schools into clusters using principal component analysis, k-means, pam, and hierarchical algorithms.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-05-17-2020-law-school-attrition-rates-part-2/index.html" class="no-external-icon">
+<div class="listing-date">
+May 17, 2021
+</div>
+<div class="listing-reading-time">21 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="45" data-categories="UiUyQ2VkdWNhdGlvbg==" data-listing-date-sort="1620777600000" data-listing-file-modified-sort="1797515634646" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="28" data-listing-word-count-sort="5515">
+<div class="thumbnail"><a href="./posts/2021-05-12-2020-law-school-attrition-rates/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-05-12-2020-law-school-attrition-rates/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="law graduate">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-05-12-2020-law-school-attrition-rates/index.html" class="no-external-icon">2020 Law School Attrition Rates Part 1</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZWR1Y2F0aW9u'); return false;">education</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-05-12-2020-law-school-attrition-rates/index.html" class="no-external-icon">
+<p>This post explores the law student attrition numbers at ABA accredited law schools in the United States.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-05-12-2020-law-school-attrition-rates/index.html" class="no-external-icon">
+<div class="listing-date">
+May 12, 2021
+</div>
+<div class="listing-reading-time">28 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="46" data-categories="UiUyQ21hZ3JpdHRy" data-listing-date-sort="1620518400000" data-listing-file-modified-sort="1797515634644" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4046">
+<div class="thumbnail"><a href="./posts/2021-05-09-piping-r-code-with-magrittr/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-05-09-piping-r-code-with-magrittr/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="piping code with magrittr">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-05-09-piping-r-code-with-magrittr/index.html" class="no-external-icon">Piping R Code with Magrittr</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFncml0dHI='); return false;">magrittr</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-05-09-piping-r-code-with-magrittr/index.html" class="no-external-icon">
+<p>I’ve been piping code with dplyr for several years now. But because I use it so often, I thought it was time for a refresher and some renewed investigation. Sometimes, revisiting a topic can help break me out of a programming funk. And sure enough, some new methods were discovered.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-05-09-piping-r-code-with-magrittr/index.html" class="no-external-icon">
+<div class="listing-date">
+May 9, 2021
+</div>
+<div class="listing-reading-time">21 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="47" data-categories="UiUyQ3NoaW55" data-listing-date-sort="1620259200000" data-listing-file-modified-sort="1797515634643" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2096">
+<div class="thumbnail"><a href="./posts/2021-05-06-first-predictive-shiny-app/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-05-06-first-predictive-shiny-app/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="shiny application logo">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-05-06-first-predictive-shiny-app/index.html" class="no-external-icon">A First Predictive Shiny App</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2hpbnk='); return false;">shiny</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-05-06-first-predictive-shiny-app/index.html" class="no-external-icon">
+<p>This shiny app takes the speed in miles per hour of a car and estimates the distance in feet to stop, using data from the 1920s.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-05-06-first-predictive-shiny-app/index.html" class="no-external-icon">
+<div class="listing-date">
+May 6, 2021
+</div>
+<div class="listing-reading-time">11 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="48" data-categories="UiUyQ3Bsb3RseQ==" data-listing-date-sort="1618790400000" data-listing-file-modified-sort="1797515634642" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4554">
+<div class="thumbnail"><a href="./posts/2021-04-19-commercial-fish-production-in-the-great-lakes/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-04-19-commercial-fish-production-in-the-great-lakes/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="bloaters fish">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-04-19-commercial-fish-production-in-the-great-lakes/index.html" class="no-external-icon">Commercial Fish Production in the Great Lakes</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cGxvdGx5'); return false;">plotly</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-04-19-commercial-fish-production-in-the-great-lakes/index.html" class="no-external-icon">
+<p>The Great Lakes Fishery Commission (GLFC) published data on the commercial fish catch in the Great Lakes from 1867 to 2015. Each lake is unique and its features impact what fish are present, their composition over time and the overall volume of commercial fish catch.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-04-19-commercial-fish-production-in-the-great-lakes/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 19, 2021
+</div>
+<div class="listing-reading-time">23 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="49" data-categories="UiUyQ21hcHMlMkNsZWFmbGV0JTJDZ2dhbmltYXRlJTJDZ2dwbG90Mg==" data-listing-date-sort="1618012800000" data-listing-file-modified-sort="1797515634641" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2737">
+<div class="thumbnail"><a href="./posts/2021-04-10-us-post-offices-in-kentucky/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-04-10-us-post-offices-in-kentucky/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="rural post office">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-04-10-us-post-offices-in-kentucky/index.html" class="no-external-icon">US Post Offices in Kentucky</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bWFwcw=='); return false;">maps</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZmxldA=='); return false;">leaflet</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2dhbmltYXRl'); return false;">gganimate</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2dwbG90Mg=='); return false;">ggplot2</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-04-10-us-post-offices-in-kentucky/index.html" class="no-external-icon">
+<p>Data can yield new insights and enrich our understanding of history. A new book by historian Cameron Blevins takes the location of U.S. post offices from 1639 to 2000 and plots them on a map by date of their establishment. The visual display shows the expansion of the American colonies westward.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-04-10-us-post-offices-in-kentucky/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 10, 2021
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="50" data-categories="UiUyQ2xpc3Q=" data-listing-date-sort="1617494400000" data-listing-file-modified-sort="1797515634640" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2496">
+<div class="thumbnail"><a href="./posts/2021-04-04-convert-list-of-unequal-length-to-dataframe/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-04-04-convert-list-of-unequal-length-to-dataframe/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="list of unequal lengths">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-04-04-convert-list-of-unequal-length-to-dataframe/index.html" class="no-external-icon">Convert List of Unequal Length to Dataframe</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGlzdA=='); return false;">list</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-04-04-convert-list-of-unequal-length-to-dataframe/index.html" class="no-external-icon">
+<p>Lists as a data type can be confusing but also useful. They can hold data of different types and lengths, making them very versatile. Lists can be named or nested and have the same or different lengths. This post deals with converting a list to a dataframe when it has unequal lengths.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-04-04-convert-list-of-unequal-length-to-dataframe/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 4, 2021
+</div>
+<div class="listing-reading-time">13 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="51" data-categories="UiUyQ2ltbWlncmF0aW9uJTJDcnZlc3Q=" data-listing-date-sort="1617235200000" data-listing-file-modified-sort="1797515634639" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2172">
+<div class="thumbnail"><a href="./posts/2021-04-01-us-immigration-policies-in-the-trump-administration/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-04-01-us-immigration-policies-in-the-trump-administration/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="immigration sign">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-04-01-us-immigration-policies-in-the-trump-administration/index.html" class="no-external-icon">US Immigration Policies in the Trump Administration</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aW1taWdyYXRpb24='); return false;">immigration</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cnZlc3Q='); return false;">rvest</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-04-01-us-immigration-policies-in-the-trump-administration/index.html" class="no-external-icon">
+<p>This post presents a timeline of US immigration policy from the Immigration Policy Tracking Project and Professor Lucas Guttentag.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-04-01-us-immigration-policies-in-the-trump-administration/index.html" class="no-external-icon">
+<div class="listing-date">
+Apr 1, 2021
+</div>
+<div class="listing-reading-time">11 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="52" data-categories="UiUyQ2Jpb2xvZ3k=" data-listing-date-sort="1616803200000" data-listing-file-modified-sort="1797515634638" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3516">
+<div class="thumbnail"><a href="./posts/2021-03-27-animal-ageing-and-longevity/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-03-27-animal-ageing-and-longevity/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="greenland shark">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-03-27-animal-ageing-and-longevity/index.html" class="no-external-icon">Animal Ageing and Longevity</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YmlvbG9neQ=='); return false;">biology</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-03-27-animal-ageing-and-longevity/index.html" class="no-external-icon">
+<p>This post uses a data set on animal ageing and longevity. It is compiled and maintained by the Human Ageing and Genomics Resources (“HAGR”) and is located at the <span>senescence.info website</span> website.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-03-27-animal-ageing-and-longevity/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 27, 2021
+</div>
+<div class="listing-reading-time">18 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="53" data-categories="UiUyQ3dvcmRjbG91ZA==" data-listing-date-sort="1616198400000" data-listing-file-modified-sort="1797515634636" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4466">
+<div class="thumbnail"><a href="./posts/2021-03-20-lost-cargo-in-wisconsin-shipwrecks/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-03-20-lost-cargo-in-wisconsin-shipwrecks/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="wordcloud">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-03-20-lost-cargo-in-wisconsin-shipwrecks/index.html" class="no-external-icon">Lost Cargo in Wisconsin Shipwrecks</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('d29yZGNsb3Vk'); return false;">wordcloud</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-03-20-lost-cargo-in-wisconsin-shipwrecks/index.html" class="no-external-icon">
+<p>The Wisconsin Historical Society created a database of shipwrecks in its waters. The shipwrecks occurred between the years 1679 and 1981. The total number of observations with location data was 615. A text field was included describing the cargo of the ships. A wordcloud of the most frequently used words is created from the text field.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-03-20-lost-cargo-in-wisconsin-shipwrecks/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 20, 2021
+</div>
+<div class="listing-reading-time">23 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="54" data-categories="UiUyQ2xlYWZsZXQ=" data-listing-date-sort="1616112000000" data-listing-file-modified-sort="1797515634635" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="17">
+<div class="thumbnail"><a href="./posts/2021-03-19-shipwrecks-of-wisconsin/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-03-19-shipwrecks-of-wisconsin/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="wisconsin shipwreck">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-03-19-shipwrecks-of-wisconsin/index.html" class="no-external-icon">Shipwrecks of Wisconsin</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZmxldA=='); return false;">leaflet</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-03-19-shipwrecks-of-wisconsin/index.html" class="no-external-icon">
+<p>hello</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-03-19-shipwrecks-of-wisconsin/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 19, 2021
+</div>
+<div class="listing-reading-time">1 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="55" data-categories="Ug==" data-listing-date-sort="1615334400000" data-listing-file-modified-sort="1797515634634" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2619">
+<div class="thumbnail"><a href="./posts/2021-03-10-navigational-aid-characteristics-in-the-great-lakes/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-03-10-navigational-aid-characteristics-in-the-great-lakes/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="standard nautical chart with buoys">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-03-10-navigational-aid-characteristics-in-the-great-lakes/index.html" class="no-external-icon">Navigational Aid Characteristics in the Great Lakes</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-03-10-navigational-aid-characteristics-in-the-great-lakes/index.html" class="no-external-icon">
+<p>There is a wide variety of navigational aids and they are classified according to an international system.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-03-10-navigational-aid-characteristics-in-the-great-lakes/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 10, 2021
+</div>
+<div class="listing-reading-time">14 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="56" data-categories="UiUyQ2xlYWZsZXQ=" data-listing-date-sort="1615075200000" data-listing-file-modified-sort="1797515634633" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="109" data-listing-word-count-sort="21654">
+<div class="thumbnail"><a href="./posts/2021-03-07-michigan-lighthouses/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-03-07-michigan-lighthouses/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="black and white lighthouse in Luddington State Park">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-03-07-michigan-lighthouses/index.html" class="no-external-icon">Lighthouses of the Great Lakes</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZmxldA=='); return false;">leaflet</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-03-07-michigan-lighthouses/index.html" class="no-external-icon">
+<p>This post uses the United States Coast Guard data to plot navigation aides. Many observations were dropped for incomplete data, but those with a dwelling were colored differently. Buoys were omitted too.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-03-07-michigan-lighthouses/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 7, 2021
+</div>
+<div class="listing-reading-time">109 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="57" data-categories="UiUyQ2h1Z28lMkNibG9nZG93bg==" data-listing-date-sort="1614988800000" data-listing-file-modified-sort="1797515634632" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2073">
+<div class="thumbnail"><a href="./posts/2021-03-06-my-hugo-archetype-for-r-blogdown/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-03-06-my-hugo-archetype-for-r-blogdown/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="archetype is another word for model">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-03-06-my-hugo-archetype-for-r-blogdown/index.html" class="no-external-icon">My Hugo Archetype for R Blogdown</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aHVnbw=='); return false;">hugo</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YmxvZ2Rvd24='); return false;">blogdown</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-03-06-my-hugo-archetype-for-r-blogdown/index.html" class="no-external-icon">
+<p>An archetype is a model to follow in drafting a post. A number of other synomyms also come to mind like form, template, outline, scaffold or layout. An archetype is a model kept within the archetypes folder in hugo. It’s a smart way to bring consistency to your posts. Below is the archetype I use in rending an <code>R</code> analysis.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-03-06-my-hugo-archetype-for-r-blogdown/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 6, 2021
+</div>
+<div class="listing-reading-time">11 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="58" data-categories="UiUyQ3hsbTI=" data-listing-date-sort="1614902400000" data-listing-file-modified-sort="1797515634630" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4002">
+<div class="thumbnail"><a href="./posts/2021-03-05-xml-to-dataframe/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-03-05-xml-to-dataframe/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="xml code screenshot">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-03-05-xml-to-dataframe/index.html" class="no-external-icon">How to Convert XML to Dataframe Using Xlm2</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('eGxtMg=='); return false;">xlm2</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-03-05-xml-to-dataframe/index.html" class="no-external-icon">
+<p>Everytime I run into a file with an <code>.xml</code> extension, I cringe. Though, admittedly, it’s a file format that you have to be familiar with when it comes to sending and receiving data over the web. <code>R</code> has a package <code>xlm2</code> to assist in the conversion of nested data to tabular data.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-03-05-xml-to-dataframe/index.html" class="no-external-icon">
+<div class="listing-date">
+Mar 5, 2021
+</div>
+<div class="listing-reading-time">21 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="59" data-categories="Z28lMkNodWdv" data-listing-date-sort="1613692800000" data-listing-file-modified-sort="1797515634629" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="562">
+<div class="thumbnail"><a href="./posts/2021-02-19-ten-tips-to-working-with-go-templates/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-02-19-ten-tips-to-working-with-go-templates/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="go logo">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-02-19-ten-tips-to-working-with-go-templates/index.html" class="no-external-icon">Primer on Working with Go Templates</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z28='); return false;">go</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aHVnbw=='); return false;">hugo</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-02-19-ten-tips-to-working-with-go-templates/index.html" class="no-external-icon">
+<p>Knowing a little bit about the go templating language will help you understand the syntax of layout templates in HUGO.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-02-19-ten-tips-to-working-with-go-templates/index.html" class="no-external-icon">
+<div class="listing-date">
+Feb 19, 2021
+</div>
+<div class="listing-reading-time">3 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="60" data-categories="aHVnbyUyQ2dv" data-listing-date-sort="1613692800000" data-listing-file-modified-sort="1797515634627" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="261">
+<div class="thumbnail"><a href="./posts/2021-02-19-hugo-site-variables/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-02-19-hugo-site-variables/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="hugo logo">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-02-19-hugo-site-variables/index.html" class="no-external-icon">HUGO Variables</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('aHVnbw=='); return false;">hugo</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z28='); return false;">go</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-02-19-hugo-site-variables/index.html" class="no-external-icon">
+<p>Inspecting a hugo website will reveal templates dependent on variables. You have to have an understanding of what variables are available and under what circumstances. Careful reading of hugo documentation is helpful, but here are a few tips.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-02-19-hugo-site-variables/index.html" class="no-external-icon">
+<div class="listing-date">
+Feb 19, 2021
+</div>
+<div class="listing-reading-time">2 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="61" data-categories="UiUyQ2h0bWx3aWRnZXQlMkNEVCUyQ2xlYWZsZXQlMkNwbG90bHklMkNzaWdtYWpz" data-listing-date-sort="1613347200000" data-listing-file-modified-sort="1797515634626" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="257" data-listing-word-count-sort="51360">
+<div class="thumbnail"><a href="./posts/2021-02-15-insert-htmlwidget/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-02-15-insert-htmlwidget/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="leaflet map of Evansville">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-02-15-insert-htmlwidget/index.html" class="no-external-icon">Insert HTML Widgets in Blogdown</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aHRtbHdpZGdldA=='); return false;">htmlwidget</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RFQ='); return false;">DT</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('bGVhZmxldA=='); return false;">leaflet</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('cGxvdGx5'); return false;">plotly</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2lnbWFqcw=='); return false;">sigmajs</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-02-15-insert-htmlwidget/index.html" class="no-external-icon">
+<p>Blogdown &amp; Hugo allow for the insertion of html widgets like leaflet. This is a huge time saver because one doesn’t need to learn java and can instead stay within the <code>R</code> environment.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-02-15-insert-htmlwidget/index.html" class="no-external-icon">
+<div class="listing-date">
+Feb 15, 2021
+</div>
+<div class="listing-reading-time">257 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="62" data-categories="UiUyQ2h1Z28lMkNibG9nZG93biUyQ2h1Z28tdGhlbWU=" data-listing-date-sort="1613001600000" data-listing-file-modified-sort="1797515634623" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="537">
+<div class="thumbnail"><a href="./posts/2021-02-11-ten-things-to-remember-with-blogdown/index.html" class="no-external-icon">
+
+<img loading="lazy" data-src="./posts/2021-02-11-ten-things-to-remember-with-blogdown/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="hugo and blogdown logos">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/2021-02-11-ten-things-to-remember-with-blogdown/index.html" class="no-external-icon">Ten Tips to Working with Blogdown</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aHVnbw=='); return false;">hugo</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YmxvZ2Rvd24='); return false;">blogdown</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('aHVnby10aGVtZQ=='); return false;">hugo-theme</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/2021-02-11-ten-things-to-remember-with-blogdown/index.html" class="no-external-icon">
+<p>hello</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/2021-02-11-ten-things-to-remember-with-blogdown/index.html" class="no-external-icon">
+<div class="listing-date">
+Feb 11, 2021
+</div>
+<div class="listing-reading-time">3 min</div>
+</a>
+</div>
+</div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 <nav id="listing-pagination" class="listing-pagination" aria-label="Page Navigation">

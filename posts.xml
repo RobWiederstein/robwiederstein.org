@@ -6,9 +6,9 @@
       version="2.0">
 <channel>
 <title>Rob Wiederstein</title>
-<link>https://www.robwiederstein.org/</link>
-<atom:link href="https://www.robwiederstein.org/index.xml" rel="self" type="application/rss+xml"/>
-<description>Rob Wiederstein writes about coding, data analysis in R, and public policy.</description>
+<link>https://www.robwiederstein.org/posts.html</link>
+<atom:link href="https://www.robwiederstein.org/posts.xml" rel="self" type="application/rss+xml"/>
+<description>Every post on coding, data analysis in R, and public policy, newest first.</description>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
