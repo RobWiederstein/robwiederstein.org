@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rob Wiederstein">
+<meta name="dcterms.date" content="2021-04-19">
+<meta name="description" content="The Great Lakes Fishery Commission (GLFC) published data on the commercial fish catch in the Great Lakes from 1867 to 2015. Each lake is unique and its features impact what fish are present, their composition over time and the overall volume of commercial fish catch.">
+
+<title>Commercial Fish Production in the Great Lakes – Rob Wiederstein</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6823fb1a1f86330def31a3cd51c7890c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preload" href="../../fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<!-- Quarto writes this tag only when search is on; its listing script needs it -->
+<meta name="quarto:offset" content="/">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Commercial Fish Production in the Great Lakes – Rob Wiederstein">
+<meta property="og:description" content="The Great Lakes Fishery Commission (GLFC) published data on the commercial fish catch in the Great Lakes from 1867 to 2015. Each lake is unique and its features impact what fish are present, their composition over time and the overall volume of commercial fish catch.">
+<meta property="og:image" content="https://robwiederstein.org/posts/2021-04-19-commercial-fish-production-in-the-great-lakes/lake-michigan-bloaters.jpg">
+<meta property="og:site_name" content="Rob Wiederstein">
+<meta property="og:image:height" content="420">
+<meta property="og:image:width" content="800">
+<meta property="og:image:alt" content="bloaters fish">
+<meta name="twitter:title" content="Commercial Fish Production in the Great Lakes – Rob Wiederstein">
+<meta name="twitter:description" content="The Great Lakes Fishery Commission (GLFC) published data on the commercial fish catch in the Great Lakes from 1867 to 2015. Each lake is unique and its features impact what fish are present, their composition over time and the overall volume of commercial fish catch.">
+<meta name="twitter:image" content="https://robwiederstein.org/posts/2021-04-19-commercial-fish-production-in-the-great-lakes/thumb.webp">
+<meta name="twitter:image:alt" content="bloaters fish">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo light-content">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Rob Wiederstein</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://recipes.robwiederstein.org"> 
+<span class="menu-text">Recipes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a>
+  <ul class="collapse">
+  <li><a href="#general" id="toc-general" class="nav-link" data-scroll-target="#general">General</a></li>
+  <li><a href="#lake-productivity" id="toc-lake-productivity" class="nav-link" data-scroll-target="#lake-productivity">Lake Productivity</a></li>
+  <li><a href="#fisheries" id="toc-fisheries" class="nav-link" data-scroll-target="#fisheries">Fisheries</a></li>
+  <li><a href="#economic-impact" id="toc-economic-impact" class="nav-link" data-scroll-target="#economic-impact">Economic Impact</a></li>
+  </ul></li>
+  <li><a href="#notable-species" id="toc-notable-species" class="nav-link" data-scroll-target="#notable-species">Notable Species</a>
+  <ul class="collapse">
+  <li><a href="#sea-lampreys" id="toc-sea-lampreys" class="nav-link" data-scroll-target="#sea-lampreys">Sea lampreys</a></li>
+  <li><a href="#lake-whitefish" id="toc-lake-whitefish" class="nav-link" data-scroll-target="#lake-whitefish">Lake Whitefish</a></li>
+  <li><a href="#alewife" id="toc-alewife" class="nav-link" data-scroll-target="#alewife">Alewife</a></li>
+  <li><a href="#salmon" id="toc-salmon" class="nav-link" data-scroll-target="#salmon">Salmon</a></li>
+  <li><a href="#mussels-round-goby" id="toc-mussels-round-goby" class="nav-link" data-scroll-target="#mussels-round-goby">Mussels &amp; Round Goby</a></li>
+  </ul></li>
+  <li><a href="#data-and-model" id="toc-data-and-model" class="nav-link" data-scroll-target="#data-and-model">Data and model</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#appendixspecies-grouping" id="toc-appendixspecies-grouping" class="nav-link" data-scroll-target="#appendixspecies-grouping"><span id="appendix">Appendix–Species Grouping</span></a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#disclaimer" id="toc-disclaimer" class="nav-link" data-scroll-target="#disclaimer">Disclaimer</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Commercial Fish Production in the Great Lakes</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">plotly</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    The Great Lakes Fishery Commission (GLFC) published data on the commercial fish catch in the Great Lakes from 1867 to 2015. Each lake is unique and its features impact what fish are present, their composition over time and the overall volume of commercial fish catch.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rob Wiederstein </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">April 19, 2021</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<script src="index_files/header-attrs/header-attrs.js"></script>
+<script src="index_files/kePrint/kePrint.js"></script>
+<link href="index_files/lightable/lightable.css" rel="stylesheet">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="lake-michigan-bloaters.webp" class="img-fluid figure-img" alt="bloaters fish"></p>
+<figcaption>Bloaters harvested from Lake Michigan. Photo by Katie Steiger/Meister/USFWS. Cropped from original.</figcaption>
+</figure>
+</div>
+<section id="overview" class="level1">
+<h1>Overview</h1>
+<p>The Great Lakes Fishery Commission (GLFC) published data on the commercial fish catch in the Great Lakes from 1867 to 2015.<span class="citation"><a href="#ref-baldwinCommercialFishProduction2018" role="doc-biblioref">[1]</a></span> Commercial catch records are an important indicator of the health of the fishing stocks and the lake ecology in general. Each lake is unique and its features impact what fish are present, their composition over time and the overall volume of commercial fish catch.</p>
+<iframe src="https://rob-wiederstein.shinyapps.io/fish-app/?showcase=0" width="100%" height="800px">
+</iframe>
+</section>
+<section id="background" class="level1">
+<h1>Background</h1>
+<section id="general" class="level2">
+<h2 data-anchor-id="general">General</h2>
+<p>The Great Lakes are comprised of, moving west to east: Superior, Michigan, Huron, Saint Claire, Erie and Ontario. According to the National Oceanic and Atmospheric Administration (NOAA), the Great Lakes contain 95% of the country’s surface fresh water supply, have a surface area of 94,000 square miles, and are encircled by 9,000 miles of shoreline. Also known as the “Laurentian Great Lakes,” they “comprise the largest surface freshwater system in the world.” <span class="citation"><a href="#ref-taylorChangingFaceGreat2019" role="doc-biblioref">[2]</a></span> Niagra Falls acted as a natural barrier separating Lake Ontario from the rest of the Great Lakes and preventing the westward migration of invasive species.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:lake-profile"></span> <img src="great-lakes-system-profile.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Based on surface area, Lake Superior is the least productive in commercial fishing, while Lake Erie with its shallow bottom and southern orientation, is the most productive of the Great Lakes."></p>
+<p>Figure 1: Based on surface area, Lake Superior is the least productive in commercial fishing, while Lake Erie with its shallow bottom and southern orientation, is the most productive of the Great Lakes.</p>
+</div>
+</section>
+<section id="lake-productivity" class="level2">
+<h2 data-anchor-id="lake-productivity">Lake Productivity</h2>
+<p>Lakes are classfied by their “trophic” state–their ability to sustain aquatic life. Oligotrophic lakes are nutrient poor, clear, and deep with little detritus on the bottom. There are few fish and, when present, they are of small size. In contrast, eutrophic lakes are nutrient rich, turbid, shallow, with high algae concentrations and organic matter on the bottom. The lake sustains large quantities of fish. Lakes that are in the middle are referred to as mesotrophic.</p>
+<p>Many have attempted to estimate lake productivity using different measures and there are competing viewpoints on the appropriate methods. A widely used measure is the trophic state index for lakes, first conceived and proposed by Robert M. Carlson in 1977.<span class="citation"><a href="#ref-carlsonTrophicStateIndex1977" role="doc-biblioref">[3]</a></span> The Trophic State Index (TSI) is computed from commonly accepted measures like nutrient concentrations (i.e.&nbsp;phosphorous), biomass concentrations (i.e.&nbsp;clorophyll), and water clarity (secchi disk readings). Like the Richter Score for earthquakes, the index permits the trophic condition of a lake to be easily explained to a layperson with a TSI score of 0 to 100. <span class="citation"><a href="#ref-carlsonTrophicStateIndex1977" role="doc-biblioref">[3]</a></span></p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:trophic-state-index-table"></span> <img src="trophic_state_index.webp" class="img-fluid" style="width:90.0%" loading="lazy" decoding="async" alt="Note how phosphorous and chlorophyll concentrations increase as water clarity decreases.[@carlsonTrophicStateIndex1977]"></p>
+<p>Figure 2: Note how phosphorous and chlorophyll concentrations increase as water clarity decreases.<span class="citation"><a href="#ref-carlsonTrophicStateIndex1977" role="doc-biblioref">[3]</a></span></p>
+</div>
+<p>Lakes with high TSI scores are highly productive whereas lakes with low TSI scores are not. “The overwhelming evidence from” many, many studies “is that, as lakes become more eutrophic,”–whether measured by TSI scores or other means–“the standing crops, productivity, and yields of fish increase.”<span class="citation"><a href="#ref-bachmannRelationsTrophicState2011" role="doc-biblioref">[4]</a></span> This conclusion has also been expanded to include species considered to be sports fish as well.<span class="citation"><a href="#ref-bachmannRelationsTrophicState2011" role="doc-biblioref">[4]</a></span> However, in one large Florida study, only 75% of the variance in fish production could be explained by trophic state and the author described its use as a predictor as “imprecise.” <span class="citation"><a href="#ref-bachmannRelationsTrophicState2011" role="doc-biblioref">[4]</a></span></p>
+<p>“As freshwater bodies, the Great Lakes are less productive than the oceans if climate is held constant.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span> “Middle-latitude freshwater lakes are by no means nutrient poor, but they typically rank low in primary productivity compared with oceanic and tropical environments.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span></p>
+<p>When measured by the amount of microscopic plant productivity, Lake Erie is the most productive, followed by Lake Ontario, Lake Michigan, Lake Huron, and finally Lake Superior. <span class="citation"><a href="#ref-hallMethodsAssessingAquatic1975" role="doc-biblioref">[6]</a></span> “Of the five Laurentian Great Lakes, Superior and Huron and to a lesser extent Michigan are still relatively unproductive, whereas Ontario and Erie, particularly Erie’s western basin, are rich in nutrients and support a dense plant life. <span class="citation"><a href="#ref-hallMethodsAssessingAquatic1975" role="doc-biblioref">[6]</a></span>”In contrast, daily productivity in Lake Erie may be as much as 45 times greater than that of Lake Superior."</p>
+</section>
+<section id="fisheries" class="level2">
+<h2 data-anchor-id="fisheries">Fisheries</h2>
+<p>“The United States and Canadian Great Lakes fisheries are experiencing a long-term decline.”<span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span>“In the 1800s, fish harvests in the Great Lakes were greater than they are today, and the long record suggests that the industry has experienced a continued pattern of fluctuations in harvests, species abundance, and demand for the product.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span> “Annual harvests in U.S. waters dropped from around 23,000 metric tons per year in 1980 to 9,000 metric tons per year in 2011.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span> "Historically, the Great Lakes system supported abundant populations of commercially-important fish species such as Lake Trout , Atlantic Salmon, Lake Whitefish, deepwater ciscoes (e.g.&nbsp;Bloater), Walleye, and Yellow Perch. <span class="citation"><a href="#ref-taylorChangingFaceGreat2019" role="doc-biblioref">[2]</a></span></p>
+</section>
+<section id="economic-impact" class="level2">
+<h2 data-anchor-id="economic-impact">Economic Impact</h2>
+<p>At the national level when marine waters are included, commercial fishing contributes over 5.2 billion to the economy and supports approximately 1.2 million jobs, while recreational fishing contributes over 122 billion to the economy and supports 440,000 jobs." <span class="citation"><a href="#ref-taylorChangingFaceGreat2019" role="doc-biblioref">[2]</a></span> The "Great Lakes commercial fisheries, while locally and regionally of great importance, continue to decline, and today they contribute less than 1 percent of the billions of dollars a year to the regional economy that are attributed to recreational fisheries.<span class="citation"><a href="#ref-taylorChangingFaceGreat2019" role="doc-biblioref">[2]</a></span> Great Lakes commercial fishing is a fraction of recreational fishing and tourism, contributing less than one percent to the regional economy.<span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span></p>
+<p>The commercial fishing industry has been buffeted by environmental changes over the last eighty years, “beginning with the sea lamprey invasion of the 1940s.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span> Since then, a variety of factors have impacted commercial fishing like overfishing, pollution, invasive species, technology and regulation.</p>
+</section>
+</section>
+<section id="notable-species" class="level1">
+<h1>Notable Species</h1>
+<p>The species below are routinely mentioned in the literature and history regarding the health of Great Lakes fish stocks.</p>
+<section id="sea-lampreys" class="level2">
+<h2 data-anchor-id="sea-lampreys">Sea lampreys</h2>
+<p>“Of all the problems the Great Lakes fishery has faced over the years, none has been more vexing than that of the sea lamprey.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span> Sea lampreys are an invasive species to the Great Lakes migrating from the Atlantic Ocean. They attach to their host with their circular rows of teeth and survive on the fluids of their host. Lampreys could be found in Lake Ontario and moved westward when the Welland Canal bypassed Niagra Falls. They devastated the fishing stocks of the Great Lakes, gradually moving westward from Lake Ontario in the 1850s. The primary control method is through chemicals collectively known as lampricides. The chemicals target lamprey larvae in the tributaries surrounding the Great Lakes. According to the Great Lakes Fishery Commission <a href="http://www.glfc.org/control.php">website</a>, about 200 areas are targeted for lampricide treatment.</p>
+<p>The sea lamprey never has become well established in Lake Erie.<span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span>. The lake trout (Salvelinus namaycush), probably the most prized fish of the Great Lakes, was its [the lamprey’s] favorite target," though they attack other prize sports fish too. <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span></p>
+</section>
+<section id="lake-whitefish" class="level2">
+<h2 data-anchor-id="lake-whitefish">Lake Whitefish</h2>
+<p>“One of the Great Lakes’ most productive species had been the lake whitefish (Coregonus clupeaformis) until overfishing and poor recruitment led to a collapse of the whitefish harvest in the 1890s.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span></p>
+</section>
+<section id="alewife" class="level2">
+<h2 data-anchor-id="alewife">Alewife</h2>
+<p>Alewife “is best known for its invasion of the Great Lakes via the Welland Canal. Its population surged between the 1950s and 1980s to the detriment of many native species of fish. In an effort to control them biologically, Pacific salmon were introduced, only partially successfully.” <a href="https://en.wikipedia.org/wiki/Alewife_(fish)">Wikpedia</a> Treated differently than the lamprey, it “became a commercial species, with thousands of tons sold to pet food processors and as bait to the Atlantic Coast lobster industry.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span> The “alewife abundance grew to shocking proportions by the mid-1960s, when billions of the small fish washed up on the shores of Lake Michigan where they fouled swimming beaches.”<span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span></p>
+</section>
+<section id="salmon" class="level2">
+<h2 data-anchor-id="salmon">Salmon</h2>
+<p>“Pacific salmonine species, introduced after lamprey control had begun, proved to be eager consumers of the alewife.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span> “Beginning in 1964, shipments of Coho Salmon eggs (&gt;1 million) and Chinook Salmon eggs (&gt;3 million) were sent to Michigan from hatcheries in Oregon and Washington.” <span class="citation"><a href="#ref-taylorChangingFaceGreat2019" role="doc-biblioref">[2]</a></span> “Today, Coho Salmon, Chinook Salmon, and Steelhead are considered the most socioeconomically valuable fishes in the Great Lakes basin.” <span class="citation"><a href="#ref-taylorChangingFaceGreat2019" role="doc-biblioref">[2]</a></span> “The three Pacific species were not introduced for the commercial fishery, but rather as a means for stimulating sport fishing.” <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span> Alewife population declined and salmon populations soon followed. Control of alewife led to a booming walleye population. <span class="citation"><a href="#ref-zieglerEnvironmentCultureGreat2014" role="doc-biblioref">[5]</a></span></p>
+</section>
+<section id="mussels-round-goby" class="level2">
+<h2 data-anchor-id="mussels-round-goby">Mussels &amp; Round Goby</h2>
+<p>Zebra and quagga mussels entered the Great Lakes in the 1980s, having originated from lakes in Russia, and likely carried by ocean going ships. The goby (Neogobius melanostomus), a round, soft-bodied fish, also seem to have entered the Great Lakes in ocean-going ships and feeds on mussels and fish eggs.</p>
+</section>
+</section>
+<section id="data-and-model" class="level1">
+<h1>Data and model</h1>
+<p>From the GLFC <a href="http://www.glfc.org/great-lakes-databases.php">website</a>, “records of commercial fish production in the Great Lakes were collected as early as 1867 in Canada and 1879 in the United States.” However, the information was not consolidated until the establishment of the International Board of Inquiry for the Great Lakes Fisheries in 1940. After a multi decade lapse, the GLFC republished the 1867 to 1940 fishing data again in 1962 along with the data from 1940 to 1962. The GLFC has continued to act as a collector and repository of the information with the most recent data available from 2015.</p>
+<p>In the GLFC <a href="http://www.glfc.org/commercial/COMMERCIAL%20FISH%20PRODUCTION_Notes%20on%20Statistics.pdf">“Notes on Statistics”</a> two passages are significant in interpreting the data. The first was regarding weight. “Production amounts in each jurisdiction in a lake were rounded to the nearest thousand pounds after sums were calculated. (The sum of rounded amounts from the various jurisdictions will not necessarily correspond to the rounded total for the entire lake.) A blank indicates no catch report. A lake total for the species in question is not computed when the lack of a catch report is assumed attributable to zero catch.”</p>
+<p>The second significant passage in the “Notes on Statistics” was on the species field. “Confusion as to fish names and the combining of catches of species that are in the same market category or that resemble each other introduced considerable uncertainty into the statistics for many of the early years.” In the data, the species are listed alphabetically by their common name, rather than their phylogenetic order.</p>
+<p>The most problematic portion of this dataset was the <code>species</code> field. Upon import of the dataset, there were 55 number of unique values. Some of the text fields were exceptionally long which makes them difficult to use in code. Long variable names often present awkward spacing in charts and graphs. Ultimately, the variables were shortened and narrowed to 34 unique names, but the distillation was the result of the author’s subjective judgment.</p>
+<p>There were common patterns in the <code>species</code> field. First, there were misspellings. <code>amercian</code> was changed to <code>american</code>. Second, singular were changed to plural. For example, <code>chub</code> was changed to <code>chubs</code>. Third, names were shortened. <code>chinook</code>, <code>coho</code>, and <code>pacific</code> were shortened to just <code>salmon</code>. Fourth, there were substantive changes too. <code>blue pike</code> was changed to <code>walleye</code>, because of some controversy over its appropriate taxonomy. The complete list of changes is in the <a href="#appendixspecies-grouping">Appendix</a>.</p>
+</section>
+<section id="results" class="level1">
+<h1>Results</h1>
+<p>The data were filtered to the latest year available and the total commercial catch was determined by lake and species. The largest catch was rainbow smelt from Lake Erie. Six of the top 10 catches by weight were from Lake Erie. Lake whitefish was the largest catch for both Lake Superior and Lake Huron. Lakes Ontario and Michigan did not make the top 10 list.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">year</th>
+<th style="text-align: left;">lake</th>
+<th style="text-align: left;">species</th>
+<th style="text-align: right;">kg</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Erie</td>
+<td style="text-align: left;">rainbow smelt</td>
+<td style="text-align: right;">3779.79</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Erie</td>
+<td style="text-align: left;">yellow perch</td>
+<td style="text-align: right;">2608.61</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Erie</td>
+<td style="text-align: left;">white bass</td>
+<td style="text-align: right;">2249.36</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Erie</td>
+<td style="text-align: left;">walleye</td>
+<td style="text-align: right;">2214.89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Huron</td>
+<td style="text-align: left;">lake whitefish</td>
+<td style="text-align: right;">1562.17</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Michigan</td>
+<td style="text-align: left;">lake whitefish</td>
+<td style="text-align: right;">1403.87</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Superior</td>
+<td style="text-align: left;">lake whitefish</td>
+<td style="text-align: right;">1303.64</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Erie</td>
+<td style="text-align: left;">white perch</td>
+<td style="text-align: right;">1217.44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Superior</td>
+<td style="text-align: left;">cisco</td>
+<td style="text-align: right;">814.65</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">Erie</td>
+<td style="text-align: left;">drum</td>
+<td style="text-align: right;">574.25</td>
+</tr>
+</tbody>
+</table>
+<p>In order to make fair comparisons between the lakes, a measure of yield was derived. Fish production was scaled to lake size in surface area. When considering the size of a lake, Lake Erie led the other lakes in terms of fish catch in kilograms per square kilometer.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:plot-lake-production"></span> <img src="index_files/figure-html/plot-lake-production-1.svg" class="img-fluid" loading="lazy" decoding="async" width="672" alt="Fish production in pounds per square mile."></p>
+<p>Figure 3: Fish production in pounds per square mile.</p>
+</div>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>Commerical fishing is a challenging business. Fish populations have changed over time and the composition of the fish has changed as well. Invasive species like the Sea Lamprey and the Alewife have decimated native species and caused commercial fisherman to change tactics and expectations. In some cases, they have abandoned the market completely.</p>
+<p>The dataset confirms several propositions in the academic literature; namely, that commercial fish catches have declined over time. Additionally, Lake Erie because of its unique features continues to be the most productive of the Great Lakes when measured by commercial fish catch in kilograms per square kilometer.</p>
+<p>Several realtively new invasive species will continue to alter the historic balance of the Great Lakes fish as well. New challenges from dreissenid mussels and the round gobi will require commercial fisherman to remain vigilant and flexible in the dynamic ecology of the Great Lakes.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:img-whitefish-platter"></span> <img src="white_fish_platter.webp" class="img-fluid" style="width:90.0%" loading="lazy" decoding="async" alt="At the [Blu-moon Bistro](https://www.blumoonbistro.com) in Ludington, Michigan, Lake Whitefish was the catch of the day. Photo taken and fish eaten by Rob Wiederstein."></p>
+<p>Figure 4: At the <a href="https://www.blumoonbistro.com">Blu-moon Bistro</a> in Ludington, Michigan, Lake Whitefish was the catch of the day. Photo taken and fish eaten by Rob Wiederstein.</p>
+</div>
+</section>
+<section id="acknowledgements" class="level1">
+<h1>Acknowledgements</h1>
+<p>This blog post was made possible thanks to:</p>
+<ul>
+<li><a href="http://www.glfc.org">Great Lakes Fishery Commission</a></li>
+<li><a href="http://iaglr.org">International Association of Great Lakes Research</a></li>
+<li><a href="https://www.usgs.gov/centers/glsc">Great Lakes Science Center</a></li>
+<li><a href="https://www.usgs.gov">United States Geologic Survey</a></li>
+<li><a href="https://wldb.ilec.or.jp">World Lake Database</a></li>
+<li><a href="https://www.fisheries.noaa.gov">NOAA - Fisheries</a></li>
+<li><a href="https://www.glerl.noaa.gov">NOAA - Great Lakes Env’l Research Lab</a></li>
+<li><a href="https://glatos.glos.us">GLATOS</a></li>
+<li><a href="http://169.62.82.226/dnr/0,4570,7-350-79136_79236_80538_80541-424724--,00.html">History of state-licensed Great Lakes commercial fishing</a></li>
+</ul>
+</section>
+<section id="appendixspecies-grouping" class="level1">
+<h1><span id="appendix">Appendix–Species Grouping</span></h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># clean species field</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">tolower</span>(df<span class="sc">$</span>species)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># american eel</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"amercian"</span>, <span class="st">"american"</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># bullhead and channel cats</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"bullhead$"</span>, <span class="st">"bullheads"</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">" and bullheads"</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># chubs</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"chub$"</span>, <span class="st">"chubs"</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># crappies</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"crappies"</span>, <span class="st">"crappie"</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">" and crappie"</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># drum</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"freshwater "</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># lake trout</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">" - siscowet"</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># walleye aka blue pike was actually a walleye</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">" and blue pike"</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"blue pike"</span>, <span class="st">"walleye"</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># lake sturgeon</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"lake sturgeon"</span>, <span class="st">"sturgeon"</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># salmon</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"chinook |coho |pacific "</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># cisco and chubs</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">" and chubs"</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># channel catfish</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"channel "</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># northern pike</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"northern "</span>, <span class="st">""</span>, df<span class="sc">$</span>species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-baldwinCommercialFishProduction2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[1]
+</div>
+<div class="csl-right-inline">
+N. S. Baldwin, R. W. Sallfeld, M. R. Dochoda, H. J. Buettner, R. L. Eshenroder, and R. O’Gorman, “Commercial Fish Production in the Great Lakes 1867-2015.” Great Lakes Fishery Commission, 2018 [Online]. Available: <a href="http://www.glfc.org/commercial/commercial.xls" class="uri">http://www.glfc.org/commercial/commercial.xls</a>. [Accessed: 20-Apr-2021]
+</div>
+</div>
+<div id="ref-taylorChangingFaceGreat2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[2]
+</div>
+<div class="csl-right-inline">
+W. W. Taylor, M. J. Good, A. K. Carlson, T. Scholze, H. A. Triezenberg, and R. Lambe, “The changing face of Great Lakes fisheries,” <em>Aquatic Ecosystem Health &amp; Management</em>, vol.&nbsp;22, no. 3, pp.&nbsp;355–367, Jul.&nbsp;2019, doi: <a href="https://doi.org/10.1080/14634988.2019.1657688">10.1080/14634988.2019.1657688</a>. [Online]. Available: <a href="https://doi.org/10.1080/14634988.2019.1657688" class="uri">https://doi.org/10.1080/14634988.2019.1657688</a>. [Accessed: 23-Apr-2021]
+</div>
+</div>
+<div id="ref-carlsonTrophicStateIndex1977" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[3]
+</div>
+<div class="csl-right-inline">
+R. E. Carlson, “A trophic state index for lakes,” <em>Limnology and Oceanography</em>, vol.&nbsp;22, no. 2, pp.&nbsp;361–369, 1977, doi: <a href="https://doi.org/10.4319/lo.1977.22.2.0361">10.4319/lo.1977.22.2.0361</a>. [Online]. Available: <a href="https://aslopubs.onlinelibrary.wiley.com/doi/abs/10.4319/lo.1977.22.2.0361" class="uri">https://aslopubs.onlinelibrary.wiley.com/doi/abs/10.4319/lo.1977.22.2.0361</a>. [Accessed: 24-Apr-2021]
+</div>
+</div>
+<div id="ref-bachmannRelationsTrophicState2011" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[4]
+</div>
+<div class="csl-right-inline">
+R. W. Bachmann, B. L. Jones, D. D. Fox, M. Hoyer, L. A. Bull, and J. D E Canfield, “Relations between trophic state indicators and fish in Florida (U.S.A.) lakes,” <em>Canadian Journal of Fisheries and Aquatic Sciences</em>, Apr.&nbsp;2011, doi: <a href="https://doi.org/10.1139/f95-236">10.1139/f95-236</a>. [Online]. Available: <a href="https://cdnsciencepub.com/doi/abs/10.1139/f95-236" class="uri">https://cdnsciencepub.com/doi/abs/10.1139/f95-236</a>. [Accessed: 24-Apr-2021]
+</div>
+</div>
+<div id="ref-zieglerEnvironmentCultureGreat2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[5]
+</div>
+<div class="csl-right-inline">
+S. Ziegler and J. C. Hudson, “Environment, Culture, and the Great Lakes Fisheries,” <em>Geographical Review</em>, vol.&nbsp;104, pp.&nbsp;391–413, 2014, doi: <a href="https://doi.org/doi:%2010.1111/j.1931-0846.2014.12041.x">doi: 10.1111/j.1931-0846.2014.12041.x</a>. [Online]. Available: <a href="https://commons.nmu.edu/cgi/viewcontent.cgi?article=1107&amp;context=facwork_journalarticles" class="uri">https://commons.nmu.edu/cgi/viewcontent.cgi?article=1107&amp;context=facwork_journalarticles</a>. [Accessed: 21-Apr-2018]
+</div>
+</div>
+<div id="ref-hallMethodsAssessingAquatic1975" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[6]
+</div>
+<div class="csl-right-inline">
+C. A. S. Hall and R. Moll, “Methods of Assessing Aquatic Primary Productivity,” in <em>Primary Productivity of the Biosphere</em>, H. Lieth and R. H. Whittaker, Eds. Berlin, Heidelberg: Springer, 1975, pp.&nbsp;19–53 [Online]. Available: <a href="https://doi.org/10.1007/978-3-642-80913-2_3" class="uri">https://doi.org/10.1007/978-3-642-80913-2_3</a>. [Accessed: 24-Apr-2021]
+</div>
+</div>
+<div id="ref-R-base" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[7]
+</div>
+<div class="csl-right-inline">
+R Core Team, <em>R: A language and environment for statistical computing</em>. Vienna, Austria: R Foundation for Statistical Computing, 2020 [Online]. Available: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>
+</div>
+</div>
+<div id="ref-R-blogdown" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[8]
+</div>
+<div class="csl-right-inline">
+Y. Xie, C. Dervieux, and A. Presmanes Hill, <em>Blogdown: Create blogs and websites with r markdown</em>. 2021 [Online]. Available: <a href="https://CRAN.R-project.org/package=blogdown" class="uri">https://CRAN.R-project.org/package=blogdown</a>
+</div>
+</div>
+<div id="ref-R-forcats" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[9]
+</div>
+<div class="csl-right-inline">
+H. Wickham, <em>Forcats: Tools for working with categorical variables (factors)</em>. 2021 [Online]. Available: <a href="https://CRAN.R-project.org/package=forcats" class="uri">https://CRAN.R-project.org/package=forcats</a>
+</div>
+</div>
+<div id="ref-R-shiny" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[10]
+</div>
+<div class="csl-right-inline">
+W. Chang <em>et al.</em>, <em>Shiny: Web application framework for r</em>. 2021 [Online]. Available: <a href="https://shiny.rstudio.com/" class="uri">https://shiny.rstudio.com/</a>
+</div>
+</div>
+</div>
+</section>
+<section id="disclaimer" class="level1">
+<h1>Disclaimer</h1>
+<p>The views, analysis and conclusions presented within this paper represent the author’s alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.</p>
+</section>
+<section id="reproducibility" class="level1">
+<h1>Reproducibility</h1>
+<pre><code>─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ setting  value                       
+ version  R version 3.6.3 (2020-02-29)
+ os       macOS Catalina 10.15.7      
+ system   x86_64, darwin15.6.0        
+ ui       X11                         
+ language (EN)                        
+ collate  en_US.UTF-8                 
+ ctype    en_US.UTF-8                 
+ tz       America/Chicago             
+ date     2021-04-20                  
+
+─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ package     * version date       lib source        
+ assertthat    0.2.1   2019-03-21 [1] CRAN (R 3.6.0)
+ blogdown    * 1.3     2021-04-14 [1] CRAN (R 3.6.2)
+ bookdown      0.21    2020-10-13 [1] CRAN (R 3.6.3)
+ bslib         0.2.4   2021-01-25 [1] CRAN (R 3.6.2)
+ cachem        1.0.4   2021-02-13 [1] CRAN (R 3.6.2)
+ callr         3.5.1   2020-10-13 [1] CRAN (R 3.6.2)
+ cellranger    1.1.0   2016-07-27 [1] CRAN (R 3.6.0)
+ cli           2.3.1   2021-02-23 [1] CRAN (R 3.6.3)
+ codetools     0.2-18  2020-11-04 [1] CRAN (R 3.6.2)
+ colorspace    2.0-0   2020-11-11 [1] CRAN (R 3.6.2)
+ crayon        1.4.1   2021-02-08 [1] CRAN (R 3.6.2)
+ DBI           1.1.1   2021-01-15 [1] CRAN (R 3.6.2)
+ desc          1.3.0   2021-03-05 [1] CRAN (R 3.6.3)
+ devtools    * 2.3.2   2020-09-18 [1] CRAN (R 3.6.2)
+ digest        0.6.27  2020-10-24 [1] CRAN (R 3.6.2)
+ dplyr       * 1.0.5   2021-03-05 [1] CRAN (R 3.6.3)
+ ellipsis      0.3.1   2020-05-15 [1] CRAN (R 3.6.2)
+ evaluate      0.14    2019-05-28 [1] CRAN (R 3.6.0)
+ fansi         0.4.2   2021-01-15 [1] CRAN (R 3.6.2)
+ farver        2.1.0   2021-02-28 [1] CRAN (R 3.6.3)
+ fastmap       1.1.0   2021-01-25 [1] CRAN (R 3.6.2)
+ forcats     * 0.5.1   2021-01-27 [1] CRAN (R 3.6.2)
+ fs            1.5.0   2020-07-31 [1] CRAN (R 3.6.2)
+ generics      0.1.0   2020-10-31 [1] CRAN (R 3.6.2)
+ ggplot2     * 3.3.3   2020-12-30 [1] CRAN (R 3.6.2)
+ ggthemes    * 4.2.4   2021-01-20 [1] CRAN (R 3.6.2)
+ glue          1.4.2   2020-08-27 [1] CRAN (R 3.6.2)
+ gtable        0.3.0   2019-03-25 [1] CRAN (R 3.6.0)
+ highr         0.8     2019-03-20 [1] CRAN (R 3.6.0)
+ htmltools     0.5.1.1 2021-01-22 [1] CRAN (R 3.6.2)
+ jquerylib     0.1.3   2020-12-17 [1] CRAN (R 3.6.2)
+ jsonlite      1.7.2   2020-12-09 [1] CRAN (R 3.6.2)
+ knitr         1.32    2021-04-14 [1] CRAN (R 3.6.2)
+ labeling      0.4.2   2020-10-20 [1] CRAN (R 3.6.2)
+ lifecycle     1.0.0   2021-02-15 [1] CRAN (R 3.6.2)
+ magrittr      2.0.1   2020-11-17 [1] CRAN (R 3.6.2)
+ memoise       2.0.0   2021-01-26 [1] CRAN (R 3.6.2)
+ munsell       0.5.0   2018-06-12 [1] CRAN (R 3.6.0)
+ pillar        1.5.1   2021-03-05 [1] CRAN (R 3.6.3)
+ pkgbuild      1.2.0   2020-12-15 [1] CRAN (R 3.6.2)
+ pkgconfig     2.0.3   2019-09-22 [1] CRAN (R 3.6.0)
+ pkgload       1.2.0   2021-02-23 [1] CRAN (R 3.6.3)
+ prettyunits   1.1.1   2020-01-24 [1] CRAN (R 3.6.0)
+ processx      3.4.5   2020-11-30 [1] CRAN (R 3.6.2)
+ ps            1.6.0   2021-02-28 [1] CRAN (R 3.6.3)
+ purrr         0.3.4   2020-04-17 [1] CRAN (R 3.6.2)
+ R6            2.5.0   2020-10-28 [1] CRAN (R 3.6.2)
+ Rcpp          1.0.6   2021-01-15 [1] CRAN (R 3.6.2)
+ readxl        1.3.1   2019-03-13 [1] CRAN (R 3.6.0)
+ remotes       2.2.0   2020-07-21 [1] CRAN (R 3.6.2)
+ rlang         0.4.10  2020-12-30 [1] CRAN (R 3.6.2)
+ rmarkdown     2.7     2021-02-19 [1] CRAN (R 3.6.3)
+ rprojroot     2.0.2   2020-11-15 [1] CRAN (R 3.6.2)
+ rstudioapi    0.13    2020-11-12 [1] CRAN (R 3.6.2)
+ sass          0.3.1   2021-01-24 [1] CRAN (R 3.6.2)
+ scales        1.1.1   2020-05-11 [1] CRAN (R 3.6.2)
+ sessioninfo   1.1.1   2018-11-05 [1] CRAN (R 3.6.0)
+ stringi       1.5.3   2020-09-09 [1] CRAN (R 3.6.2)
+ stringr       1.4.0   2019-02-10 [1] CRAN (R 3.6.0)
+ testthat      3.0.2   2021-02-14 [1] CRAN (R 3.6.2)
+ tibble        3.1.0   2021-02-25 [1] CRAN (R 3.6.3)
+ tidyselect    1.1.0   2020-05-11 [1] CRAN (R 3.6.2)
+ usethis     * 2.0.1   2021-02-10 [1] CRAN (R 3.6.2)
+ utf8          1.1.4   2018-05-24 [1] CRAN (R 3.6.0)
+ vctrs         0.3.6   2020-12-17 [1] CRAN (R 3.6.2)
+ withr         2.4.1   2021-01-26 [1] CRAN (R 3.6.2)
+ xfun          0.22    2021-03-11 [1] CRAN (R 3.6.2)
+ yaml          2.2.1   2020-02-01 [1] CRAN (R 3.6.0)
+
+[1] /Library/Frameworks/R.framework/Versions/3.6/Resources/library</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/robwiederstein\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2021–2026 Rob Wiederstein · Built with Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

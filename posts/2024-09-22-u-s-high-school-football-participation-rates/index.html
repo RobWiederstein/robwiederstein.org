@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rob Wiederstein">
+<meta name="dcterms.date" content="2024-09-22">
+<meta name="description" content="Concerns over injuries and specifically concussions have caused many parents to reconsider whether their children should participate in traditional 11-player contact football. This post looks at a twelve year window 2010-2022 and finds that high school footbal participation rates have declined at the state level.">
+
+<title>U.S. High School Football Participation Rates – Rob Wiederstein</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6823fb1a1f86330def31a3cd51c7890c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preload" href="../../fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<!-- Quarto writes this tag only when search is on; its listing script needs it -->
+<meta name="quarto:offset" content="/">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="U.S. High School Football Participation Rates – Rob Wiederstein">
+<meta property="og:description" content="Concerns over injuries and specifically concussions have caused many parents to reconsider whether their children should participate in traditional 11-player contact football. This post looks at a twelve year window 2010-2022 and finds that high school footbal participation rates have declined at the state level.">
+<meta property="og:image" content="https://robwiederstein.org/posts/2024-09-22-u-s-high-school-football-participation-rates/helmet_500_x_800.jpg">
+<meta property="og:site_name" content="Rob Wiederstein">
+<meta property="og:image:height" content="500">
+<meta property="og:image:width" content="800">
+<meta property="og:image:alt" content="football helmet">
+<meta name="twitter:title" content="U.S. High School Football Participation Rates – Rob Wiederstein">
+<meta name="twitter:description" content="Concerns over injuries and specifically concussions have caused many parents to reconsider whether their children should participate in traditional 11-player contact football. This post looks at a twelve year window 2010-2022 and finds that high school footbal participation rates have declined at the state level.">
+<meta name="twitter:image" content="https://robwiederstein.org/posts/2024-09-22-u-s-high-school-football-participation-rates/thumb.webp">
+<meta name="twitter:image:alt" content="football helmet">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo light-content">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Rob Wiederstein</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://recipes.robwiederstein.org"> 
+<span class="menu-text">Recipes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#nfhs" id="toc-nfhs" class="nav-link" data-scroll-target="#nfhs">NFHS</a></li>
+  <li><a href="#nces" id="toc-nces" class="nav-link" data-scroll-target="#nces">NCES</a></li>
+  </ul></li>
+  <li><a href="#us-high-school-football-participation-rates" id="toc-us-high-school-football-participation-rates" class="nav-link" data-scroll-target="#us-high-school-football-participation-rates">US High School Football Participation Rates</a></li>
+  <li><a href="#states-high-school-football-participation" id="toc-states-high-school-football-participation" class="nav-link" data-scroll-target="#states-high-school-football-participation">States High School Football Participation</a>
+  <ul class="collapse">
+  <li><a href="#table" id="toc-table" class="nav-link" data-scroll-target="#table">Table</a></li>
+  <li><a href="#histogram" id="toc-histogram" class="nav-link" data-scroll-target="#histogram">Histogram</a></li>
+  <li><a href="#all-states" id="toc-all-states" class="nav-link" data-scroll-target="#all-states">All States</a></li>
+  <li><a href="#map-us-participation-rate-change" id="toc-map-us-participation-rate-change" class="nav-link" data-scroll-target="#map-us-participation-rate-change">Map US Participation Rate Change</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#disclaimer" id="toc-disclaimer" class="nav-link" data-scroll-target="#disclaimer">Disclaimer</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">U.S. High School Football Participation Rates</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">maps</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Concerns over injuries and specifically concussions have caused many parents to reconsider whether their children should participate in traditional 11-player contact football. This post looks at a twelve year window 2010-2022 and finds that high school footbal participation rates have declined at the state level.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rob Wiederstein </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 22, 2024</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<link href="index_files/htmltools-fill/fill.css" rel="stylesheet">
+<script src="index_files/htmlwidgets/htmlwidgets.js"></script>
+<link href="index_files/datatables-css/datatables-crosstalk.css" rel="stylesheet">
+<script src="index_files/datatables-binding/datatables.js"></script>
+<script src="index_files/jquery/jquery-3.6.0.min.js"></script>
+<link href="index_files/dt-core/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="index_files/dt-core/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="index_files/dt-core/js/jquery.dataTables.min.js"></script>
+<link href="index_files/crosstalk/css/crosstalk.min.css" rel="stylesheet">
+<script src="index_files/crosstalk/js/crosstalk.min.js"></script>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="helmet_500_x_800.webp" class="img-fluid figure-img" alt="football helmet"></p>
+<figcaption>Traditional American football helmet to protect players against injury.</figcaption>
+</figure>
+</div>
+<section id="overview" class="level1">
+<h1>Overview</h1>
+<p>Concerns over injuries, specifically concussions, have caused many parents to reconsider whether their children should participate in traditional 11-player contact football. When scaled by student enrollment from the Common Core of Data by the National Center for Education Statistics, US football participation rates have been declining in male 11-Player football since 2005, but accelerated beginning in 2013.</p>
+</section>
+<section id="background" class="level1">
+<h1>Background</h1>
+<p>Concussions used to be seen as a temporary nuisance in contact sports. “Getting your bell rung” was part and parcel of football, rugby, soccer, and ice hockey. The disorder was seen as temporary and players were encouraged to remain in the game and to play through the brain fog. Only in the last decade or so have concussions been seen as a serious health threat with long-lasting, debilitating consequences.</p>
+<p>The National Football League first adopted its concussion protocol in 2013 but has significantly enhanced the requirements since then. A documentary by Frontline called “League of Denial: The NFL’s Concussion Crisis” premiered in 2013. As of September 26th, 2024, the video had 3.2 million views on YouTube. Released on December 25, 2015, the movie “Concussion,” starring Will Smith, also raised the public’s awareness of concussions and football. And recently, Brett Favre, the long-time quarterback for the Green Bay Packers, disclosed in a 2024 Congressional hearing that he was diagnosed with Parkinson’s disease, a condition sometimes associated with repeated head trauma. For a chronology of the NFL concussion litigation, see the <a href="https://en.wikipedia.org/wiki/Concussions_in_American_football">article</a> on Wikipedia. The question is whether increased public awareness on the danger of concussions changed student/parent preferences in high school sports.</p>
+</section>
+<section id="data" class="level1">
+<h1>Data</h1>
+<p>The data comes from two sources: the National Federation of State High School Associations (NFHS) and the National Center for Education Statistics (NCES).</p>
+<section id="nfhs" class="level2">
+<h2 data-anchor-id="nfhs">NFHS</h2>
+<p>The NFHS website can be found at <a href="https://www.nfhs.org/" class="uri">https://www.nfhs.org/</a>. According to its website, the group is a “national leader and advocate for high school athletics as well as fine and performing arts programs.” The membership comprises 51 members, the 50 states plus the District of Columbia. The organization is a not-for-profit that annually files IRS form 990 and has been tax-exempt since 1942. In 2023, annual revenue was listed as $17.9 million; employees numbered 42; and net assets were $29 million. Data may be downloaded from the NFHS Participation Statistics <a href="https://members.nfhs.org/participation_statistics">page</a>. The table is comprised of seven fields: year, state, sport, boys schools, girls schools, boys participation, and girls participation. Unfortunately, the most current year was for the 2018 - 2019 school year. More recent years were scraped from NFHS pdfs using Tabula.</p>
+</section>
+<section id="nces" class="level2">
+<h2 data-anchor-id="nces">NCES</h2>
+<p>The second source is the National Center for Education Statistics (NCES). The NCES data was necessary to scale the number of participants to some meaningful population. The NCES is the primary federal entity for collecting and analyzing data related to education. The NCES website for the Common Core of Data can be found <a href="https://nces.ed.gov/ccd/">here</a>. According to the website, the Common Core of Data (CCD) is the “Department of Education’s primary database on public elementary and secondary education in the United States. CCD is a comprehensive, annual, national database of all public elementary and secondary schools and school districts.” The data is primarily used to calculate graduation, completion, and dropout rates from public high schools. The CCD is difficult data to parse as its format changes with some frequency. Enrollment data for 9th through 12th-grade students was extracted and summed for total high school enrollment by state and gender. One potential problem is that some states may define their high school cohorts differently from the ninth to the twelfth grades.</p>
+</section>
+</section>
+<section id="us-high-school-football-participation-rates" class="level1">
+<h1>US High School Football Participation Rates</h1>
+<p>Let’s start with a summary of the participation rate for high school football grouped on the national level. There’s a rash of results returned on the internet that suggest the number of high schoolers playing football is increasing. This may be true when looking at absolute numbers, but inaccurate when information is scaled to a relevant population.</p>
+<p>Here, we’re using high school enrollment data. The data clearly show that fewer high schoolers are playing football per 100 students. The trend shows a slow, meandering decline from 2005 to 2013. Then, from 2013 to 2021, the decline quickens. There are two years of data missing from HFHS: 2019 and 2020. A rebound looks to be in the offing for 2022. It’ll be interesting to see what happens in 2023.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:usFootball" style="display:block;"></span> <img src="concussions.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="(A) U.S. Public High School Football Participation Rates 2005 to 2022 for males in 11-Player Football. Y-axis is stated in number of players per 100 students. (B) Google Trends for the term 'football concussions united states'."></p>
+<p>Figure 1: (A) U.S. Public High School Football Participation Rates 2005 to 2022 for males in 11-Player Football. Y-axis is stated in number of players per 100 students. (B) Google Trends for the term ‘football concussions united states’.</p>
+</div>
+<p>Research has shown that repeated head injuries can lead to long-term neurological issues, including chronic traumatic encephalopathy (CTE), a degenerative brain condition linked to memory loss, mood swings, and cognitive decline. Other neurological issues associated with concussions include depression, anxiety, dementia, sleep disorders, and motor function. The connection between CTE and concussions was first proposed by pathologist Dr.&nbsp;Bennet Omalu who did autopsies on former NFL players. Frontline, a PBS documentary series, released a documentary on October 8, 2013, entitled “League of Denial: The NFL’s Concussion Crisis.” The movie Concussion was released on December 25, 2015, starring Will Smith as Benett Omalu. Google searches for “football concussion” reached a high around the release of the documentary and movie.</p>
+<p>While the chart ends in 2022, there were two more recent spikes. The first was when Tua Tagovailoa Quarterback for the Miami Dolphins received a concussion after contact with the playing field on September 29, 2022. The injury occurred during a nationally televised Thursday night game against the Buffalo Bills. The second spike in Google searches for “football concussions” occurred on September 13, 2024, and also involved Miami Quarterback Tua Tagovailoa. The 26-year-old quarterback received what was his third concussion in the NFL. The concussion was accompanied by tell-tale neurological injury, the clenching of his hands, and renewed calls for his retirement.</p>
+</section>
+<section id="states-high-school-football-participation" class="level1">
+<h1>States High School Football Participation</h1>
+<p>The top five states by high school football participation by number of players per 100 students are Mississippi (19.9), Alabama (17.0), Texas (10.2), Iowa (10.1), and Louisiana (10.0). The bottom five states are Washington D.C. (1.8), Vermont (2.2), New York (3.7), Alaska (3.7), and Maine (4.2).</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:unnamed-chunk-1" style="display:block;"></span> <img src="map_us_states_fb_players_per_student.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="U.S. Public High School Football Participation Rates 2022."></p>
+<p>Figure 2: U.S. Public High School Football Participation Rates 2022.</p>
+</div>
+<section id="table" class="level2">
+<h2 data-anchor-id="table">Table</h2>
+<p>45 out of 51 states saw declines in 11-player football participation from 2010 to 2022. Six states had positive growth Alabama (+65%), Mississippi (21.7%), Rhode Island (4.2%), New Hampshire (3.0%), and Louisiana (.7%). The rest of the states had negative growth with Vermont’s participation rate declining from 5.4 football players per 100 students to 2.2, a decline of 58.3%.</p>
+<div id="htmlwidget-1" class="datatables html-widget html-fill-item" style="width:100%;height:auto;">
+
+</div>
+<script type="application/json" data-for="htmlwidget-1">{"x":{"filter":"none","vertical":false,"data":[["VT","DC","ME","DE","NC","WY","AK","NE","CO","IA","NV","OR","MT","AR","MD","ID","WI","HI","TX","NY","ND","NM","MI","WA","MN","FL","VA","SC","SD","MA","CA","GA","IL","AZ","KS","OH","IN","UT","KY","NJ","TN","WV","CT","MO","PA","LA","OK","NH","RI","MS","AL"],["Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player","Football -- 11-Player"],[50,51,47,39,34,17,48,7,40,4,45,32,9,23,42,22,8,15,3,49,11,27,20,37,16,46,33,13,10,29,43,31,24,38,6,12,28,41,26,35,18,21,36,14,44,5,19,30,25,1,2],[5.358689251446188,4.123185117967331,6.487331249584359,8.041100092015132,8.258058843672778,10.44121572665217,5.070548935533728,11.66674224560131,6.531978748261015,13.12109330028511,5.648882008149055,7.55618434866578,10.72172584602565,8.761273832956315,5.856355683475034,8.8331395704583,10.40696549029061,9.379509379509379,12.50309464193325,4.422601249781353,9.990755414685685,7.766990291262135,8.537774039633069,6.627712246978303,8.983713452255721,4.899158946497989,6.723527213587582,8.979011400333878,9.63290741516548,7.049014216993302,5.212892856820386,6.761232900958306,7.536024344401683,6.266516964975434,10.28493602379843,9.024564203220653,7.0832992467387,5.198881505608041,7.184640378696259,6.298763646416204,7.927830180424548,7.595169948530224,6.105586724523461,7.757898440078486,4.550667705969006,9.89136804636121,7.104331368748899,5.947572661756554,6.32015458433748,16.36813255354902,10.28791565287916],[2.235072178477691,1.845389170896785,4.173354735152488,5.437142730535738,5.77260395108575,7.52632842784124,3.700562793924909,8.550903285777796,4.830075402923203,10.08366273937905,4.359692736695341,5.847037184602201,8.38732425404381,6.854510060152099,4.628115912674875,7.04477732141419,8.465999307001946,7.640345643848271,10.24514888769438,3.658728101702836,8.266783677051338,6.452279300371849,7.134679226766982,5.591232003302619,7.608029966387512,4.21200272016321,5.786809888713274,7.728839779924562,8.338091159958132,6.128004158288536,4.559778254206948,5.935258387614393,6.617374300269402,5.506074630790962,9.077297526424459,8.032773416785547,6.314503029205038,4.649906890130354,6.565553594072453,5.764824690742194,7.362974434301172,7.088426527958387,5.700304994512524,7.671820237215463,4.524489307893536,9.960897110522062,7.168831930555148,6.124635218499502,6.586127141670223,19.91356306282058,16.9715744588881],[-3.123617072968498,-2.277795947070547,-2.313976514431871,-2.603957361479393,-2.485454892587028,-2.914887298810934,-1.369986141608819,-3.11583895982351,-1.701903345337812,-3.037430560906055,-1.289189271453714,-1.709147164063578,-2.334401591981837,-1.906763772804216,-1.228239770800159,-1.78836224904411,-1.94096618328866,-1.739163735661108,-2.257945754238877,-0.7638731480785173,-1.723971737634347,-1.314710990890286,-1.403094812866087,-1.036480243675683,-1.375683485868208,-0.6871562263347792,-0.9367173248743086,-1.250171620409316,-1.294816255207348,-0.9210100587047663,-0.6531146026134387,-0.8259745133439127,-0.9186500441322814,-0.7604423341844715,-1.207638497373971,-0.9917907864351054,-0.7687962175336622,-0.5489746154776869,-0.6190867846238062,-0.5339389556740102,-0.5648557461233761,-0.5067434205718371,-0.4052817300109375,-0.08607820286302292,-0.02617839807547018,0.06952906416085192,0.0645005618062493,0.177062556742948,0.2659725573327423,3.545430509271561,6.683658806008946],[-58.29069248838239,-55.24360129126256,-35.66915924911537,-32.38309847759687,-30.09732601374417,-27.91712550647156,-27.01849758333145,-26.70701807094666,-26.05494308735931,-23.14921852464881,-22.82202512982099,-22.61918297910993,-21.77262901053526,-21.76354499538359,-20.97276595180005,-20.24605447224154,-18.65064494640176,-18.54216105866382,-18.0590951192684,-17.27203301713628,-17.2556695272535,-16.92690400771243,-16.43396518053537,-15.63858244069413,-15.31308287134635,-14.02600392922486,-13.93193327129391,-13.92326576579276,-13.44159348161974,-13.06579942035662,-12.52883227321513,-12.2163298534923,-12.19011513431114,-12.13500798664881,-11.7418182726621,-10.98990227230207,-10.8536458894862,-10.55947543496629,-8.616809638231985,-8.476885078515439,-7.124972826967481,-6.671916810365768,-6.637883438508845,-1.10955568093454,-0.5752649889406906,0.7029266713660497,0.9079047479398207,2.977055797594147,4.208323606385702,21.660568166054,64.96611200480118]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>state<\/th>\n      <th>sport<\/th>\n      <th>rank<\/th>\n      <th>2010<\/th>\n      <th>2022<\/th>\n      <th>change<\/th>\n      <th>percent_change<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"targets":3,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \",\", \".\", null);\n  }"},{"targets":4,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \",\", \".\", null);\n  }"},{"targets":5,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \",\", \".\", null);\n  }"},{"targets":6,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \",\", \".\", null);\n  }"},{"className":"dt-right","targets":[2,3,4,5,6]},{"name":"state","targets":0},{"name":"sport","targets":1},{"name":"rank","targets":2},{"name":"2010","targets":3},{"name":"2022","targets":4},{"name":"change","targets":5},{"name":"percent_change","targets":6}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.columnDefs.3.render"],"jsHooks":[]}</script>
+</section>
+<section id="histogram" class="level2">
+<h2 data-anchor-id="histogram">Histogram</h2>
+<p>One of the more interesting features of this dataset is the degree to which Alabama and Mississippi are outliers. Note that not only are Alabama and Mississippi outliers but their distance from the mean seems to be increasing over time.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:unnamed-chunk-3" style="display:block;"></span> <img src="us_states_fb_players_per_student_hist.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="(A) Density Plot of U.S. Public High School Football Participation Rates. (B) Histogram of U.S. Public High School Football Participation Rates."></p>
+<p>Figure 3: (A) Density Plot of U.S. Public High School Football Participation Rates. (B) Histogram of U.S. Public High School Football Participation Rates.</p>
+</div>
+</section>
+<section id="all-states" class="level2">
+<h2 data-anchor-id="all-states">All States</h2>
+<p>Here are 50 states plus D.C. from 2010 to 2022. The gray band in the middle of the chart is when the pandemic / Covid-19 closed schools. The NFHS did not have data for 2019 and 2020. Each state is compared to the national average which is the green line and then ranked by the difference in that state’s 2022 participation rate to the national average. Thus, Mississippi and Alabama lead the faceting and the rest are in descending order.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:unnamed-chunk-4" style="display:block;"></span> <img src="us_states_fb_players_per_student.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="All 50 states plus DC high school participation rates from 2010 to 2022."></p>
+<p>Figure 4: All 50 states plus DC high school participation rates from 2010 to 2022.</p>
+</div>
+</section>
+<section id="map-us-participation-rate-change" class="level2">
+<h2 data-anchor-id="map-us-participation-rate-change">Map US Participation Rate Change</h2>
+<p>Many fewer students choose to play football in high school when compared to 2010. One of the largest states, Texas, saw a significant decrease. Whereas 12.5 football players per 100 students were involved in football in 2010, only 10.2 were involved in 2022. This was a rate reduction of 2.3 or 18.1% over the time period.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:unnamed-chunk-5" style="display:block;"></span> <img src="map_us_states_fb_diff.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Change in Football Participation Rates 2022 to 2010. Dark blue represents states where with the greatest reduction in players per 100 students."></p>
+<p>Figure 5: Change in Football Participation Rates 2022 to 2010. Dark blue represents states where with the greatest reduction in players per 100 students.</p>
+</div>
+</section>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>Fewer male public high school students are choosing to play 11-player contact football in 2022 than in 2010 when scaled by enrollment. There are likely many reasons for the decline. Heightened public awareness of the danger of head trauma and concussions may be driving the aversion. The information here was limited because the NFHS has not published its data in machine-readable formats since 2018. The use of an application like Tabula is both time-consuming and error-prone. Computation of an overall penetration of high school athletics for all sports would be helpful and could shed light as to whether students are choosing different sports or forgoing athletics altogether.</p>
+<p>It should be noted that changing to other sports may involve physical hazard too and that these hazards are not limited to male sports. A superficial review of other NFHS data suggests that soccer and outdoor track have become more popular whereas sports like wrestling and 11-player football declined. No assertion is made or opinion offered as to whether a concussion in high school football results in long-term health problems.</p>
+</section>
+<section id="acknowledgements" class="level1">
+<h1>Acknowledgements</h1>
+<p>This blog post was made possible thanks to:</p>
+<ul>
+<li><p><a href="https://nces.ed.gov/">National Center for Education Statistics</a></p></li>
+<li><p><a href="https://www.nfhs.org/">National Federation of State High School Associations</a></p></li>
+</ul>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-R-base" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[1]
+</div>
+<div class="csl-right-inline">
+R Core Team, <em>R: A language and environment for statistical computing</em>. Vienna, Austria: R Foundation for Statistical Computing, 2024 [Online]. Available: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>
+</div>
+</div>
+<div id="ref-R-blogdown" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[2]
+</div>
+<div class="csl-right-inline">
+Y. Xie, C. Dervieux, and A. Presmanes Hill, <em>Blogdown: Create blogs and websites with r markdown</em>. 2024 [Online]. Available: <a href="https://github.com/rstudio/blogdown" class="uri">https://github.com/rstudio/blogdown</a>
+</div>
+</div>
+<div id="ref-R-classInt" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[3]
+</div>
+<div class="csl-right-inline">
+R. Bivand, <em>classInt: Choose univariate class intervals</em>. 2023 [Online]. Available: <a href="https://r-spatial.github.io/classInt/" class="uri">https://r-spatial.github.io/classInt/</a>
+</div>
+</div>
+<div id="ref-R-ggplot2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[4]
+</div>
+<div class="csl-right-inline">
+H. Wickham <em>et al.</em>, <em>ggplot2: Create elegant data visualisations using the grammar of graphics</em>. 2024 [Online]. Available: <a href="https://ggplot2.tidyverse.org" class="uri">https://ggplot2.tidyverse.org</a>
+</div>
+</div>
+<div id="ref-R-tidycensus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[5]
+</div>
+<div class="csl-right-inline">
+K. Walker and M. Herman, <em>Tidycensus: Load US census boundary and attribute data as tidyverse and sf-ready data frames</em>. 2024 [Online]. Available: <a href="https://walker-data.com/tidycensus/" class="uri">https://walker-data.com/tidycensus/</a>
+</div>
+</div>
+<div id="ref-R-tidyr" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[6]
+</div>
+<div class="csl-right-inline">
+H. Wickham, D. Vaughan, and M. Girlich, <em>Tidyr: Tidy messy data</em>. 2024 [Online]. Available: <a href="https://tidyr.tidyverse.org" class="uri">https://tidyr.tidyverse.org</a>
+</div>
+</div>
+</div>
+</section>
+<section id="disclaimer" class="level1">
+<h1>Disclaimer</h1>
+<p>The views, analysis and conclusions presented within this paper represent the author’s alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.</p>
+</section>
+<section id="reproducibility" class="level1">
+<h1>Reproducibility</h1>
+<pre><code>─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.4.1 (2024-06-14)
+ os       macOS Sonoma 14.4
+ system   aarch64, darwin20
+ ui       X11
+ language (EN)
+ collate  en_US.UTF-8
+ ctype    en_US.UTF-8
+ tz       America/New_York
+ date     2024-09-30
+ pandoc   3.1.11 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64/ (via rmarkdown)
+
+─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ package     * version date (UTC) lib source
+ blogdown    * 1.19    2024-02-01 [1] CRAN (R 4.4.0)
+ bookdown      0.40    2024-07-02 [1] CRAN (R 4.4.0)
+ bslib         0.8.0   2024-07-29 [1] CRAN (R 4.4.0)
+ cachem        1.1.0   2024-05-16 [1] CRAN (R 4.4.0)
+ class         7.3-22  2023-05-03 [1] CRAN (R 4.4.1)
+ classInt    * 0.4-10  2023-09-05 [1] CRAN (R 4.4.0)
+ cli           3.6.3   2024-06-21 [1] CRAN (R 4.4.0)
+ codetools     0.2-20  2024-03-31 [1] CRAN (R 4.4.1)
+ colorspace  * 2.1-1   2024-07-26 [1] CRAN (R 4.4.0)
+ crayon        1.5.3   2024-06-20 [1] CRAN (R 4.4.0)
+ DBI           1.2.3   2024-06-02 [1] CRAN (R 4.4.0)
+ devtools    * 2.4.5   2022-10-11 [1] CRAN (R 4.4.0)
+ digest        0.6.37  2024-08-19 [1] CRAN (R 4.4.1)
+ dplyr       * 1.1.4   2023-11-17 [1] CRAN (R 4.4.0)
+ DT          * 0.33    2024-04-04 [1] CRAN (R 4.4.0)
+ e1071         1.7-16  2024-09-16 [1] CRAN (R 4.4.1)
+ ellipsis      0.3.2   2021-04-29 [1] CRAN (R 4.4.0)
+ evaluate      0.24.0  2024-06-10 [1] CRAN (R 4.4.0)
+ fansi         1.0.6   2023-12-08 [1] CRAN (R 4.4.0)
+ fastmap       1.2.0   2024-05-15 [1] CRAN (R 4.4.0)
+ fs            1.6.4   2024-04-25 [1] CRAN (R 4.4.0)
+ generics      0.1.3   2022-07-05 [1] CRAN (R 4.4.0)
+ ggplot2     * 3.5.1   2024-04-23 [1] CRAN (R 4.4.0)
+ ggthemes    * 5.1.0   2024-02-10 [1] CRAN (R 4.4.0)
+ glue          1.7.0   2024-01-09 [1] CRAN (R 4.4.0)
+ gtable        0.3.5   2024-04-22 [1] CRAN (R 4.4.0)
+ highr         0.11    2024-05-26 [1] CRAN (R 4.4.0)
+ hms           1.1.3   2023-03-21 [1] CRAN (R 4.4.0)
+ htmltools     0.5.8.1 2024-04-04 [1] CRAN (R 4.4.0)
+ htmlwidgets   1.6.4   2023-12-06 [1] CRAN (R 4.4.0)
+ httpuv        1.6.15  2024-03-26 [1] CRAN (R 4.4.0)
+ httr          1.4.7   2023-08-15 [1] CRAN (R 4.4.0)
+ jquerylib     0.1.4   2021-04-26 [1] CRAN (R 4.4.0)
+ jsonlite      1.8.8   2023-12-04 [1] CRAN (R 4.4.0)
+ KernSmooth    2.23-24 2024-05-17 [1] CRAN (R 4.4.1)
+ knitr         1.48    2024-07-07 [1] CRAN (R 4.4.0)
+ later         1.3.2   2023-12-06 [1] CRAN (R 4.4.0)
+ lifecycle     1.0.4   2023-11-07 [1] CRAN (R 4.4.0)
+ magrittr      2.0.3   2022-03-30 [1] CRAN (R 4.4.0)
+ memoise       2.0.1   2021-11-26 [1] CRAN (R 4.4.0)
+ mime          0.12    2021-09-28 [1] CRAN (R 4.4.0)
+ miniUI        0.1.1.1 2018-05-18 [1] CRAN (R 4.4.0)
+ munsell       0.5.1   2024-04-01 [1] CRAN (R 4.4.0)
+ pillar        1.9.0   2023-03-22 [1] CRAN (R 4.4.0)
+ pkgbuild      1.4.4   2024-03-17 [1] CRAN (R 4.4.0)
+ pkgconfig     2.0.3   2019-09-22 [1] CRAN (R 4.4.0)
+ pkgload       1.4.0   2024-06-28 [1] CRAN (R 4.4.0)
+ profvis       0.3.8   2023-05-02 [1] CRAN (R 4.4.0)
+ promises      1.3.0   2024-04-05 [1] CRAN (R 4.4.0)
+ proxy         0.4-27  2022-06-09 [1] CRAN (R 4.4.0)
+ purrr         1.0.2   2023-08-10 [1] CRAN (R 4.4.0)
+ R6            2.5.1   2021-08-19 [1] CRAN (R 4.4.0)
+ rappdirs      0.3.3   2021-01-31 [1] CRAN (R 4.4.0)
+ Rcpp          1.0.13  2024-07-17 [1] CRAN (R 4.4.0)
+ readr         2.1.5   2024-01-10 [1] CRAN (R 4.4.0)
+ remotes       2.5.0   2024-03-17 [1] CRAN (R 4.4.0)
+ rlang         1.1.4   2024-06-04 [1] CRAN (R 4.4.0)
+ rmarkdown     2.28    2024-08-17 [1] CRAN (R 4.4.0)
+ rstudioapi    0.16.0  2024-03-24 [1] CRAN (R 4.4.0)
+ rvest         1.0.4   2024-02-12 [1] CRAN (R 4.4.0)
+ sass          0.4.9   2024-03-15 [1] CRAN (R 4.4.0)
+ scales        1.3.0   2023-11-28 [1] CRAN (R 4.4.0)
+ sessioninfo   1.2.2   2021-12-06 [1] CRAN (R 4.4.0)
+ sf            1.0-17  2024-09-06 [1] CRAN (R 4.4.1)
+ shiny         1.9.1   2024-08-01 [1] CRAN (R 4.4.0)
+ stringi       1.8.4   2024-05-06 [1] CRAN (R 4.4.0)
+ stringr       1.5.1   2023-11-14 [1] CRAN (R 4.4.0)
+ tibble        3.2.1   2023-03-20 [1] CRAN (R 4.4.0)
+ tidycensus  * 1.6.5   2024-07-25 [1] CRAN (R 4.4.0)
+ tidyr       * 1.3.1   2024-01-24 [1] CRAN (R 4.4.0)
+ tidyselect    1.2.1   2024-03-11 [1] CRAN (R 4.4.0)
+ tigris        2.1     2024-01-24 [1] CRAN (R 4.4.0)
+ tzdb          0.4.0   2023-05-12 [1] CRAN (R 4.4.0)
+ units         0.8-5   2023-11-28 [1] CRAN (R 4.4.0)
+ urlchecker    1.0.1   2021-11-30 [1] CRAN (R 4.4.0)
+ usethis     * 3.0.0   2024-07-29 [1] CRAN (R 4.4.0)
+ utf8          1.2.4   2023-10-22 [1] CRAN (R 4.4.0)
+ uuid          1.2-1   2024-07-29 [1] CRAN (R 4.4.0)
+ vctrs         0.6.5   2023-12-01 [1] CRAN (R 4.4.0)
+ withr         3.0.1   2024-07-31 [1] CRAN (R 4.4.0)
+ xfun          0.47    2024-08-17 [1] CRAN (R 4.4.0)
+ xml2          1.3.6   2023-12-04 [1] CRAN (R 4.4.0)
+ xtable        1.8-4   2019-04-21 [1] CRAN (R 4.4.0)
+ yaml          2.3.10  2024-07-26 [1] CRAN (R 4.4.0)
+
+ [1] /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/robwiederstein\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2021–2026 Rob Wiederstein · Built with Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

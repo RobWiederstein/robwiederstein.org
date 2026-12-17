@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rob Wiederstein">
+<meta name="dcterms.date" content="2026-12-15">
+<meta name="description" content="If an AI system were a race car, the model would be its engine and the agent its driver. This post shows how to read model names, estimate memory needs, and weigh cost against accuracy when choosing a model.">
+
+<title>Part 2: Being thrifty in AI model selection – Rob Wiederstein</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6823fb1a1f86330def31a3cd51c7890c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preload" href="../../fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<!-- Quarto writes this tag only when search is on; its listing script needs it -->
+<meta name="quarto:offset" content="/">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Part 2: Being thrifty in AI model selection – Rob Wiederstein">
+<meta property="og:description" content="If an AI system were a race car, the model would be its engine and the agent its driver. This post shows how to read model names, estimate memory needs, and weigh cost against accuracy when choosing a model.">
+<meta property="og:image" content="https://robwiederstein.org/posts/2026-12-15-being-thrifty-in-ai-model-selection/feature_500_800.jpg">
+<meta property="og:site_name" content="Rob Wiederstein">
+<meta property="og:image:height" content="500">
+<meta property="og:image:width" content="800">
+<meta property="og:image:alt" content="Title card: An opinionated AI workflow, part 2 of 5: Being thrifty in AI model selection">
+<meta name="twitter:title" content="Part 2: Being thrifty in AI model selection – Rob Wiederstein">
+<meta name="twitter:description" content="If an AI system were a race car, the model would be its engine and the agent its driver. This post shows how to read model names, estimate memory needs, and weigh cost against accuracy when choosing a model.">
+<meta name="twitter:image" content="https://robwiederstein.org/posts/2026-12-15-being-thrifty-in-ai-model-selection/thumb.webp">
+<meta name="twitter:image:alt" content="Title card: An opinionated AI workflow, part 2 of 5: Being thrifty in AI model selection">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo light-content">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Rob Wiederstein</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://recipes.robwiederstein.org"> 
+<span class="menu-text">Recipes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#model-naming" id="toc-model-naming" class="nav-link active" data-scroll-target="#model-naming">Model naming</a></li>
+  <li><a href="#model-size-and-memory" id="toc-model-size-and-memory" class="nav-link" data-scroll-target="#model-size-and-memory">Model size and memory</a></li>
+  <li><a href="#sparse-versus-dense" id="toc-sparse-versus-dense" class="nav-link" data-scroll-target="#sparse-versus-dense">Sparse versus dense</a></li>
+  <li><a href="#model-cost-and-tradeoffs" id="toc-model-cost-and-tradeoffs" class="nav-link" data-scroll-target="#model-cost-and-tradeoffs">Model cost and tradeoffs</a></li>
+  <li><a href="#model-comparisons" id="toc-model-comparisons" class="nav-link" data-scroll-target="#model-comparisons">Model comparisons</a>
+  <ul class="collapse">
+  <li><a href="#proprietary-and-frontier-models" id="toc-proprietary-and-frontier-models" class="nav-link" data-scroll-target="#proprietary-and-frontier-models">Proprietary and frontier models</a></li>
+  <li><a href="#open-weight-models" id="toc-open-weight-models" class="nav-link" data-scroll-target="#open-weight-models">Open-weight models</a></li>
+  <li><a href="#data-notes-and-disclaimers" id="toc-data-notes-and-disclaimers" class="nav-link" data-scroll-target="#data-notes-and-disclaimers">Data notes and disclaimers</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Part 2: Being thrifty in AI model selection</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">ai</div>
+    <div class="quarto-category">llm</div>
+    <div class="quarto-category">model-selection</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    If an AI system were a race car, the model would be its engine and the agent its driver. This post shows how to read model names, estimate memory needs, and weigh cost against accuracy when choosing a model.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rob Wiederstein </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 15, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="feature_500_800.jpg" class="img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 2 of 5: Being thrifty in AI model selection"></p>
+<figcaption>Part 2 of 5 in the series An opinionated AI workflow.</figcaption>
+</figure>
+</div>
+<p>If an AI system were a race car, the <strong>model</strong> would be its engine and the <strong>agent</strong> would be the driver. A capable model and a well-configured agent can work well together. But the most powerful engine doesn’t automatically win: the task, tools, and instructions matter too.</p>
+<p>In this post, you’ll learn how to:</p>
+<ul>
+<li>Read model names</li>
+<li>Estimate memory needs</li>
+<li>Tell sparse models from dense ones</li>
+<li>Weigh cost against accuracy</li>
+<li>Compare models using published benchmarks</li>
+</ul>
+<p>You can get models directly from their developers or through platforms that bring together models from many sources. For example, <strong>Hugging Face</strong> hosts model files, while <strong>OpenRouter</strong> and <strong>Amazon Bedrock</strong> provide API access to models from different providers.</p>
+<section id="model-naming" class="level2">
+<h2 data-anchor-id="model-naming">Model naming</h2>
+<p>Hugging Face organizes models in repositories, which are folders of model files and documentation. Each has a name in the form <strong>owner/repository-name</strong>. Repository names often include information about the model’s family, version, size, and file format.</p>
+<p>For example, consider this <em>illustrative</em> name:</p>
+<p><code>ornith-ai/Ornith-1.5-9B-GGUF</code></p>
+<ul>
+<li><strong><code>ornith-ai</code></strong>: The account that published the repository. It might be the model’s original developer or someone sharing a modified version.</li>
+<li><strong><code>Ornith</code></strong>: The model family.</li>
+<li><strong><code>1.5</code></strong>: The version. The publisher chooses version numbers, and they don’t always follow the same conventions.</li>
+<li><strong><code>9B</code></strong>: Approximately 9 billion parameters. Larger models often require more memory, but parameter count alone does not determine capability.</li>
+<li><strong><code>GGUF</code></strong>: A model file format commonly used with llama.cpp, software for running models on your own computer, and similar tools.</li>
+</ul>
+<p>A GGUF repository may offer several <strong>quantization levels</strong>. Quantization stores model weights using fewer bits, the smallest units of computer data. This shrinks the file and the memory it needs, often with some loss of quality.</p>
+<p>For example, a file labeled <strong><code>Q8_0</code></strong> uses an approximately 8-bit quantization. For a 9-billion-parameter model, its weights would be roughly 9 GB before format overhead and other runtime memory needs.</p>
+<p>Naming conventions vary, so check the model’s documentation rather than assuming every name follows the same pattern. Depending on how the publisher distributes a model, tools such as Ollama can also let you select a particular quantized version.</p>
+</section>
+<section id="model-size-and-memory" class="level2">
+<h2 data-anchor-id="model-size-and-memory">Model size and memory</h2>
+<p>Model size matters because the computer needs enough memory to hold the model and process requests. A GPU often runs a model faster when the model fits in its <strong>video memory (VRAM)</strong>.</p>
+<p>If it doesn’t fit, some software can place part of the model in random access memory (RAM), your computer’s main memory. The central processing unit (CPU), its main processor, then runs that part. This is often slower than keeping the model entirely on the GPU. Other configurations may fail to load the model instead.</p>
+<p>The model’s weights aren’t the only things that need memory. The context also takes space, along with the software’s working memory. Leaving 1–2 GB free on a 16 GB GPU may be enough for some smaller contexts. Longer conversations or larger contexts can need much more. Check the actual memory use for your model and workload.</p>
+<p>A rough estimate for the memory needed by the <strong>weights alone</strong> is:</p>
+<p><strong>Weight size ≈ number of parameters × bits per parameter ÷ 8</strong></p>
+<p>For example, 9 billion parameters at about 8 bits each need roughly 9 billion bytes (a byte is 8 bits), or about 9 GB. Actual file and memory usage will differ because of quantization overhead, additional model data, and runtime requirements.</p>
+</section>
+<section id="sparse-versus-dense" class="level2">
+<h2 data-anchor-id="sparse-versus-dense">Sparse versus dense</h2>
+<p>People often describe models as dense or sparse. A <strong>dense</strong> model uses nearly all its parameters to produce each piece of the response. A <strong>sparse</strong> model uses only some of them. A common kind is a mixture of experts (MoE), where a router selects specialized parts, or “experts.”</p>
+<p>Using fewer parameters at a time saves computation. That doesn’t guarantee an MoE model will run faster on every computer: hardware, software, and the cost of moving data also matter.</p>
+<p>Saving computation doesn’t necessarily save memory. An MoE model still needs access to its full set of weights. The software may keep portions in system memory and move them to GPU memory as needed. That can let you run a model that doesn’t fit entirely on the GPU, but potentially much more slowly.</p>
+</section>
+<section id="model-cost-and-tradeoffs" class="level2">
+<h2 data-anchor-id="model-cost-and-tradeoffs">Model cost and tradeoffs</h2>
+<p>Great models are expensive; good models are not. As <a href="../../posts/2026-12-15-an-opinionated-ai-stack/">An opinionated AI stack</a> explains, you’ll often trade off cost, accuracy, and speed. Frontier models are highly capable but costly, and they may respond more slowly. Cheaper models are often fast and good enough, though they may be more prone to hallucinating, or inventing answers.</p>
+<p>Think about the cost of a wrong answer. Use cheaper models for trivial questions and stronger ones when money or reputation is on the line. Open WebUI, a self-hosted AI platform, lets you connect several models. You can pick one for each question or compare them side by side, so connect at least two.</p>
+</section>
+<section id="model-comparisons" class="level2">
+<h2 data-anchor-id="model-comparisons">Model comparisons</h2>
+<p>To know whether a model works well, test it. You can also check the many groups that now rate models. Three prominent ones are <a href="https://arena.ai/leaderboard">Arena</a> (formerly LMArena), <a href="https://artificialanalysis.ai/">Artificial Analysis</a>, and <a href="https://crfm.stanford.edu/helm/">Holistic Evaluation of Language Models (HELM)</a> from Stanford University. Artificial Analysis measures cost and speed alongside quality.</p>
+<section id="proprietary-and-frontier-models" class="level3">
+<h3 data-anchor-id="proprietary-and-frontier-models">Proprietary and frontier models</h3>
+<p>Developers sell <strong>proprietary</strong> models through an app or API and don’t release the weights. The most capable are called <strong>frontier</strong> models.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 22%">
+<col style="width: 21%">
+<col style="width: 18%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Company</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Minutes per task</th>
+<th style="text-align: right;">Cost per task</th>
+<th style="text-align: right;">Accuracy (Index)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">Claude Fable 5.2</td>
+<td style="text-align: right;">41.7</td>
+<td style="text-align: right;">$26.54</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">GPT-6.2 Astra</td>
+<td style="text-align: right;">14.1</td>
+<td style="text-align: right;">$4.00</td>
+<td style="text-align: right;">62</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Google</td>
+<td style="text-align: left;">Gemini 4 Neon</td>
+<td style="text-align: right;">21.5</td>
+<td style="text-align: right;">$6.44</td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Google</td>
+<td style="text-align: left;">Gemini 4 Carbon</td>
+<td style="text-align: right;">37.5</td>
+<td style="text-align: right;">$7.76</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">Claude Opus 5.5</td>
+<td style="text-align: right;">25.2</td>
+<td style="text-align: right;">$10.04</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">GPT-6.2 Sol</td>
+<td style="text-align: right;">9.2</td>
+<td style="text-align: right;">$1.01</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">Claude Sonnet 5.5</td>
+<td style="text-align: right;">32.7</td>
+<td style="text-align: right;">$10.02</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Google</td>
+<td style="text-align: left;">Gemini 4 Hydrogen</td>
+<td style="text-align: right;">15.3</td>
+<td style="text-align: right;">$3.16</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">GPT-6.1 Terra</td>
+<td style="text-align: right;">15.4</td>
+<td style="text-align: right;">$0.96</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">Claude Haiku 5.5</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;">$0.41</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">GPT-6 Luna</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">$0.15</td>
+<td style="text-align: right;">28</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="open-weight-models" class="level3">
+<h3 data-anchor-id="open-weight-models">Open-weight models</h3>
+<p>An <strong>open-weight</strong> model lets you download its weights, the numbers it learned during training, and run it yourself. An <strong>open-source</strong> model goes further. It also shares the training code and enough detail about the training data to study and rebuild it, under a license that lets anyone use, change, and share it. Every open-source model is open-weight, but many open-weight models aren’t open source.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 23%">
+<col style="width: 20%">
+<col style="width: 17%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Company</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Minutes per task</th>
+<th style="text-align: right;">Cost per task</th>
+<th style="text-align: right;">Accuracy (Index)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Moonshot AI</td>
+<td style="text-align: left;">Kimi K3.1 Pro</td>
+<td style="text-align: right;">38.7</td>
+<td style="text-align: right;">$3.68</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alibaba</td>
+<td style="text-align: left;">Qwen4</td>
+<td style="text-align: right;">29.8</td>
+<td style="text-align: right;">$3.27</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DeepSeek</td>
+<td style="text-align: left;">DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">$0.60</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Zhipu</td>
+<td style="text-align: left;">GLM-5.3</td>
+<td style="text-align: right;">25.0</td>
+<td style="text-align: right;">$5.01</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mistral</td>
+<td style="text-align: left;">Mistral Large 4</td>
+<td style="text-align: right;">22.9</td>
+<td style="text-align: right;">$2.06</td>
+<td style="text-align: right;">26</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="data-notes-and-disclaimers" class="level3">
+<h3 data-anchor-id="data-notes-and-disclaimers">Data notes and disclaimers</h3>
+<ul>
+<li>Source: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis LLM Leaderboard</a>. All figures are its published metrics, not vendor claims.</li>
+<li>Date: I fetched the data in November 2026. Prices, rankings, and scores change quickly.</li>
+<li>Accuracy: The Artificial Analysis Intelligence Index, a score from 0 to 100 that combines tests of knowledge work, coding, science, and general knowledge. Artificial Analysis revises its method periodically.</li>
+<li>Cost: A blended cost in U.S. dollars for each standard test task, not the price per million tokens.</li>
+<li>Speed: Estimated minutes per task, based on output length and speed. Lower is better.</li>
+<li>Self-hosting: Cost and speed reflect models run on a provider’s servers. If you run an open-weight model on your own hardware, you pay for equipment and power instead of per token, and speed depends on that hardware.</li>
+<li>Variants: When a model has several modes, such as different reasoning levels, the tables show the highest-scoring one. Other modes may differ on all three measures.</li>
+<li>Scope: These tables are a selection, not a complete list. Leaving a model out doesn’t mean it’s unranked or inferior.</li>
+</ul>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 data-anchor-id="conclusion">Conclusion</h2>
+<p>A model’s name tells you its family, version, size, and file format. Its size and quantization tell you roughly how much memory it needs, and whether it’s dense or sparse affects how it runs on your hardware. None of that tells you how well it will do your work.</p>
+<p>The tables show why price alone is a poor guide. Claude Opus 5.5 scores 59 at about $10 per task. GPT-6.2 Sol scores 57 at about $1, nearly the same accuracy for a tenth of the cost. Claude Sonnet 5.5 charges half as much per token as Opus 5.5, yet it costs the same per task and scores lower. Open-weight models trail the frontier, but the best of them, Kimi K3.1 Pro, outscores Claude Haiku 5.5 by 10 points.</p>
+<p>Fifteen months ago, when I began experimenting with AI, I often got wrong answers and checked them against a second model. Answers are much better now, and I rarely need the top model. Claude Opus 5.5 has been an excellent default, but the benchmarks suggest I’ve sometimes paid for accuracy I didn’t need.</p>
+<p>Use benchmarks to build a shortlist, then test that shortlist on your own tasks. Keep at least two models connected, so switching is a setting, not a project.</p>
+</section>
+<section id="resources" class="level2">
+<h2 data-anchor-id="resources">Resources</h2>
+<ul>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/what-are-llms">What are LLMs?</a> — Hugging Face AI Agents Course, Unit 1. Beginner intro to models.</li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/introduction">Introduction to Agents</a> — same course. The model as the brain, the agent as tools plus a loop.</li>
+<li><a href="https://huggingface.co/learn/llm-course/en/chapter1/1">Hugging Face LLM Course</a> — deeper, assumes Python.</li>
+<li><a href="https://opensource.org/blog/open-weights-are-good-open-source-is-better">Open Weights Are Good. Open Source Is Better.</a> — Open Source Initiative on open weight vs.&nbsp;open source.</li>
+<li><a href="https://huggingface.co/blog/ngxson/common-ai-model-formats">Common AI Model Formats</a> — Hugging Face blog on GGUF and quantization.</li>
+<li><a href="https://unsloth.ai/docs/get-started/unsloth-model-catalog">Unsloth Model Catalog</a> — A directory of models Unsloth has prepared, including compressed GGUF versions you can run locally.</li>
+<li><a href="https://unsloth.ai/docs/get-started/fine-tuning-llms-guide">Fine-tuning LLMs Guide</a> — Unsloth’s practical introduction to adapting a model, from choosing one and preparing a dataset to training and deployment. More technical than the introductory resources above.</li>
+</ul>
+</section>
+<section id="reproducibility" class="level2">
+<h2 data-anchor-id="reproducibility">Reproducibility</h2>
+<pre><code>## ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+##  setting  value
+##  version  R version 4.4.3 (2025-02-28)
+##  os       Ubuntu 24.04.3 LTS
+##  system   x86_64, linux-gnu
+##  ui       X11
+##  language (EN)
+##  collate  en_US.UTF-8
+##  ctype    en_US.UTF-8
+##  tz       America/New_York
+##  date     2026-12-15
+##  pandoc   3.8.2.1 @ /usr/bin/ (via rmarkdown)
+##  quarto   1.5.57 @ /usr/local/bin/quarto
+## 
+## ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+##  package     * version date (UTC) lib source
+##  blogdown      1.25    2026-12-03 [1] RSPM (R 4.4.0)
+##  bookdown      0.48    2026-08-28 [1] RSPM (R 4.4.0)
+##  bslib         0.9.0   2025-01-30 [2] RSPM (R 4.4.0)
+##  cachem        1.1.0   2024-05-16 [2] RSPM (R 4.4.0)
+##  cli           3.6.6   2026-04-09 [1] RSPM (R 4.4.0)
+##  devtools      2.4.5   2022-10-11 [2] RSPM (R 4.4.0)
+##  digest        0.6.37  2024-08-19 [2] RSPM (R 4.4.0)
+##  ellipsis      0.3.2   2021-04-29 [2] RSPM (R 4.4.0)
+##  evaluate      1.0.5   2025-08-27 [1] RSPM
+##  fastmap       1.2.0   2024-05-15 [2] RSPM (R 4.4.0)
+##  fs            2.1.0   2026-04-18 [1] RSPM
+##  glue          1.8.1   2026-04-17 [1] RSPM
+##  htmltools     0.5.8.1 2024-04-04 [2] RSPM (R 4.4.0)
+##  htmlwidgets   1.6.4   2023-12-06 [2] RSPM (R 4.4.0)
+##  httpuv        1.6.15  2024-03-26 [2] RSPM (R 4.4.0)
+##  jquerylib     0.1.4   2021-04-26 [2] RSPM (R 4.4.0)
+##  jsonlite      2.0.0   2025-03-27 [1] RSPM
+##  knitr         1.50    2025-03-16 [2] RSPM (R 4.4.0)
+##  later         1.4.2   2025-04-08 [2] RSPM (R 4.4.0)
+##  lifecycle     1.0.5   2026-01-08 [1] RSPM
+##  magrittr      2.0.5   2026-04-04 [1] RSPM
+##  memoise       2.0.1   2021-11-26 [2] RSPM (R 4.4.0)
+##  mime          0.13    2025-03-17 [2] RSPM (R 4.4.0)
+##  miniUI        0.1.1.1 2018-05-18 [2] RSPM (R 4.4.0)
+##  pkgbuild      1.4.8   2025-05-26 [1] RSPM
+##  pkgload       1.5.3   2026-06-15 [1] RSPM
+##  profvis       0.4.0   2024-09-20 [2] RSPM (R 4.4.0)
+##  promises      1.3.2   2024-11-28 [2] RSPM (R 4.4.0)
+##  purrr         1.0.4   2025-02-05 [2] RSPM (R 4.4.0)
+##  R6            2.6.1   2025-02-15 [1] RSPM
+##  Rcpp          1.0.14  2025-01-12 [2] RSPM (R 4.4.0)
+##  remotes       2.5.0   2024-03-17 [2] RSPM (R 4.4.0)
+##  rlang         1.3.0   2026-07-05 [1] RSPM (R 4.4.0)
+##  rmarkdown     2.29    2024-11-04 [2] RSPM (R 4.4.0)
+##  sass          0.4.9   2024-03-15 [2] RSPM (R 4.4.0)
+##  sessioninfo   1.2.3   2025-02-05 [2] RSPM (R 4.4.0)
+##  shiny         1.10.0  2024-12-14 [2] RSPM (R 4.4.0)
+##  urlchecker    1.0.1   2021-11-30 [2] RSPM (R 4.4.0)
+##  usethis       3.2.2   2026-09-10 [1] RSPM (R 4.4.0)
+##  vctrs         0.7.3   2026-04-11 [1] RSPM
+##  xfun          0.61    2026-09-16 [1] RSPM (R 4.4.0)
+##  xtable        1.8-4   2019-04-21 [2] RSPM (R 4.4.0)
+##  yaml          2.3.10  2024-07-26 [2] RSPM (R 4.4.0)
+## 
+##  [1] /home/rstudio/R/x86_64-pc-linux-gnu-library/4.4
+##  [2] /usr/local/lib/R/site-library
+##  [3] /usr/local/lib/R/library
+## 
+## ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/robwiederstein\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2021–2026 Rob Wiederstein · Built with Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

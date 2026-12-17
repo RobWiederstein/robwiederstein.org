@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rob Wiederstein">
+<meta name="dcterms.date" content="2026-12-15">
+<meta name="description" content="For everyday work, I no longer need the best AI models. This post looks at who tracks AI progress, how fast models are improving, how much economists expect AI to raise productivity, and why falling prices haven’t cut spending.">
+
+<title>Part 5: Good enough AI – Rob Wiederstein</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6823fb1a1f86330def31a3cd51c7890c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preload" href="../../fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<!-- Quarto writes this tag only when search is on; its listing script needs it -->
+<meta name="quarto:offset" content="/">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Part 5: Good enough AI – Rob Wiederstein">
+<meta property="og:description" content="For everyday work, I no longer need the best AI models. This post looks at who tracks AI progress, how fast models are improving, how much economists expect AI to raise productivity, and why falling prices haven’t cut spending.">
+<meta property="og:image" content="https://robwiederstein.org/posts/2026-12-15-good-enough-ai/feature_500_800.jpg">
+<meta property="og:site_name" content="Rob Wiederstein">
+<meta property="og:image:height" content="500">
+<meta property="og:image:width" content="800">
+<meta property="og:image:alt" content="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI">
+<meta name="twitter:title" content="Part 5: Good enough AI – Rob Wiederstein">
+<meta name="twitter:description" content="For everyday work, I no longer need the best AI models. This post looks at who tracks AI progress, how fast models are improving, how much economists expect AI to raise productivity, and why falling prices haven’t cut spending.">
+<meta name="twitter:image" content="https://robwiederstein.org/posts/2026-12-15-good-enough-ai/thumb.webp">
+<meta name="twitter:image:alt" content="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo light-content">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Rob Wiederstein</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://recipes.robwiederstein.org"> 
+<span class="menu-text">Recipes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#what-history-says" id="toc-what-history-says" class="nav-link" data-scroll-target="#what-history-says">What history says</a></li>
+  <li><a href="#who-is-tracking-ai-progress" id="toc-who-is-tracking-ai-progress" class="nav-link" data-scroll-target="#who-is-tracking-ai-progress">Who is tracking AI progress?</a></li>
+  <li><a href="#how-fast-is-ai-improving" id="toc-how-fast-is-ai-improving" class="nav-link" data-scroll-target="#how-fast-is-ai-improving">How fast is AI improving?</a>
+  <ul class="collapse">
+  <li><a href="#epoch-ai" id="toc-epoch-ai" class="nav-link" data-scroll-target="#epoch-ai">Epoch AI</a></li>
+  <li><a href="#kedrosky" id="toc-kedrosky" class="nav-link" data-scroll-target="#kedrosky">Kedrosky</a></li>
+  <li><a href="#revisiting-epochs-data" id="toc-revisiting-epochs-data" class="nav-link" data-scroll-target="#revisiting-epochs-data">Revisiting Epoch’s data</a></li>
+  <li><a href="#so-which-is-it" id="toc-so-which-is-it" class="nav-link" data-scroll-target="#so-which-is-it">So which is it?</a></li>
+  </ul></li>
+  <li><a href="#productivity-gains" id="toc-productivity-gains" class="nav-link" data-scroll-target="#productivity-gains">Productivity gains</a></li>
+  <li><a href="#falling-prices" id="toc-falling-prices" class="nav-link" data-scroll-target="#falling-prices">Falling prices</a>
+  <ul class="collapse">
+  <li><a href="#so-why-is-everyone-spending-more" id="toc-so-why-is-everyone-spending-more" class="nav-link" data-scroll-target="#so-why-is-everyone-spending-more">So why is everyone spending more?</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Part 5: Good enough AI</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">ai</div>
+    <div class="quarto-category">llm</div>
+    <div class="quarto-category">productivity</div>
+    <div class="quarto-category">epoch-ai</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    For everyday work, I no longer need the best AI models. This post looks at who tracks AI progress, how fast models are improving, how much economists expect AI to raise productivity, and why falling prices haven’t cut spending.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rob Wiederstein </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 15, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="feature_500_800.jpg" class="img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI"></p>
+<figcaption>Part 5 of 5 in the series An opinionated AI workflow.</figcaption>
+</figure>
+</div>
+<section id="introduction" class="level2">
+<h2 data-anchor-id="introduction">Introduction</h2>
+<p>The previous posts showed how to set up a highly customizable AI chat or coding agent with open-source tools. They spent a lot of time on model selection, because cost differences are large: Claude Fable 5.2 scores 65 on the Artificial Analysis Intelligence Index at about $27 a task, while GPT-6.2 Sol scores 57 at about $1. This post asks a different question: when is AI good enough?</p>
+<p>For background, I run a home server with a couple dozen services, and I build analytical dashboards and models in Python and R. When I built the server in summer 2025 with help from frontier models, they often hallucinated and got basic configurations wrong. The local UPS Store got to know me from all the parts I returned. Eighteen months later, even mid-tier models are reliable partners for this work.</p>
+<p>I no longer need the best models. To see why, this post looks at who tracks AI performance, how fast it is improving, how much economists expect it to raise productivity, and what is happening to costs.</p>
+</section>
+<section id="what-history-says" class="level2">
+<h2 data-anchor-id="what-history-says">What history says</h2>
+<p>Vaclav Smil is a professor emeritus at the University of Manitoba who studies energy, technology, and the history of innovation. In <a href="https://direct.mit.edu/books/book/5538/Invention-and-InnovationA-Brief-History-of-Hype">Invention and Innovation: A Brief History of Hype and Failure (2023)</a> <span class="citation"><a href="#ref-smil_invention_2023">[1]</a></span>, he asks why some inventions transform society while others disappoint or, worse, do lasting harm. Gordon Moore, a co-founder of Intel, predicted that the number of transistors on a chip would double roughly every two years. His prediction, known as “Moore’s Law”, became famous because it held for decades and became a target the chip industry worked to meet. Smil argues that most technologies improve at more modest rates. Gains in crop yields and power-plant efficiency compound too, but at a few percent a year, not at the pace of chipmaking.</p>
+<p>Innovation raises long-run productivity by letting people produce more in an hour of work, but the gains often take years as businesses adopt new tools and change how they work. Smil draws on a <a href="https://www.aeaweb.org/doi/10.1257/aeri.20190499">study</a> by economist Bryan Kelly and his colleagues <span class="citation"><a href="#ref-kelly_measuring_2021">[2]</a></span> that used U.S. patent records from 1840 to 2010 to find each industry’s wave of breakthrough inventions. Most waves peaked long ago: transportation equipment, machinery, and construction before 1900, and electrical equipment and plastics before 1950.</p>
+<p>Only a few sectors, led by computers and electronics, have peaked since 1970. For Smil, the findings “refute any assertions about an ever-increasing rate of innovation” <span class="citation"><a href="#ref-smil_invention_2023">[1, p.&nbsp;168]</a></span>. Productivity tells a similar story of slow, steady gains: the Bureau of Labor Statistics <a href="https://www.bls.gov/news.release/archives/prod2_02062025.htm">reports</a> that output per hour in the U.S. nonfarm business sector grew by an average of 2.1 percent a year from 1947 through 2024. Still, sustained growth of 2 percent is impressive and doubles output per hour in about 35 years.</p>
+<p>Smil brings the same skepticism to AI. Computers beat the world’s best chess and Go players years ago, he notes, yet in January 2022 IBM announced it was selling Watson and leaving health care rather than replacing radiologists. “Apparently, doctors still matter!” he writes (p.&nbsp;154). He concludes that the quest for AI is “an enormously complex, multifaceted process whose progress must be measured across decades and generations” (p.&nbsp;159). Its impressive results on relatively easy tasks, he argues, sit beside a much larger realm of intelligence that machines still can’t reach.</p>
+<p>Erik Brynjolfsson is more optimistic. He directs the <a href="https://digitaleconomy.stanford.edu/research-area/economics-of-transformative-ai/">Stanford Digital Economy Lab</a> and has spent decades measuring how technology affects productivity. In a <a href="https://doi.org/10.1093/qje/qjae044">study</a> of more than 5,000 customer-support agents at one company, he and his colleagues <span class="citation"><a href="#ref-brynjolfsson_generative_2025">[3]</a></span> found that workers using an AI assistant resolved 15 percent more issues per hour on average. That is a real workplace gain, though not yet evidence of an economy-wide boom.</p>
+</section>
+<section id="who-is-tracking-ai-progress" class="level2">
+<h2 data-anchor-id="who-is-tracking-ai-progress">Who is tracking AI progress?</h2>
+<p>Benchmark scores come from the labs that build the models, and they have reason to report their best results. Three independent groups give a steadier view. Each one measures something different. Artificial Analysis, used in the earlier posts, is the place to compare today’s models on score, price, and speed. The groups below look at the longer trend.</p>
+<p><a href="https://epoch.ai/">Epoch AI</a> is a research institute that studies where AI is heading and forecasts its economic and social effects. It keeps public databases of notable AI models, including how much computing power and data each one took to train. It also runs its own benchmarks and tests models on real work. Its charts appear later in this post.</p>
+<p><a href="https://github.com/METR/eval-analysis-public">METR</a> measures how long a task an AI agent can complete on its own. It times how long skilled people take to do a set of tasks, then finds the length of task an agent can finish about half the time. That length has doubled about every seven months. The measure is useful because it turns a benchmark score into something easier to picture: an hour of work, a day of work, a week of work.</p>
+<p>The <a href="https://digitaleconomy.stanford.edu/research-area/economics-of-transformative-ai/">Stanford Digital Economy Lab</a>, led by Erik Brynjolfsson, looks at the economy rather than the models. Its work on transformative AI studies how advanced AI affects jobs, skills, wages, and how firms operate. It asks whether better models lead to measurable gains in productivity.</p>
+<p>Together, they answer three questions: how fast the models are improving (Epoch AI), what the models can actually do (METR), and whether any of it shows up in the economy (Stanford).</p>
+</section>
+<section id="how-fast-is-ai-improving" class="level2">
+<h2 data-anchor-id="how-fast-is-ai-improving">How fast is AI improving?</h2>
+<p>Opinions differ on how fast AI is improving. Here are two views: Epoch AI’s and Paul Kedrosky’s.</p>
+<section id="epoch-ai" class="level3">
+<h3 data-anchor-id="epoch-ai">Epoch AI</h3>
+<p>Epoch AI’s <a href="https://epoch.ai/trends">trends page</a>, updated November 5, 2026, covers training compute, training costs, chip performance, context windows, and consumer hardware. Here, I’ll focus on capabilities.</p>
+<p>Epoch AI has argued that progress is speeding up. One of its charts, titled “AI capabilities progress has sped up,” shows the best models gaining 8.3 points a year on its index before 2024 and 15.5 points a year after. The index, shown on the vertical axis, combines results from many benchmarks into one score, scaled so that Claude 3.5 Sonnet scores 130 and GPT-5 scores 150. Its trends page makes the same case with two slope lines. One is fit to the best models without reasoning, which gained about 6 points a year. The other starts when reasoning models arrived in late 2024 and climbs about 14 points a year.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:fig-1" style="display:block;"></span> <img src="epoch_eci_frontier_trend.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Epoch AI chart of the Epoch Capabilities Index from 2023 to 2027, showing the best non-reasoning models gaining about 6 points a year and the best reasoning models gaining about 14 points a year since late 2024, with other releases scattered below"></p>
+<p>Figure 1: Source: Epoch AI, <a href="https://epoch.ai/trends">trends</a>, CC BY.</p>
+</div>
+</section>
+<section id="kedrosky" class="level3">
+<h3 data-anchor-id="kedrosky">Kedrosky</h3>
+<p>Paul Kedrosky, an investor and analyst, disagrees. He argues that the jump comes from picking only the top models and choosing where to split the line. When he uses all of Epoch’s data and controls for who built each model, he finds no statistically significant break in the trend (p = 0.615). “There is no evidence that model progress recently re-accelerated,” he writes. “The data are consistent with a continuing linear trend” <span class="citation"><a href="#ref-kedrosky_ai_2026">[4]</a></span>.</p>
+<p>The full set of models shows no upward curve. The top scores climb at a steady rate.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:fig-2" style="display:block;"></span> <img src="epoch_eci_over_time.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Epoch AI chart of the Epoch Capabilities Index for 253 models released from early 2023 to late 2026, showing top scores rising steadily from about 120 to about 172 while the spread between the strongest and weakest models narrows"></p>
+<p>Figure 2: Source: Epoch AI, <a href="https://epoch.ai/eci">Epoch Capabilities Index</a>, CC BY.</p>
+</div>
+</section>
+<section id="revisiting-epochs-data" class="level3">
+<h3 data-anchor-id="revisiting-epochs-data">Revisiting Epoch’s data</h3>
+<p>I downloaded Epoch’s <a href="https://epoch.ai/data/eci_scores.csv">model scores</a> and fit straight lines to the frontier: each model that set a new record when it was released, starting with GPT-4 Turbo in January 2024. I left out the original GPT-4, which has an outsized pull on the earlier slope (see below).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frontier models</th>
+<th style="text-align: left;">Period</th>
+<th style="text-align: left;">Models</th>
+<th style="text-align: left;">Points a year</th>
+<th style="text-align: left;">R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">GPT-4 Turbo onward</td>
+<td style="text-align: left;">Jan.&nbsp;2024 to Nov.&nbsp;2026</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;">16.8</td>
+<td style="text-align: left;">0.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Before o1</td>
+<td style="text-align: left;">Jan.&nbsp;2024 to Jun.&nbsp;2024</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">12.6</td>
+<td style="text-align: left;">0.91</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">From o1 on</td>
+<td style="text-align: left;">Sep.&nbsp;2024 to Nov.&nbsp;2026</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">16.4</td>
+<td style="text-align: left;">0.99</td>
+</tr>
+</tbody>
+</table>
+<p><em>R² measures how closely the points follow the line, from 0 (not at all) to 1 (exactly). The “Before o1” row covers only five models over five months, so treat it as rough. Data: Epoch AI, CC BY, downloaded December 14, 2026.</em></p>
+<p>My slope since o1 is a little steeper than Epoch’s because I count only record-setting models and use newer data.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:fig-3" style="display:block;"></span> <img src="epoch_eci_frontier_gpt4_dropped.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Chart of the Epoch Capabilities Index from 2023 to 2027 with GPT-4 excluded from the non-reasoning fit. The best non-reasoning models gain about 11 points a year and the best reasoning models about 14 points a year. A dotted line shows Epoch's original non-reasoning fit with GPT-4, at about 6 points a year"></p>
+<p>Figure 3: Source: Author’s refit of Epoch AI’s <a href="https://epoch.ai/trends">ECI frontier trend</a> data, CC BY.</p>
+</div>
+<p>Without GPT-4, non-reasoning models gained about 11 points a year, not 6. (Regression diagnostics flag GPT-4 as highly influential, with a Cook’s distance of 8.1 against a common cutoff of 1; a Theil-Sen fit, which limits any one point’s influence, gives 10.9 with GPT-4 included.)</p>
+</section>
+<section id="so-which-is-it" class="level3">
+<h3 data-anchor-id="so-which-is-it">So which is it?</h3>
+<p>Mostly steady. Epoch’s case for a speedup leans heavily on one model, GPT-4. Without it, the best models without reasoning gained about 11 points a year, and the best reasoning models about 14. That’s a modest step up, not a new era. Since reasoning models arrived, the record scores have followed an almost perfectly straight line.</p>
+<p>The more striking pattern is how the models are bunching together. In 2023, scores ranged from about 50 to about 120. By late 2026, nearly every model falls between about 140 and 172. Kedrosky finds that the spread among all models fell from 14.6 to 5.9 points. And because the top models gain about the same number of points each year, each year’s gain is a smaller share of where they started. He concludes that AI capabilities “continue to improve, albeit more slowly than ever.”</p>
+<p>That fits the idea behind this post. The frontier keeps moving, but the models just behind it are catching up. For everyday work, a cheaper model is closer to the best than it has ever been.</p>
+</section>
+</section>
+<section id="productivity-gains" class="level2">
+<h2 data-anchor-id="productivity-gains">Productivity gains</h2>
+<p>Estimates of how AI will affect the economy vary widely and are disputed. Here are estimates from sources I consider credible.</p>
+<ul>
+<li><strong>Acemoglu, “<a href="https://www.nber.org/papers/w32487">The Simple Macroeconomics of AI</a>”</strong> (<em>Economic Policy</em>, vol.&nbsp;40, issue 121, 2025) <span class="citation"><a href="#ref-acemoglu_simple_2025">[5]</a></span>
+<ul>
+<li>The low-end benchmark; builds up from task-level evidence.</li>
+<li>Estimates at most a 0.66% rise in total factor productivity (TFP) over 10 years, and possibly under 0.53%, because AI will have a harder time with tasks that lack clear, measurable outcomes.</li>
+</ul></li>
+<li><strong>Aghion &amp; Bunel, “<a href="https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf">AI and Growth: Where Do We Stand?</a>”</strong> (2024) <span class="citation"><a href="#ref-aghion_ai_2024">[6]</a></span>
+<ul>
+<li>The more optimistic response to Acemoglu.</li>
+<li>Comparing AI with past technological revolutions, they estimate it will add 0.8 to 1.3 percentage points a year to aggregate productivity growth over the next decade.</li>
+<li>Using Acemoglu’s own method with their own reading of the evidence, their median estimate is 0.68 percentage points a year of additional TFP growth.</li>
+</ul></li>
+<li><strong>Filippucci, Gal, Laengle &amp; Schief, “<a href="https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html">Macroeconomic Productivity Gains from Artificial Intelligence in G7 Economies</a>”</strong> (OECD Artificial Intelligence Paper No.&nbsp;41, 2025) <span class="citation"><a href="#ref-filippucci_macroeconomic_2025">[7]</a></span>
+<ul>
+<li>In G7 countries that are highly exposed to AI and adopting it widely (e.g., U.S., U.K.), they estimate it will add 0.4 to 1.3 percentage points a year to labor productivity growth.</li>
+<li>A <a href="https://csls.ca/ipm-archive/ipm-issue-48/opportunities-and-risks-of-artificial-intelligence-for-productivity/">companion review</a> <span class="citation"><a href="#ref-filippucci_opportunities_2025">[8]</a></span> in <em>International Productivity Monitor</em> (No.&nbsp;48, 2025) puts the likely U.S. boost to annual TFP growth at about 0.3 to 0.7 points, and expects gains in other G7 economies to be as much as 50% smaller.</li>
+</ul></li>
+<li><strong>Penn Wharton Budget Model, “<a href="https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth">The Projected Impact of Generative AI on Future Productivity Growth</a>”</strong> (2025) <span class="citation"><a href="#ref-pwbm_projected_2025">[9]</a></span>
+<ul>
+<li>Projects the boost will be largest in the early 2030s, peaking at about 0.2 percentage points in 2032.</li>
+<li>Cumulative effect: TFP and GDP levels about 1.5% higher by 2035 and 3.7% higher by 2075.</li>
+</ul></li>
+</ul>
+</section>
+<section id="falling-prices" class="level2">
+<h2 data-anchor-id="falling-prices">Falling prices</h2>
+<p>The price of a given level of AI keeps falling. Luke Emberson and David Roodman at Epoch AI find that the cost to reach a fixed level of performance has fallen about 47 percent a quarter since 2023, averaged over five benchmarks <span class="citation"><a href="#ref-emberson_plunging_2026">[10]</a></span>. That’s about 13 times cheaper each year.</p>
+<p>Note the phrase “a given level.” Last year’s capability gets cheap fast. The frontier does not. The newest frontier models still cost far more per task: Claude Fable 5.2 runs about $27 a task, compared with about $1 for GPT-6.2 Sol.</p>
+<section id="so-why-is-everyone-spending-more" class="level3">
+<h3 data-anchor-id="so-why-is-everyone-spending-more">So why is everyone spending more?</h3>
+<p>In 1865, the economist William Stanley Jevons noticed something odd in <em>The Coal Question</em>. As steam engines became more efficient, Britain burned more coal, not less. Cheaper power found new uses, and the new uses outweighed the savings. This is known as the Jevons paradox: when efficiency lowers the cost of using something, total use can rise.</p>
+<p>AI follows the same pattern. The price per token falls, but the number of tokens used grows faster. Reasoning models work through a problem in thousands of tokens before they answer. Agents run in long loops, calling a model again and again. A task that once took one prompt can now take dozens or hundreds of calls. So spending keeps climbing: Epoch AI estimates that OpenAI’s revenue has grown about 3.2 times a year since 2024, and that the cost to train frontier models has grown about 3.5 times a year since 2020.</p>
+<p>The same thing happens on a small scale. Once a good-enough model is cheap, it’s easy to use it more: longer agent sessions, more automation, more questions you wouldn’t have bothered to ask. The bill may not fall much, but it buys far more. For most users, falling prices change how much AI they use more than what they pay.</p>
+<p>Jevons has a limit. It holds only while demand keeps growing as prices fall. At some point, there are only so many summaries to write and so much code to review, and cheaper tokens stop adding use. That point is another way of describing good enough.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 data-anchor-id="conclusion">Conclusion</h2>
+<p>History urges patience. Smil reminds us that most technologies improve by a few percent a year and pay off slowly, while Brynjolfsson’s customer-support study shows real gains where AI is put to work. Independent trackers such as Epoch AI, METR, and the Stanford Digital Economy Lab give a steadier view than the labs’ own benchmark scores.</p>
+<p>Their data shows AI improving at a steady pace, not an accelerating one, with the models just behind the frontier closing the gap. Economists expect those gains to reach the wider economy, but modestly: their estimates range from less than a tenth of a percentage point to about 1.3 points of added productivity growth a year. Meanwhile, the price of a given level of AI is falling about 13-fold a year, and, as Jevons would predict, people are using far more of it.</p>
+<p>For my own work, that adds up to a simple answer. Open-weight and low-cost models are already good enough. What I’d welcome next isn’t a smarter model but a faster, more efficient one: answers that come back sooner, use less energy, and cost less. In the 18 months since I built my server, the improvements have been stunning. The next gains may matter less to me, and that’s the point: good enough has arrived.</p>
+</section>
+<section id="resources" class="level2">
+<h2 data-anchor-id="resources">Resources</h2>
+<ul>
+<li><a href="https://github.com/METR/eval-analysis-public">METR time horizon analysis</a>: Code and data behind METR’s measure of how long a task AI agents can complete. Its README reports that this length has doubled about every seven months.</li>
+<li><a href="https://epoch.ai/">Epoch AI</a>: A research institute that studies where AI is heading and forecasts its economic and social effects.</li>
+<li><a href="https://epoch.ai/trends">Epoch AI trends</a>: Epoch AI’s summary of trends in AI capabilities, compute, costs, and hardware.</li>
+<li><a href="https://epoch.ai/eci">Epoch Capabilities Index</a>: Epoch AI’s index combining many benchmarks into one score, with downloadable model scores.</li>
+<li><a href="https://epoch.ai/publications/the-plunging-price-of-thought">The plunging price of thought</a>: Luke Emberson and David Roodman’s 2026 estimate of how fast the cost of a given level of AI performance is falling <span class="citation"><a href="#ref-emberson_plunging_2026">[10]</a></span>.</li>
+<li><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>: A leaderboard comparing current models on intelligence, price, and speed, used in the earlier posts.</li>
+<li><a href="https://digitaleconomy.stanford.edu/research-area/economics-of-transformative-ai/">Stanford Digital Economy Lab: Economics of Transformative AI</a>: Erik Brynjolfsson’s research area on how advanced AI affects jobs, skills, wages, and firms.</li>
+<li><a href="https://www.nber.org/papers/w32487">The Simple Macroeconomics of AI</a>: Daron Acemoglu’s low-end estimate of AI’s effect on productivity <span class="citation"><a href="#ref-acemoglu_simple_2025">[5]</a></span>.</li>
+<li><a href="https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf">AI and Growth: Where Do We Stand?</a>: Philippe Aghion and Simon Bunel’s 2024 response to Acemoglu, with higher estimates <span class="citation"><a href="#ref-aghion_ai_2024">[6]</a></span>.</li>
+<li><a href="https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html">Macroeconomic Productivity Gains from Artificial Intelligence in G7 Economies</a>: OECD estimates of AI’s effect on labor productivity across the G7 <span class="citation"><a href="#ref-filippucci_macroeconomic_2025">[7]</a></span>.</li>
+<li><a href="https://csls.ca/ipm-archive/ipm-issue-48/opportunities-and-risks-of-artificial-intelligence-for-productivity/">Opportunities and Risks of Artificial Intelligence for Productivity</a>: The OECD authors’ review in <em>International Productivity Monitor</em>, No.&nbsp;48 <span class="citation"><a href="#ref-filippucci_opportunities_2025">[8]</a></span>.</li>
+<li><a href="https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth">The Projected Impact of Generative AI on Future Productivity Growth</a>: Penn Wharton Budget Model’s 2025 projection <span class="citation"><a href="#ref-pwbm_projected_2025">[9]</a></span>.</li>
+<li><a href="https://epoch.ai/data/ai-models?view=graph&amp;tab=notable">Epoch AI notable models</a>: A database and graph of notable AI models over time.</li>
+<li><a href="https://epoch.ai/publications/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data">Will we run out of data?</a>: Epoch AI’s 2024 projection of when training will use up the stock of public human-written text <span class="citation"><a href="#ref-villalobos_will_2024">[11]</a></span>.</li>
+<li><a href="https://paulkedrosky.com/the-ai-re-acceleration-that-wasnt/">The AI Re-Acceleration That Wasn’t</a>: Paul Kedrosky’s September 2026 argument that Epoch AI’s full capabilities data shows a steady, linear trend, not a recent speedup. Most of the post is for paid subscribers <span class="citation"><a href="#ref-kedrosky_ai_2026">[4]</a></span>.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-smil_invention_2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[1]
+</div>
+<div class="csl-right-inline">
+V. Smil, <em>Invention and innovation: A brief history of hype and failure</em>. Cambridge, MA: The MIT Press, 2023 [Online]. Available: <a href="https://direct.mit.edu/books/book/5538/Invention-and-InnovationA-Brief-History-of-Hype" class="uri">https://direct.mit.edu/books/book/5538/Invention-and-InnovationA-Brief-History-of-Hype</a>
+</div>
+</div>
+<div id="ref-kelly_measuring_2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[2]
+</div>
+<div class="csl-right-inline">
+B. Kelly, D. Papanikolaou, A. Seru, and M. Taddy, “Measuring technological innovation over the long run,” <em>American Economic Review: Insights</em>, vol.&nbsp;3, no. 3, pp.&nbsp;303–320, 2021, doi: <a href="https://doi.org/10.1257/aeri.20190499">10.1257/aeri.20190499</a>. [Online]. Available: <a href="https://www.aeaweb.org/doi/10.1257/aeri.20190499" class="uri">https://www.aeaweb.org/doi/10.1257/aeri.20190499</a>
+</div>
+</div>
+<div id="ref-brynjolfsson_generative_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[3]
+</div>
+<div class="csl-right-inline">
+E. Brynjolfsson, D. Li, and L. Raymond, “Generative AI at work,” <em>The Quarterly Journal of Economics</em>, vol.&nbsp;140, no. 2, pp.&nbsp;889–942, 2025, doi: <a href="https://doi.org/10.1093/qje/qjae044">10.1093/qje/qjae044</a>. [Online]. Available: <a href="https://doi.org/10.1093/qje/qjae044" class="uri">https://doi.org/10.1093/qje/qjae044</a>
+</div>
+</div>
+<div id="ref-kedrosky_ai_2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[4]
+</div>
+<div class="csl-right-inline">
+P. Kedrosky, “The AI re-acceleration that wasn’t,” 02-Sept-2026. [Online]. Available: <a href="https://paulkedrosky.com/the-ai-re-acceleration-that-wasnt/" class="uri">https://paulkedrosky.com/the-ai-re-acceleration-that-wasnt/</a>. [Accessed: 15-Dec-2026]
+</div>
+</div>
+<div id="ref-acemoglu_simple_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[5]
+</div>
+<div class="csl-right-inline">
+D. Acemoglu, “The simple macroeconomics of AI,” <em>Economic Policy</em>, vol.&nbsp;40, no. 121, pp.&nbsp;13–58, 2025, doi: <a href="https://doi.org/10.1093/epolic/eiae042">10.1093/epolic/eiae042</a>. [Online]. Available: <a href="https://www.nber.org/papers/w32487" class="uri">https://www.nber.org/papers/w32487</a>
+</div>
+</div>
+<div id="ref-aghion_ai_2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[6]
+</div>
+<div class="csl-right-inline">
+P. Aghion and S. Bunel, “AI and growth: Where do we stand?” Federal Reserve Bank of San Francisco, Note, June 2024 [Online]. Available: <a href="https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf" class="uri">https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf</a>
+</div>
+</div>
+<div id="ref-filippucci_macroeconomic_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[7]
+</div>
+<div class="csl-right-inline">
+F. Filippucci, P. Gal, K. Laengle, and M. Schief, “Macroeconomic productivity gains from artificial intelligence in G7 economies,” OECD Publishing, Paris, OECD Artificial Intelligence Papers 41, June 2025 [Online]. Available: <a href="https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html" class="uri">https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html</a>
+</div>
+</div>
+<div id="ref-filippucci_opportunities_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[8]
+</div>
+<div class="csl-right-inline">
+F. Filippucci, P. Gal, K. Laengle, M. Schief, and F. Unsal, “Opportunities and risks of artificial intelligence for productivity,” <em>International Productivity Monitor</em>, no. 48, pp.&nbsp;1–26, 2025 [Online]. Available: <a href="https://csls.ca/ipm-archive/ipm-issue-48/opportunities-and-risks-of-artificial-intelligence-for-productivity/" class="uri">https://csls.ca/ipm-archive/ipm-issue-48/opportunities-and-risks-of-artificial-intelligence-for-productivity/</a>
+</div>
+</div>
+<div id="ref-pwbm_projected_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[9]
+</div>
+<div class="csl-right-inline">
+Penn Wharton Budget Model, “The projected impact of generative AI on future productivity growth,” 08-Sept-2025. [Online]. Available: <a href="https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth" class="uri">https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth</a>. [Accessed: 15-Dec-2026]
+</div>
+</div>
+<div id="ref-emberson_plunging_2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[10]
+</div>
+<div class="csl-right-inline">
+L. Emberson and D. Roodman, “The plunging price of thought,” 22-Sept-2026. [Online]. Available: <a href="https://epoch.ai/publications/the-plunging-price-of-thought" class="uri">https://epoch.ai/publications/the-plunging-price-of-thought</a>. [Accessed: 15-Dec-2026]
+</div>
+</div>
+<div id="ref-villalobos_will_2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[11]
+</div>
+<div class="csl-right-inline">
+P. Villalobos, A. Ho, J. Sevilla, T. Besiroglu, L. Heim, and M. Hobbhahn, “Will we run out of data? Limits of LLM scaling based on human-generated data,” <em>arXiv preprint arXiv:2211.04325</em>, 2024 [Online]. Available: <a href="https://arxiv.org/abs/2211.04325" class="uri">https://arxiv.org/abs/2211.04325</a>
+</div>
+</div>
+</div>
+</section>
+<section id="reproducibility" class="level2">
+<h2 data-anchor-id="reproducibility">Reproducibility</h2>
+<pre><code>## ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+##  setting  value
+##  version  R version 4.4.3 (2025-02-28)
+##  os       Ubuntu 24.04.3 LTS
+##  system   x86_64, linux-gnu
+##  ui       X11
+##  language (EN)
+##  collate  en_US.UTF-8
+##  ctype    en_US.UTF-8
+##  tz       America/New_York
+##  date     2026-12-15
+##  pandoc   3.8.2.1 @ /usr/bin/ (via rmarkdown)
+##  quarto   1.5.57 @ /usr/local/bin/quarto
+## 
+## ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+##  package     * version date (UTC) lib source
+##  blogdown      1.25    2026-12-03 [1] RSPM (R 4.4.0)
+##  bookdown      0.48    2026-08-28 [1] RSPM (R 4.4.0)
+##  bslib         0.9.0   2025-01-30 [2] RSPM (R 4.4.0)
+##  cachem        1.1.0   2024-05-16 [2] RSPM (R 4.4.0)
+##  cli           3.6.6   2026-04-09 [1] RSPM (R 4.4.0)
+##  devtools      2.4.5   2022-10-11 [2] RSPM (R 4.4.0)
+##  digest        0.6.37  2024-08-19 [2] RSPM (R 4.4.0)
+##  ellipsis      0.3.2   2021-04-29 [2] RSPM (R 4.4.0)
+##  evaluate      1.0.5   2025-08-27 [1] RSPM
+##  fastmap       1.2.0   2024-05-15 [2] RSPM (R 4.4.0)
+##  fs            2.1.0   2026-04-18 [1] RSPM
+##  glue          1.8.1   2026-04-17 [1] RSPM
+##  htmltools     0.5.8.1 2024-04-04 [2] RSPM (R 4.4.0)
+##  htmlwidgets   1.6.4   2023-12-06 [2] RSPM (R 4.4.0)
+##  httpuv        1.6.15  2024-03-26 [2] RSPM (R 4.4.0)
+##  jquerylib     0.1.4   2021-04-26 [2] RSPM (R 4.4.0)
+##  jsonlite      2.0.0   2025-03-27 [1] RSPM
+##  knitr         1.50    2025-03-16 [2] RSPM (R 4.4.0)
+##  later         1.4.2   2025-04-08 [2] RSPM (R 4.4.0)
+##  lifecycle     1.0.5   2026-01-08 [1] RSPM
+##  magrittr      2.0.5   2026-04-04 [1] RSPM
+##  memoise       2.0.1   2021-11-26 [2] RSPM (R 4.4.0)
+##  mime          0.13    2025-03-17 [2] RSPM (R 4.4.0)
+##  miniUI        0.1.1.1 2018-05-18 [2] RSPM (R 4.4.0)
+##  pkgbuild      1.4.8   2025-05-26 [1] RSPM
+##  pkgload       1.5.3   2026-06-15 [1] RSPM
+##  profvis       0.4.0   2024-09-20 [2] RSPM (R 4.4.0)
+##  promises      1.3.2   2024-11-28 [2] RSPM (R 4.4.0)
+##  purrr         1.0.4   2025-02-05 [2] RSPM (R 4.4.0)
+##  R6            2.6.1   2025-02-15 [1] RSPM
+##  Rcpp          1.0.14  2025-01-12 [2] RSPM (R 4.4.0)
+##  remotes       2.5.0   2024-03-17 [2] RSPM (R 4.4.0)
+##  rlang         1.3.0   2026-07-05 [1] RSPM (R 4.4.0)
+##  rmarkdown     2.29    2024-11-04 [2] RSPM (R 4.4.0)
+##  rstudioapi    0.17.1  2024-10-22 [2] RSPM (R 4.4.0)
+##  sass          0.4.9   2024-03-15 [2] RSPM (R 4.4.0)
+##  sessioninfo   1.2.3   2025-02-05 [2] RSPM (R 4.4.0)
+##  shiny         1.10.0  2024-12-14 [2] RSPM (R 4.4.0)
+##  urlchecker    1.0.1   2021-11-30 [2] RSPM (R 4.4.0)
+##  usethis       3.2.2   2026-09-10 [1] RSPM (R 4.4.0)
+##  vctrs         0.7.3   2026-04-11 [1] RSPM
+##  xfun          0.61    2026-09-16 [1] RSPM (R 4.4.0)
+##  xtable        1.8-4   2019-04-21 [2] RSPM (R 4.4.0)
+##  yaml          2.3.10  2024-07-26 [2] RSPM (R 4.4.0)
+## 
+##  [1] /home/rstudio/R/x86_64-pc-linux-gnu-library/4.4
+##  [2] /usr/local/lib/R/site-library
+##  [3] /usr/local/lib/R/library
+## 
+## ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/robwiederstein\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2021–2026 Rob Wiederstein · Built with Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

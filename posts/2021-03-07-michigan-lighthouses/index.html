@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rob Wiederstein">
+<meta name="dcterms.date" content="2021-03-07">
+<meta name="description" content="This post uses the United States Coast Guard data to plot navigation aides. Many observations were dropped for incomplete data, but those with a dwelling were colored differently. Buoys were omitted too.">
+
+<title>Lighthouses of the Great Lakes – Rob Wiederstein</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6823fb1a1f86330def31a3cd51c7890c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7186a81013d438059c9c96b60177a3f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preload" href="../../fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<!-- Quarto writes this tag only when search is on; its listing script needs it -->
+<meta name="quarto:offset" content="/">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Lighthouses of the Great Lakes – Rob Wiederstein">
+<meta property="og:description" content="This post uses the United States Coast Guard data to plot navigation aides. Many observations were dropped for incomplete data, but those with a dwelling were colored differently. Buoys were omitted too.">
+<meta property="og:image" content="https://robwiederstein.org/posts/2021-03-07-michigan-lighthouses/feature.jpg">
+<meta property="og:site_name" content="Rob Wiederstein">
+<meta property="og:image:height" content="631">
+<meta property="og:image:width" content="1201">
+<meta property="og:image:alt" content="black and white lighthouse in Luddington State Park">
+<meta name="twitter:title" content="Lighthouses of the Great Lakes – Rob Wiederstein">
+<meta name="twitter:description" content="This post uses the United States Coast Guard data to plot navigation aides. Many observations were dropped for incomplete data, but those with a dwelling were colored differently. Buoys were omitted too.">
+<meta name="twitter:image" content="https://robwiederstein.org/posts/2021-03-07-michigan-lighthouses/thumb.webp">
+<meta name="twitter:image:alt" content="black and white lighthouse in Luddington State Park">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo light-content">
+    <img src="../../logo.png" alt="Rob Wiederstein home" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Rob Wiederstein</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://recipes.robwiederstein.org"> 
+<span class="menu-text">Recipes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a>
+  <ul class="collapse">
+  <li><a href="#international-standards" id="toc-international-standards" class="nav-link" data-scroll-target="#international-standards">International Standards</a></li>
+  <li><a href="#u.s.-coast-guard-light-list" id="toc-u.s.-coast-guard-light-list" class="nav-link" data-scroll-target="#u.s.-coast-guard-light-list">U.S. Coast Guard Light List</a></li>
+  </ul></li>
+  <li><a href="#load-the-data" id="toc-load-the-data" class="nav-link" data-scroll-target="#load-the-data">Load the Data</a></li>
+  <li><a href="#leaflet-plot" id="toc-leaflet-plot" class="nav-link" data-scroll-target="#leaflet-plot">Leaflet Plot</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <ul class="collapse">
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#disclaimer" id="toc-disclaimer" class="nav-link" data-scroll-target="#disclaimer">Disclaimer</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Lighthouses of the Great Lakes</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">leaflet</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    This post uses the United States Coast Guard data to plot navigation aides. Many observations were dropped for incomplete data, but those with a dwelling were colored differently. Buoys were omitted too.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rob Wiederstein </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">March 7, 2021</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<script src="index_files/header-attrs/header-attrs.js"></script>
+<script src="index_files/htmlwidgets/htmlwidgets.js"></script>
+<script src="index_files/jquery/jquery.min.js"></script>
+<link href="index_files/leaflet/leaflet.css" rel="stylesheet">
+<script src="index_files/leaflet/leaflet.js"></script>
+<link href="index_files/leafletfix/leafletfix.css" rel="stylesheet">
+<script src="index_files/proj4/proj4.min.js"></script>
+<script src="index_files/Proj4Leaflet/proj4leaflet.js"></script>
+<link href="index_files/rstudio_leaflet/rstudio_leaflet.css" rel="stylesheet">
+<script src="index_files/leaflet-binding/leaflet.js"></script>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="feature.webp" class="img-fluid figure-img" alt="black and white lighthouse in Luddington State Park"></p>
+<figcaption>Big Sable Point Lighthouse. Photo by James Phelps from USA, CC BY 2.0 via Wikimedia Commons.</figcaption>
+</figure>
+</div>
+<section id="overview" class="level2">
+<h2 data-anchor-id="overview">Overview</h2>
+<p>This post seeks to identify prominent lighthouses and navigational aids along the coasts and waterways of the Great Lakes. The U.S. Coast Guard’s “Light List” is used for the descriptive analysis.</p>
+</section>
+<section id="background" class="level2">
+<h2 data-anchor-id="background">Background</h2>
+<section id="international-standards" class="level3">
+<h3 data-anchor-id="international-standards">International Standards</h3>
+<p>The International Association of Lighthouse Authorities (IALA) endorsed two maritime buoyage systems in 1977. <span class="citation"><a href="#ref-internationalassoc.lighthouseauthoritiesMaritimeBuoyageSystem2021" role="doc-biblioref">[1]</a></span> The systems, designated as “A” and “B,” displaced a multitude of country-level systems. The Americas, including the U.S. and Canada, are in Region B. The greatest difference between the two systems is that in Region B, red markers are on the right whereas in Region A, red makers are on the left.</p>
+<p>All navigational aids within IALA have four characteristics: shape, light, color and topmark. A “Lighthouse” is defined as “a tower, or substantial building or structure, erected at a designated geographical location to carry a signal light and provides a significant daymark. It provides a long or medium range light for identification by night.”</p>
+<section id="shapes" class="level4">
+<h4 data-anchor-id="shapes">Shapes</h4>
+<p>The standard buoy shapes are cylindrical (can), conical (nun), spherical, pillar and spindle.</p>
+</section>
+<section id="color" class="level4">
+<h4 data-anchor-id="color">Color</h4>
+<p>The colors are either “W” white, “R” red, “G” green, “Y” yellow, “O” orange or “Bu” blue. The default color is white.</p>
+</section>
+<section id="light" class="level4">
+<h4 data-anchor-id="light">Light</h4>
+<p>Navigational aids can be either lit or not. When lit, the light can be continuous or flashing. When flashing, the light is further described as isophase or occulting. The time of the light cycle is often used for further identification.</p>
+</section>
+</section>
+<section id="u.s.-coast-guard-light-list" class="level3">
+<h3 data-anchor-id="u.s.-coast-guard-light-list">U.S. Coast Guard Light List</h3>
+<p>The U.S. Coast Guard maintains a “light list” which is published annually. The light list is an inventory of navigation aides including all lights, sound signals, buoys, day beacons, and other aids. The data is available in both <code>.pdf</code> and <code>.xml</code>. The 2021 data is for the ninth district known as the “Great Lakes and the St.&nbsp;Lawrence River above the St.&nbsp;Regis River.” <span class="citation"><a href="#ref-unitedstatescoastguardWeeklyLightLists2021" role="doc-biblioref">[2]</a></span></p>
+<p>A code sheet is included within the annual light list report. Of interest for this analysis is the “height” column. “Height” is defined for the Great Lakes as “height above water from the focal plane of the fixed light to low water datum, listed in feet and meters.”</p>
+<p>“Range” is defined as the “nominal range of lighted aids to navigation, in nautical miles, listed by color for sector and passing lights. Nominal Range is not listed for ranges, directional lights, or private aids to navigation.”</p>
+<p>“Structure” is defined as “the structural characteristic of the aid to navigation, including: dayboard (if any), description of fixed structure, color and type of buoy, height of structure above ground for major lights.”</p>
+<p>Commercial vessels are required to maintain on board a current copy of the U.S. Coast Guard Light List.</p>
+</section>
+</section>
+<section id="load-the-data" class="level1">
+<h1>Load the Data</h1>
+<p>The USCG Light List contains in excess of 4500 navigational aids in District 9. Much of the data is missing, particularly for aids like buoys in secondary channels. For instance, there would seem to be little need to record the height and range of a channel buoy that is sitting at sea level. Structures that contained the term “buoy” were eliminated from the data set.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:missingness-plot-full-data"></span> <img src="missing-data.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Full USCG Light List--Great Lakes Region."></p>
+<p>Figure 1: Full USCG Light List–Great Lakes Region.</p>
+</div>
+<p>The final data set was winnowed to 649 observations. The most significant variable was the range that the navigational aid could be seen while on the water. The range could be a proxy for the importance of the aid to boating traffic. Another closely related variable was the “height” variable. The higher a light was from the earth, the easier it was to be seen on the horizon. Thus, height would seem to be a predictor of range. The chart below shows the correlation between the two variables.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:plot-range-height"></span> <img src="index_files/figure-html/plot-range-height-1.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Plot showing the connection between height and range."></p>
+<p>Figure 2: Plot showing the connection between height and range.</p>
+</div>
+</section>
+<section id="leaflet-plot" class="level1">
+<h1>Leaflet Plot</h1>
+<p>The <code>leaflet</code> package in <code>R</code> was used to map the navigational aids. <span class="citation"><a href="#ref-R-leaflet" role="doc-biblioref">[3]</a></span>Latitude and longitude were furnished as part of the data set. To add greater detail and utility to the data, a spatial plot was generated. Light aids where a “dwelling” was included in the structure variable were assigned a different color for the marker. Only twenty of the navigational aids had a dwelling attached. There were no dwellings attached to a light where its height was less than 50 feet. Additionally, the size of the marker was set based on the range of the light. The range of the lights was between 3 and 25 nautical miles. The median range was 6.</p>
+<div class="figure" style="text-align: center">
+<p><span id="fig:leaflet-lighthouse-map"></span></p>
+<div id="htmlwidget-1" class="leaflet html-widget" style="width:576px;height:460.8px;">
+
+</div>
+<script type="application/json" data-for="htmlwidget-1">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"http://openstreetmap.org\">OpenStreetMap<\/a> contributors, <a href=\"http://creativecommons.org/licenses/by-sa/2.0/\">CC-BY-SA<\/a>"}]},{"method":"addCircleMarkers","args":[[44.2786761111111,44.2383427777778,44.1324816666667,44.1314538888889,44.1006308333333,44.0368405555556,44.0145461111111,44.058865,43.9437355555556,43.9503705555556,43.8387727777778,43.5777538888889,43.5774258333333,43.4762730555556,43.4756794444444,43.4738394444444,43.4662044444445,43.3503425,43.3503147222222,43.2774186111111,43.2769330555556,43.2699258333333,43.2382036111111,43.2370369444444,43.2341758333333,43.2305647222222,43.2305647222222,43.2261202777778,43.2261202777778,43.2639091666667,43.2624036111111,43.3412036111111,43.3745452777778,43.3745202777778,43.3745730555556,43.3737702777778,43.3737758333333,43.3406883333333,43.3195955555556,43.2618227777778,43.2450088888889,43.2450088888889,44.1516761111111,44.0666761111111,43.9316761111111,43.9483427777778,43.9366761111111,43.8400091666667,43.9000091666667,42.8748866666667,42.87062,42.8764866666667,42.8741088888889,42.8775811111111,42.8804144444444,42.8772561111111,42.8779222222222,42.8879230555556,42.8995894444444,42.8358977777778,42.8353672222222,42.8336338888889,43.0780644444445,42.6928841666667,42.6923047222222,42.5718988888889,42.5726872222222,42.4932808333333,42.4929283333333,42.3833422222222,42.4897311111111,42.4883422222222,42.345295,42.3452222222222,42.1750086111111,42.1560869444444,42.1533419444444,42.1517863888889,42.1657863888889,41.9805702777778,41.9800294444444,41.9737716666667,41.9725369444444,41.9725330555556,41.9132419444444,41.9198936111111,41.91992,41.9120186111111,41.9107308333333,41.9091197222222,41.8593052777778,41.8597308333333,41.7675169444444,41.7660152777778,41.7667036111111,41.7679252777778,41.7694530555556,41.7678697222222,41.7616752777778,41.7614975,41.5480116666667,41.5426683333333,41.5430583333333,41.5288352777778,41.5089555555556,41.510155,41.50789,41.506425,41.5039722222222,41.5035683333333,41.49615,41.4957288888889,41.4952816666667,41.4964805555556,41.4959283333333,41.491915,41.4901194444444,41.4810138888889,41.4805083333333,41.479875,41.4783366666667,41.4738416666667,41.4735638888889,41.4744338888889,41.47654,41.4724566666667,41.4636947222222,41.4652305555556,41.429175,41.4292027777778,41.4289866666667,41.4283694444444,41.4281888888889,41.4045888888889,41.4005166666667,41.3992,41.3984833333333,41.4992161111111,41.4569958333333,41.4564169444444,41.4526472222222,41.5363277777778,41.5688972222222,41.569175,41.5651472222222,41.5620916666667,41.5622305555556,41.5589766666667,41.6289391666667,41.6450388888889,41.7369777777778,41.6785666666667,41.6540722222222,41.5190138888889,41.5189663888889,41.6514805555556,41.6513416666667,41.6765919444444,41.6769708333333,41.8255413888889,41.7944086111111,41.7388694444444,41.867775,41.8710361111111,41.8721,42.8683422222222,42.5483422222222,41.826675,41.8533416666667,41.8150083333333,41.9333416666667,41.8500083333333,42.0008272222222,41.9138183333333,41.9633416666667,42.0400361111111,42.136675,42.141675,42.1292777777778,42.1291611111111,42.1215916666667,42.1214605555556,42.1138858333333,42.1059011111111,42.1730027777778,42.2243083333333,42.261425,42.3400291666667,42.3484666666667,42.3469894444444,42.3575711111111,42.3604252777778,42.3669711111111,42.4087769444444,42.4653197222222,42.5497308333333,42.47286,42.5948975,42.5939530555556,42.5951644444444,42.6100086111111,42.6116752777778,42.6160919444444,42.6163975,42.5378891666667,42.5185311111111,42.5578419444444,42.5504972222222,42.5853175,42.6050086111111,42.6057830555556,42.6116752777778,42.6135288888889,42.6440430555556,42.6879902777778,42.7516752777778,42.7841058333333,42.8066752777778,42.8400086111111,42.8650086111111,42.8859538888889,42.9069869444444,42.9725919444444,42.993385,43.0062852777778,43.0596858333333,43.2666197222222,43.2674586111111,43.4290169444444,43.4302836111111,43.4310363888889,43.8456188888889,43.8438147222222,44.0228444444444,44.0820366666667,44.0531894444444,44.0538144444444,43.9479530555556,44.0198488888889,43.6484319444444,43.8058555555556,43.7323291666667,43.6505708333333,44.0200058333333,44.0196975,44.2483452777778,44.2772308333333,44.4060922222222,44.4066394444444,44.6613977777778,44.6607866666667,45.0603502777778,45.0597311111111,45.0372775,45.193195,45.4861833333333,45.5937469444444,45.5927230555556,45.7730344444444,45.6947861111111,45.6798988888889,45.6578208333333,45.5761388888889,45.5747711111111,45.4102866666667,45.4712025,45.430615,45.4158822222222,45.7814255555556,45.7809455555556,45.9131455555556,45.9683422222222,45.8113297222222,45.8461075,45.8442855555556,45.8430444444444,45.8554811111111,43.7416755555556,44.0733422222222,45.3266758333333,46.1075088888889,45.9854538888889,45.9956208333333,46.0068477777778,46.0163422222222,46.0261002777778,46.0389755555556,46.0387280555556,46.08637,46.0882772222222,46.109595,46.1301425,46.1383422222222,46.2549269444444,46.3093455555556,46.3235288888889,46.3266255555556,46.3297088888889,46.3326888888889,46.3353455555556,46.3933422222222,46.3807866666667,46.3593172222222,46.3456005555556,46.2939922222222,46.2861477777778,46.2853005555556,46.2517616666667,46.28227,46.2817672222222,46.2747311111111,46.2741755555556,46.2672061111111,46.2667005555556,46.2187155555556,46.2388505555556,46.2269477777778,46.2194783333333,46.2098422222222,46.4556008333333,46.4468702777778,46.4122894444444,46.4731838888889,46.4752755555556,46.4854183333333,46.4867047222222,46.4878905555556,46.4879988888889,46.4893505555556,46.4905438888889,46.4920688888889,46.4723841666667,46.46412,46.4505922222222,46.5116755555556,46.6450088888889,46.7588838888889,46.7592680555556,46.7599533333333,46.7711372222222,46.7166130555556,46.6837897222222,46.6807866666667,46.6766769444444,46.6718422222222,46.5596455555556,46.4387869444444,46.5466975,46.5338086111111,46.5369169444444,46.5744836111111,46.7208975,46.8300086111111,47.1835144444444,46.9633197222222,46.8911197222222,46.7834102777778,46.9688936111111,46.9819986111111,46.9894225,46.9900708333333,46.9922108333333,46.9954586111111,47.0021975,47.0029558333333,47.0114141666667,47.0121752777778,47.0205336111111,47.0263419444444,47.0304586111111,47.1066647222222,47.1229666666667,47.1292872222222,47.2003808333333,47.2084586111111,47.2169419444444,47.2266919444444,47.2262113888889,47.2338808333333,47.2345419444444,47.1883419444444,44.1888138888889,47.3742586111111,47.3753419444444,47.4175088888889,47.4198144444444,47.4744811111111,47.4597669444444,46.8797419444444,46.8794752777778,46.6690866666667,46.6682666666667,46.5636666666667,46.5630833333333,47.0765361111111,46.87144,46.7287191666667,46.7284944444444,46.6281966666667,46.6177563888889,46.7786611111111,46.809625,46.8100027777778,46.9617722222222,47.0795327777778,47.0033166666667,46.8596883333333,46.7929886111111,46.7102136111111,46.7115297222222,46.7085969444444,46.7074441666667,46.7044080555556,46.7071691666667,46.7801358333333,46.7809913888889,46.7787802777778,46.9438972222222,47.0106166666667,47.0117944444444,47.7452280555556,47.7433419444444,47.7477308333333,47.9532697222222,47.8665241666667,47.9479669444444,48.1912166666667,48.2237091666667,47.3400088888889,47.9433425,48.6216755555556,48.7516755555556,48.3402866666667,48.2922311111111,48.2366752777778,48.3016755555556,48.1033419444444,48.4333419444444,49.3716747222222,49.2127858333333,49.2950080555556,49.3024747222222,49.0000080555556,48.9083877777778,48.9839441666667,48.8733413888889,48.8716747222222,49.131675,48.9583413888889,48.9500080555556,48.8763969444444,48.8400794444444,48.6276944444444,48.6240583333333,48.6350083333333,48.6191277777778,48.6076611111111,48.6083416666667,48.596675,48.5594138888889,48.5175861111111,48.4413972222222,45.855005,45.8416961111111,45.7657283333333,45.67638,45.742795,45.4191972222222,45.3801025,45.3208119444445,45.3157030555556,45.2104919444444,45.0182391666667,44.7884058333333,44.7886141666667,45.0240836111111,45.0243863888889,44.6308772222222,44.6294608333333,44.6299225,44.6292033333333,44.4836511111111,44.4830761111111,44.3604166666667,44.3585930555556,44.2518144444444,44.2514738888889,44.2501091666667,44.0577413888889,43.9529422222222,43.951885,43.9515777777778,43.7823286111111,43.7815475,43.3754888888889,43.3749166666667,43.3750277777778,43.4016330555556,43.4038097222222,43.2240908333333,43.2266613888889,43.2255191666667,43.2275941666667,43.2328794444444,43.2317091666667,43.230425,43.2347383333333,43.0569277777778,43.0572125,43.0581780555556,43.0774788888889,42.7734527777778,42.7725361111111,42.7733,42.7726527777778,42.7721194444444,42.7792644444444,42.7789083333333,42.7790416666667,42.6766747222222,42.677475,42.4013497222222,42.4018969444444,42.1164161111111,42.1160608333333,41.8023580555556,41.8017080555556,41.7289094444444,41.7300594444444,41.7269180555556,41.7266711111111,41.7257061111111,41.6488413888889,41.6464802777778,41.6343605555556,41.6334836111111,41.680845,41.6850327777778,41.6743530555556,41.6729955555556,41.666885,41.6677247222222,41.7133197222222,41.7260222222222,41.7415061111111,41.7368508333333,41.7356038888889,41.7337555555556,41.7312011111111,41.732315,41.8893575,41.8801808333333,41.8874702777778,41.8748216666667,41.8769402777778,41.8883244444444,41.9030694444444,41.9030369444444,41.9014180555556,42.3059163888889,42.3051125,42.3083008333333,42.3077833333333,42.3606525,42.36235,42.3613608333333,42.5890386111111,42.5881188888889,42.7275591666667,42.7811530555556,43.0269502777778,43.0254027777778,43.0077025,43.0083544444444,43.0436538888889,43.0447877777778,43.0259463888889,43.0249647222222,43.0048319444444,43.3852333333333,43.3844680555556,43.3875433333333,43.3882763888889,43.7495083333333,43.7485991666667,43.7493094444444,44.09134,44.0927633333333,44.0924111111111,44.0945361111111,44.0949805555556,44.1427944444444,44.14224,44.2107919444444,44.4511030555556,44.4574166666667,44.45815,44.45918,44.6069783333333,44.6064472222222,44.6074305555556,44.7950188888889,44.792025,44.7913222222222,44.7941616666667,44.8055391666667,44.8160630555556,44.8313177777778,44.8402427777778,44.8595083333333,44.8687416666667,45.0881291666667,45.2841938888889,45.3321452777778,45.3369552777778,45.3380219444444,45.4276483333333,45.5044355555556,45.5720975,45.9448852777778,45.9454038888889,45.9478475,45.7115769444444,45.9037422222222,46.0756088888889,45.5814880555556,45.7465283333333,45.8477822222222,45.4028391666667,45.4205252777778,45.4073561111111,45.4081513888889,45.1772730555556,45.168725,45.2017952777778,45.0964219444444,45.0963777777778,45.0557183333333,44.9566394444444,44.8983444444444,44.8198666666667,44.6531011111111,44.5970841666667,44.5896388888889,44.5770022222222,44.5822363888889,44.5801472222222,44.5764555555556,44.5587997222222],[-76.0104775,-76.1833386111111,-76.3304219444444,-76.3353386111111,-76.3706175,-76.4813822222222,-76.1865819444444,-76.1458941666667,-76.1452930555556,-76.1211997222222,-76.2988786111111,-76.2056775,-76.2044136111111,-76.5160663888889,-76.5130569444444,-76.5142516666667,-76.5201055555556,-76.7085608333333,-76.7075052777778,-76.9739613888889,-76.9726025,-76.9738747222222,-77.5338111111111,-77.5337277777778,-77.53445,-77.5341722222222,-77.53445,-77.5358388888889,-77.5363944444444,-77.5989838888889,-77.598425,-77.7626444444444,-78.1921391666667,-78.1912502777778,-78.1931780555556,-78.1917641666667,-78.1925919444444,-78.7197052777778,-78.8370777777778,-79.0639061111111,-79.2183394444445,-79.2083394444444,-76.5566719444444,-76.5500052777778,-76.6383386111111,-76.7983388888889,-76.8583388888889,-77.1533388888889,-77.5433391666667,-78.9055863888889,-78.9025608333333,-78.8982336111111,-78.8961252777778,-78.8992225,-78.8959947222222,-78.89115,-78.8898172222222,-78.89254,-78.9034280555556,-78.8746725,-78.8675419444444,-78.8676530555556,-79.026395,-79.0454825,-79.0454891666667,-79.1382861111111,-79.1397044444444,-79.3443505555556,-79.3453422222222,-79.3366727777778,-79.3372283333333,-79.3416727777778,-79.5955694444444,-79.5962222222222,-80.0083394444444,-80.0713458333333,-80.0733394444444,-80.0814505555555,-80.1154227777778,-80.5556680555556,-80.5575891666667,-80.5455808333333,-80.5487697222222,-80.5486033333333,-80.7800183333333,-80.792545,-80.7950388888889,-80.7939930555556,-80.7978675,-80.7992008333333,-80.9744297222222,-80.9738952777778,-81.2559927777778,-81.2667283333333,-81.2620283333333,-81.27884,-81.2805622222222,-81.2811733333333,-81.2800066666667,-81.279965,-81.6335333333333,-81.638205,-81.6514122222222,-81.6623688888889,-81.7178816666667,-81.7154833333333,-81.7132466666667,-81.7159511111111,-81.7115872222222,-81.71257,-81.7292466666667,-81.7296577777778,-81.7283333333333,-81.7272011111111,-81.7270833333333,-81.838935,-81.8362566666667,-82.195365,-82.1914233333333,-82.1881177777778,-82.1880383333333,-82.1860344444444,-82.1826733333333,-82.1820858333333,-82.1811741666667,-82.1826366666667,-82.1980552777778,-82.1949233333333,-82.3626458333333,-82.3639236111111,-82.3655452777778,-82.3637569444444,-82.3642902777778,-82.5439402777778,-82.5453013888889,-82.5489208333333,-82.5482180555556,-82.6746958333333,-82.7212013888889,-82.7290983333333,-82.9947847222222,-82.7118263888889,-82.8091736111111,-82.8102847222222,-82.8141736111111,-82.8147291666667,-82.8152847222222,-82.8237483333333,-82.8415497222222,-82.8678513888889,-83.1106547222222,-82.7840597222222,-82.8114066666667,-82.9362125,-82.9354058333333,-83.2366461111111,-83.2376738888889,-83.2831191666667,-83.2839458333333,-83.1935397222222,-83.2549702777778,-83.3726738888889,-83.3766766666667,-83.379335,-83.379335,-79.2533394444444,-80.0500063888889,-82.4633402777778,-83.5816738888889,-82.6600069444444,-82.8916736111111,-82.9983405555556,-83.1412525,-83.1069638888889,-83.1213961111111,-83.1343405555556,-83.1216738888889,-83.1250072222222,-83.1253461111111,-83.1235294444444,-83.1263238888889,-83.1245405555556,-83.1273733333333,-83.1286,-83.1344405555556,-83.1331405555555,-83.1053683333333,-82.9599177777778,-82.9426461111111,-82.9543980555556,-82.9299680555556,-82.9069516666667,-82.8997580555556,-82.8326775,-82.7542961111111,-82.5986183333333,-82.8785091666667,-82.7701461111111,-82.7695072222222,-82.7757127777778,-82.8133405555556,-82.8150072222222,-82.8183405555556,-82.8183405555556,-82.6932933333333,-82.6866794444445,-82.6227572222222,-82.6080569444444,-82.5565475,-82.5233402777778,-82.5292372222222,-82.5183402777778,-82.5215975,-82.5127133333333,-82.5057205555556,-82.4650069444445,-82.4742405555556,-82.4783405555556,-82.4683405555556,-82.4666738888889,-82.4752738888889,-82.4660216666667,-82.4193405555556,-82.4273488888889,-82.4225311111111,-82.4177797222222,-82.5228488888889,-82.5235488888889,-82.5402044444444,-82.5348127777778,-82.535835,-82.6311422222222,-82.63111,-82.7932652777778,-82.9824005555556,-82.9935908333333,-82.9936186111111,-83.2860630555556,-83.5384016666667,-83.8515836111111,-83.7188483333333,-83.7824852777778,-83.8498258333333,-83.6666744444445,-83.6676133333333,-83.4591597222222,-83.4861188888889,-83.3167577777778,-83.3165022222222,-83.2818133333333,-83.2832577777778,-83.4230694444445,-83.4236188888889,-83.1942647222222,-83.3210358333333,-83.9136366666667,-84.1624111111111,-84.1623691666667,-84.1380088888889,-84.3621188888889,-84.4343927777778,-84.4639402777778,-84.4882163888889,-84.4888777777778,-84.624175,-84.7228427777778,-84.7881069444444,-84.7952388888889,-84.7201472222222,-84.7213033333333,-84.1486055555556,-84.2400083333333,-84.4207416666667,-84.6091375,-84.6144011111111,-84.6154058333333,-84.7025083333333,-81.7266736111111,-81.7566738888889,-81.7350072222222,-83.8286191666667,-83.8947147222222,-83.8991161111111,-83.8994952777778,-83.8993136111111,-83.8914919444445,-83.9037913888889,-83.9360391666667,-84.0125083333333,-84.012985,-84.0194611111111,-84.0168486111111,-84.021675,-84.1018658333333,-84.120595,-84.14842,-84.1595916666667,-84.1706777777778,-84.1842066666667,-84.1834583333333,-84.2299722222222,-84.2272027777778,-84.2171805555556,-84.2139361111111,-84.214975,-84.21395,-84.2112388888889,-84.1758508333333,-84.2079777777778,-84.2089694444444,-84.1999805555556,-84.2009633333333,-84.1918138888889,-84.1927944444444,-84.1710972222222,-84.1775416666667,-84.1725777777778,-84.1661833333333,-84.150925,-84.2794211111111,-84.2681272222222,-84.2330372222222,-84.29236,-84.2905833333333,-84.2980880555556,-84.3023052777778,-84.299805,-84.3036466666667,-84.3008716666667,-84.30672,-84.30909,-84.4575388888889,-84.4728694444444,-84.5313975,-84.6150086111111,-84.7233419444444,-84.9639386111111,-84.9647286111111,-84.9649808333333,-84.9574536111111,-85.3641675,-85.9717377777778,-85.9694255555556,-85.9711286111111,-86.1398702777778,-86.6801291666667,-86.6920825,-87.3760538888889,-87.3747427777778,-87.37874,-87.3745038888889,-87.4126761111111,-87.7248427777778,-87.2251261111111,-87.9987347222222,-88.2147319444445,-88.4664847222222,-88.4309988888889,-88.4356291666667,-88.4338125,-88.4358227777778,-88.4359263888889,-88.4379736111111,-88.4474069444445,-88.4462486111111,-88.4603347222222,-88.4591791666667,-88.4709097222222,-88.4752708333333,-88.4788263888889,-88.5073541666667,-88.5942275,-88.6220572222222,-88.6177488888889,-88.61816,-88.6191016666667,-88.6256711111111,-88.6271711111111,-88.6324044444444,-88.6303461111111,-88.2350097222222,-88.2355647222222,-87.9627875,-87.9633986111111,-87.6638986111111,-87.5868458333333,-87.8602597222222,-88.1590930555556,-89.3299505555556,-89.3308544444444,-90.0489719444444,-90.0492213888889,-90.4379325,-90.4380852777778,-90.4167077777778,-90.4971063888889,-90.7849263888889,-90.8092827777778,-90.8706216666667,-90.8424788888889,-90.7891355555556,-90.8114133333333,-90.8109355555556,-90.6863605555556,-90.7281022222222,-90.9374327777778,-91.1047972222222,-91.3861402777778,-92.0061830555556,-92.0083441666667,-92.0136775,-92.0125080555556,-92.0170608333333,-92.0352191666667,-92.0875163888889,-92.0880747222222,-92.0918247222222,-91.7783441666667,-91.6694830555556,-91.6748525,-90.3378927777778,-90.3400105555556,-90.3398716666667,-89.6392744444445,-89.3147108333333,-88.7612158333333,-88.4223825,-88.3655858333333,-85.8250091666667,-84.9066755555556,-86.9966763888889,-87.5566766666667,-88.6480658333333,-88.8750102777778,-89.0066769444445,-88.9383436111111,-89.2933436111111,-89.1950105555556,-94.9583458333333,-94.9458458333333,-94.8200122222222,-94.8854013888889,-95.2316791666667,-95.2963013888889,-95.0593261111111,-94.85279,-94.8500122222222,-94.3350122222222,-94.5383455555556,-94.6166788888889,-94.6862622222222,-94.6872255555556,-93.2513922222222,-93.1816172222222,-93.0500116666667,-93.2659894444444,-93.1819227777778,-92.9400116666667,-92.9000116666667,-92.8873644444445,-92.6280975,-92.5139002777778,-84.8636002777778,-85.1356808333333,-85.1537894444445,-85.1721344444445,-85.5086225,-84.97742,-84.9614961111111,-85.2649516666667,-85.2456194444444,-85.5503169444444,-85.5060363888889,-85.6333416666667,-85.6341916666667,-85.7643919444444,-85.7634752777778,-86.2521497222222,-86.2522672222222,-86.2470155555556,-86.2456925,-86.2494877777778,-86.2504475,-86.2680475,-86.2600325,-86.3468683333333,-86.3499011111111,-86.3444191666667,-86.5143341666667,-86.4625172222222,-86.4691319444444,-86.4600363888889,-86.4436155555556,-86.4441452777778,-86.4292444444444,-86.4295666666667,-86.4223583333333,-86.3551422222222,-86.3546238888889,-86.3468983333333,-86.3412705555556,-86.3480488888889,-86.3418347222222,-86.3278536111111,-86.3273138888889,-86.2900361111111,-86.2758033333333,-86.2559583333333,-86.2537947222222,-86.2558986111111,-86.2138530555556,-86.2158138888889,-86.2158138888889,-86.2127183333333,-86.2125063888889,-86.2067583333333,-86.1780733333333,-86.1729119444445,-86.1544833333333,-86.2163972222222,-86.2159555555556,-86.2879636111111,-86.2882025,-86.4945416666667,-86.493475,-86.7523972222222,-86.7514172222222,-86.9115755555556,-86.9139386111111,-86.9163133333333,-86.9100222222222,-86.9087286111111,-87.1460027777778,-87.1469805555556,-87.1782652777778,-87.1777994444444,-87.4411269444444,-87.4470583333333,-87.4388527777778,-87.44064,-87.4420261111111,-87.4429455555556,-87.5252330555556,-87.4933294444444,-87.5144638888889,-87.5080094444444,-87.5063197222222,-87.5290302777778,-87.5249063888889,-87.5295013888889,-87.5904841666667,-87.5905377777778,-87.5905255555555,-87.6101280555555,-87.6100919444444,-87.6025208333333,-87.6078527777778,-87.60945,-87.6172877777778,-87.82476,-87.8264311111111,-87.8305675,-87.8310569444444,-87.8134086111111,-87.8107941666667,-87.8147183333333,-87.8058613888889,-87.8074752777778,-87.736125,-87.7583405555555,-87.8819330555555,-87.8818747222222,-87.8771755555556,-87.8765166666667,-87.8805702777778,-87.8802961111111,-87.8952694444445,-87.8946705555556,-87.8844452777778,-87.8595983333333,-87.8608088888889,-87.8635005555555,-87.8636138888889,-87.6927311111111,-87.6949030555556,-87.7026136111111,-87.6438438888889,-87.643595,-87.6515533333333,-87.6488977777778,-87.6488977777778,-87.56047,-87.5615888888889,-87.5087908333333,-87.4653891666667,-87.4928977777778,-87.4907255555556,-87.4967716666667,-87.4293180555556,-87.4298155555556,-87.4302338888889,-87.3133505555556,-87.3095427777778,-87.3104811111111,-87.3132133333333,-87.3307686111111,-87.3448980555555,-87.3825086111111,-87.3882069444444,-87.4047894444444,-87.4147186111111,-87.0476519444444,-86.9197344444444,-86.9367586111111,-86.9353552777778,-86.9363316666667,-86.8287688888889,-86.7577866666667,-86.62792,-86.2476283333333,-86.2487475,-86.2466644444444,-85.8425769444444,-85.5617252777778,-85.4449752777778,-86.998725,-87.0371566666667,-87.0004375,-86.850495,-86.9366116666667,-87.3510422222222,-87.3503819444444,-87.2115077777778,-87.2367116666667,-87.3656630555555,-87.5850927777778,-87.5886647222222,-87.4918319444444,-87.5791258333333,-87.8219930555556,-87.8984708333333,-87.9012697222222,-87.9524486111111,-87.9576097222222,-87.9692725,-87.9807030555556,-87.9833038888889,-87.9913833333333,-87.9939719444444],[4,12,6,6,16,9,8,6,5,4,6,4,3,6,7,6,4,7,6,10,6,4,5,4,4,4,4,4,3,9,8,14,6,5,5,5,5,6,7,10,15,5,20,8,20,20,6,15,6,5,12,5,5,5,7,4,7,6,4,8,6,5,4,4,4,5,4,6,8,4,4,4,7,6,7,7,4,4,15,6,12,4,4,4,8,7,7,7,4,7,3,5,6,4,4,6,7,13,7,6,7,4,9,4,14,7,4,6,4,5,6,4,3,4,4,6,6,12,3,4,4,4,4,4,8,6,4,4,4,8,4,4,4,12,5,5,4,11,5,5,3,12,4,4,4,4,4,4,12,8,9,8,9,10,6,4,5,4,4,12,5,5,8,5,8,17,25,21,10,8,6,6,12,10,7,10,15,10,3,4,3,4,3,3,8,5,3,7,6,14,15,7,5,5,12,4,5,4,5,5,5,5,5,4,6,8,6,4,7,10,8,12,7,8,8,8,8,7,8,4,8,5,3,9,16,10,5,4,14,7,5,8,11,16,8,4,6,5,10,8,10,6,6,6,7,11,7,6,7,7,5,9,5,16,14,16,5,4,11,9,13,10,4,3,4,4,3,3,5,4,13,11,7,5,4,11,3,18,16,18,5,6,4,6,11,9,6,10,4,4,7,7,9,7,5,4,4,4,4,5,4,6,6,5,7,4,4,15,6,5,3,3,4,4,6,7,3,4,6,5,7,15,4,4,7,8,5,5,5,5,5,4,8,5,14,16,5,4,4,15,4,10,4,16,12,9,6,10,12,5,11,11,5,10,12,6,6,9,4,4,4,4,4,4,4,4,4,4,4,4,9,4,5,6,5,5,5,5,5,15,7,4,7,4,8,10,14,23,6,8,8,3,7,7,12,11,10,7,9,5,6,7,6,6,11,9,9,5,15,5,7,5,4,5,16,12,16,5,9,4,12,5,4,7,12,9,12,12,20,18,23,15,17,18,18,6,6,14,6,3,6,3,6,3,3,3,3,6,9,6,3,3,3,3,6,3,3,6,5,3,4,3,6,11,14,11,11,8,4,10,5,14,6,5,4,6,4,16,8,4,4,4,4,5,4,12,5,4,9,5,6,5,9,4,8,5,4,4,4,8,6,4,4,4,4,5,3,15,6,6,5,7,5,4,17,4,4,4,4,7,5,13,6,12,7,6,6,10,6,4,4,4,7,8,7,6,12,6,5,6,8,5,6,16,8,7,6,6,4,5,15,6,6,5,4,9,5,6,6,6,5,4,5,12,6,4,8,6,11,21,15,7,5,5,7,4,7,7,4,7,6,4,5,8,6,6,10,12,4,4,5,12,4,21,8,12,8,4,12,6,4,17,11,5,4,4,4,5,7,5,17,17,9,11,5,4,7,16,6,9,4,4,9,12,6,15,11,6,7,7,7,4,4,6,12,4,9,9,9,7,7,12,6,5,5,7,5,5,7],null,null,{"interactive":true,"className":"","stroke":true,"color":["#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#FFC20A","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#FFC20A","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC"],"weight":5,"opacity":0.5,"fill":true,"fillColor":["#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#FFC20A","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#FFC20A","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#FFC20A","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC","#0C7BDC"],"fillOpacity":0.2},null,null,["Aid name:  Fisher Landing Light <br> Structure:  SG on column on concrete base. <br> Characteristic:  Fl G 4s <br> Height:  11 <br> Range:  4 <br>","Aid name:  Wolfe Island Light (C) <br> Structure:  White pyramid tower. <br> Characteristic:  F W <br> Height:  37 <br> Range:  12 <br>","Aid name:  Cape Vincent Breakwater East End Light <br> Structure:  SG on post. <br> Characteristic:  Q W <br> Height:  20 <br> Range:  6 <br>","Aid name:  Cape Vincent Breakwater West End Light <br> Structure:  TR on post. <br> Characteristic:  F R <br> Height:  20 <br> Range:  6 <br>","Aid name:  Tibbetts Point Light <br> Structure:  White conical tower. 69 <br> Characteristic:  Oc W 10s <br> Height:  69 <br> Range:  16 <br>","Aid name:  East Charity Shoal Light <br> Structure:  Tower. <br> Characteristic:  Fl W 4s <br> Height:  52 <br> Range:  9 <br>","Aid name:  Cherry Island Light <br> Structure:  NR on white skeleton tower with enclosed base. <br> Characteristic:  Fl W 4s <br> Height:  43 <br> Range:  8 <br>","Aid name:  Chaumont Harbor Light <br> Structure:  SG on skeleton tower with enclosed base. <br> Characteristic:  F G <br> Height:  30 <br> Range:  6 <br>","Aid name:  Sackets Harbor Light <br> Structure:  NB on gray skeleton tower. <br> Characteristic:  Fl W 2.5s <br> Height:  57 <br> Range:  5 <br>","Aid name:  Navy Point Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Stony Point Light <br> Structure:  TR on skeleton tower. <br> Characteristic:  Iso R 6s <br> Height:  40 <br> Range:  6 <br>","Aid name:  Port Ontario Light 2 <br> Structure:  Red and white cylindrical tower on jetty. <br> Characteristic:  Fl R 2.5s <br> Height:  36 <br> Range:  4 <br>","Aid name:  Port Ontario Light 3 <br> Structure:  SG on pile on jetty. <br> Characteristic:  Fl G 2.5s <br> Height:  34 <br> Range:  3 <br>","Aid name:  Oswego Harbor Detached Breakwater West End Light <br> Structure:  SG on gray post. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  6 <br>","Aid name:  Oswego Harbor Detached Breakwater East End Light <br> Structure:  NB on gray post. <br> Characteristic:  Fl Y 4s <br> Height:  30 <br> Range:  7 <br>","Aid name:  Oswego Harbor East Breakwater Light <br> Structure:  SG on gray post. <br> Characteristic:  Fl G 6s <br> Height:  43 <br> Range:  6 <br>","Aid name:  Oswego Harbor West Channel Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  36 <br> Range:  4 <br>","Aid name:  Fair Haven Breakwater Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  28 <br> Range:  7 <br>","Aid name:  Fair Haven Breakwater Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  6 <br>","Aid name:  Sodus Outer Light <br> Structure:  Tower. <br> Characteristic:  Iso R 6s <br> Height:  51 <br> Range:  10 <br>","Aid name:  Sodus Bay East Pier Light 1 <br> Structure:  SG on grey post. <br> Characteristic:  Fl G 4s <br> Height:  18 <br> Range:  6 <br>","Aid name:  Sodus Bay Light 6 <br> Structure:  TR on white column. <br> Characteristic:  Fl R 4s <br> Height:  18 <br> Range:  4 <br>","Aid name:  Irondequoit Bay Light 2 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  16 <br> Range:  5 <br>","Aid name:  Irondequoit Bay Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  16 <br> Range:  4 <br>","Aid name:  Irondequoit Bay Light 4 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  16 <br> Range:  4 <br>","Aid name:  Irondequoit Bay Light 5 <br> Structure:  SG on pile. <br> Characteristic:  Q G <br> Height:  16 <br> Range:  4 <br>","Aid name:  Irondequoit Bay Light 6 <br> Structure:  TR on pile. <br> Characteristic:  Q R <br> Height:  16 <br> Range:  4 <br>","Aid name:  Irondequoit Bay Light 7 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  16 <br> Range:  4 <br>","Aid name:  Irondequoit Bay Light 8 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  16 <br> Range:  3 <br>","Aid name:  Rochester Harbor Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  40 <br> Range:  9 <br>","Aid name:  Rochester Harbor East Pier Light <br> Structure:  On post. <br> Characteristic:  Fl G 4s <br> Height:  20 <br> Range:  8 <br>","Aid name:  Braddock Point Light <br> Structure:  Brown circular tower. 55 <br> Characteristic:  Iso W 6s <br> Height:  55 <br> Range:  14 <br>","Aid name:  Oak Orchard Breakwater Light B <br> Structure:  NR on post. <br> Characteristic:  Fl W 6s <br> Height:  30 <br> Range:  6 <br>","Aid name:  Oak Orchard Breakwater Light A <br> Structure:  NR on post. <br> Characteristic:  Q W <br> Height:  25 <br> Range:  5 <br>","Aid name:  Oak Orchard Breakwater Light C <br> Structure:  NR on post. <br> Characteristic:  Q W <br> Height:  25 <br> Range:  5 <br>","Aid name:  Oak Orchard Jetty Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Oak Orchard Jetty Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Olcott Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  29 <br> Range:  6 <br>","Aid name:  Wilson Harbor Pierhead Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  27 <br> Range:  7 <br>","Aid name:  Fort Niagara Light 5 <br> Structure:  SG on tower. 80 <br> Characteristic:  Oc G 4s <br> Height:  80 <br> Range:  10 <br>","Aid name:  Outer Light (C) <br> Structure:  Red skeleton tower. <br> Characteristic:  Fl R 10s <br> Height:  51 <br> Range:  15 <br>","Aid name:  St. Catherine`S Outer Light (C) <br> Structure:  White cylindrical tower with red top. <br> Characteristic:  Iso R 2s <br> Height:  26 <br> Range:  5 <br>","Aid name:  Nine Mile Point Light (C) <br> Structure:  White circular tower with red top. <br> Characteristic:  Fl W 10s <br> Height:  53 <br> Range:  20 <br>","Aid name:  Pigeon Island Light (C) <br> Structure:  White square skeleton tower with red top. <br> Characteristic:  Fl W 4s <br> Height:  65 <br> Range:  8 <br>","Aid name:  Main Duck Island Light (C) <br> Structure:  White octagonal tower with red upper portion. <br> Characteristic:  Fl W 6s <br> Height:  77 <br> Range:  20 <br>","Aid name:  False Ducks Light (C) <br> Structure:  Hexagonal tower with red and white bands. <br> Characteristic:  Fl R 4s <br> Height:  72 <br> Range:  20 <br>","Aid name:  Prince Edward Point Light (C) <br> Structure:  White skeleton tower. <br> Characteristic:  Iso W 2s <br> Height:  47 <br> Range:  6 <br>","Aid name:  Point Petre Light (C) <br> Structure:  Red and white banded circular tower. <br> Characteristic:  Fl W 10s <br> Height:  71 <br> Range:  15 <br>","Aid name:  Scotch Bonnet Island Light (C) <br> Structure:  White skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  75 <br> Range:  6 <br>","Aid name:  Buffalo Harbor West Breakwater Light <br> Structure:  NG on post. <br> Characteristic:  Fl W 4s <br> Height:  35 <br> Range:  5 <br>","Aid name:  Buffalo Harbor Light <br> Structure:  White tower. 71 <br> Characteristic:  Fl G 2.5s <br> Height:  71 <br> Range:  12 <br>","Aid name:  Buffalo Harbor North Entrance Light 5 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  34 <br> Range:  5 <br>","Aid name:  Buffalo Harbor North Entrance Light 6 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  34 <br> Range:  5 <br>","Aid name:  Buffalo Harbor Old Breakwater North End Light <br> Structure:  NR on post. <br> Characteristic:  Fl W 2.5s <br> Height:  35 <br> Range:  5 <br>","Aid name:  Buffalo Harbor North Entrance Light 7 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  20 <br> Range:  7 <br>","Aid name:  Buffalo Coast Guard Slip Light <br> Structure:  TR on post. <br> Characteristic:  Iso R 6s <br> Height:  20 <br> Range:  4 <br>","Aid name:  Buffalo River Light 2 <br> Structure:  TR on post. <br> Characteristic:  Oc R 4s <br> Height:  25 <br> Range:  7 <br>","Aid name:  Black Rock Canal Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  27 <br> Range:  6 <br>","Aid name:  Black Rock Canal Light 15 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  24 <br> Range:  4 <br>","Aid name:  Buffalo Harbor South Entrance Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 6s <br> Height:  36 <br> Range:  8 <br>","Aid name:  Buffalo Harbor South Entrance Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  20 <br> Range:  6 <br>","Aid name:  Buffalo Harbor South Side Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  40 <br> Range:  5 <br>","Aid name:  Niagara Safety Zone Light <br> Structure:  Safety Zone sign on monopile. <br> Characteristic:  Q Y <br> Height:  25 <br> Range:  4 <br>","Aid name:  Sturgeon Point Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  32 <br> Range:  4 <br>","Aid name:  Sturgeon Point Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  28 <br> Range:  4 <br>","Aid name:  Cattaraugus Creek North Breakwater Light 1 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 2.5s <br> Height:  31 <br> Range:  5 <br>","Aid name:  Cattaraugus Creek South Breakwater Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 2.5s <br> Height:  31 <br> Range:  4 <br>","Aid name:  Dunkirk Harbor Light 1 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  20 <br> Range:  6 <br>","Aid name:  Dunkirk Harbor Pierhead Light 2 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 6s <br> Height:  63 <br> Range:  8 <br>","Aid name:  Dunkirk Harbor East Inner Breakwater West End Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  35 <br> Range:  4 <br>","Aid name:  Dunkirk Harbor West Inner Breakwater East End Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  33 <br> Range:  4 <br>","Aid name:  Dunkirk Harbor West Inner Breakwater West End Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  33 <br> Range:  4 <br>","Aid name:  Barcelona Harbor East Breakwater Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  26 <br> Range:  7 <br>","Aid name:  Barcelona Harbor West Breakwater Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  26 <br> Range:  6 <br>","Aid name:  Willis Crib Dock Light <br> Structure:  NB on gray post. <br> Characteristic:  Fl W 4s <br> Height:  20 <br> Range:  7 <br>","Aid name:  Erie Harbor Pierhead Light <br> Structure:  Square tower with black and white bands. <br> Characteristic:  Fl R 2.5s <br> Height:  42 <br> Range:  7 <br>","Aid name:  Erie Harbor Light 7 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Erie Harbor Light 8 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Presque Isle Light <br> Structure:  Square tower. <br> Characteristic:  Iso W 6s <br> Height:  73 <br> Range:  15 <br>","Aid name:  Conneaut Harbor Breakwater Light 1 <br> Structure:  SG on gray post. <br> Characteristic:  Fl G 4s <br> Height:  46 <br> Range:  6 <br>","Aid name:  Conneaut Harbor West Breakwater Light <br> Structure:  Square pyramidal tower. 80 <br> Characteristic:  Fl R 10s <br> Height:  80 <br> Range:  12 <br>","Aid name:  Conneaut Harbor East Gap Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Conneaut Harbor Pier Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  20 <br> Range:  4 <br>","Aid name:  Conneaut Harbor Pier Light 4 <br> Structure:  TR on post. <br> Characteristic:  Iso R 6s <br> Height:  28 <br> Range:  4 <br>","Aid name:  Ashtabula East Breakwater South End Light <br> Structure:  NR on post. <br> Characteristic:  Fl W 4s <br> Height:  25 <br> Range:  8 <br>","Aid name:  Ashtabula Harbor Entrance Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  34 <br> Range:  7 <br>","Aid name:  Ashtabula Harbor Entrance Light 2 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  40 <br> Range:  7 <br>","Aid name:  Ashtabula Harbor Inner Breakwater Light 7 <br> Structure:  SG on post <br> Characteristic:  Fl G 2.5s <br> Height:  34 <br> Range:  7 <br>","Aid name:  Ashtabula River Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  31 <br> Range:  4 <br>","Aid name:  Ashtabula River Light 4 <br> Structure:  TR on grey post. <br> Characteristic:  Fl R 6s <br> Height:  35 <br> Range:  7 <br>","Aid name:  Geneva On The Lake Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  31 <br> Range:  3 <br>","Aid name:  Geneva On The Lake Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  31 <br> Range:  5 <br>","Aid name:  Fairport Harbor East Breakwater East End Light <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  28 <br> Range:  6 <br>","Aid name:  Fairport Harbor Breakwater Light A <br> Structure:  NY on post. <br> Characteristic:  Fl Y 2.5s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Fairport Harbor Breakwater Light B <br> Structure:  NY on post. <br> Characteristic:  Fl Y 2.5s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Fairport Harbor East Breakwater Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  37 <br> Range:  6 <br>","Aid name:  Fairport Harbor West Breakwater Extension Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  46 <br> Range:  7 <br>","Aid name:  Fairport Harbor West Breakwater Light <br> Structure:  Tower. 56 <br> Characteristic:  Iso W 6s <br> Height:  56 <br> Range:  13 <br>","Aid name:  Fairport Harbor West Pier Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  F R <br> Height:  38 <br> Range:  7 <br>","Aid name:  Fairport Harbor East Pier Light <br> Structure:  SG on post. <br> Characteristic:  Iso G 6s <br> Height:  26 <br> Range:  6 <br>","Aid name:  Gordon Park Disposal Light A <br> Structure:  NB on post. <br> Characteristic:  Fl W 4s <br> Height:  40 <br> Range:  7 <br>","Aid name:  Gordon Park Boat Basin Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  40 <br> Range:  4 <br>","Aid name:  Cleveland Harbor East Entrance Light 2 <br> Structure:  White cylindrical tower with red band <br> Characteristic:  Iso R 6s <br> Height:  59 <br> Range:  9 <br>","Aid name:  Cleveland Harbor East Basin Dike Light 2 <br> Structure:  TR on skeleton tower. <br> Characteristic:  Fl R 4s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Cleveland Harbor Main Entrance Light <br> Structure:  White conical tower with fog signal building attached. 50 <br> Characteristic:  Fl R 6s <br> Height:  63 <br> Range:  14 <br>","Aid name:  Cleveland Harbor Main Entrance Light 1 <br> Structure:  Tower. <br> Characteristic:  Iso G 6s <br> Height:  39 <br> Range:  7 <br>","Aid name:  Cleveland Harbor Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  29 <br> Range:  4 <br>","Aid name:  Cleveland Harbor Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  29 <br> Range:  6 <br>","Aid name:  Cleveland Harbor Light 5 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  31 <br> Range:  4 <br>","Aid name:  Cleveland Harbor Light 6 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  27 <br> Range:  5 <br>","Aid name:  Cleveland Harbor West Basin Channel Light 1 <br> Structure:  SG on post. <br> Characteristic:  Q G <br> Height:  31 <br> Range:  6 <br>","Aid name:  Cleveland Harbor West Basin Channel Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Cleveland Harbor West Basin Channel Junction Light <br> Structure:  JG on post. <br> Characteristic:  Iso W 6s <br> Height:  21 <br> Range:  3 <br>","Aid name:  Cleveland Harbor West Basin Channel Light 7 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  31 <br> Range:  4 <br>","Aid name:  Cleveland Harbor West Basin Channel Light 8 <br> Structure:  TR on post. <br> Characteristic:  Fl R 6s <br> Height:  31 <br> Range:  4 <br>","Aid name:  Rocky River Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  35 <br> Range:  6 <br>","Aid name:  Rocky River Breakwater Light <br> Structure:  NY on post. <br> Characteristic:  Fl Y 4s <br> Height:  28 <br> Range:  6 <br>","Aid name:  Lorain Harbor Light <br> Structure:  On tower. 50 <br> Characteristic:  Fl W 6s <br> Height:  60 <br> Range:  12 <br>","Aid name:  Lorain Harbor Detached Breakwater Middle Light <br> Structure:  On post. <br> Characteristic:  Fl Y 4s <br> Height:  20 <br> Range:  3 <br>","Aid name:  Lorain Harbor Detached Breakwater East Light <br> Structure:  NY on post. <br> Characteristic:  Q Y <br> Height:  25 <br> Range:  4 <br>","Aid name:  Lorain Harbor Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Lorain Harbor Light 6 <br> Structure:  TR on post. <br> Characteristic:  Fl R 6s <br> Height:  32 <br> Range:  4 <br>","Aid name:  Lorain Harbor Light 7 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  32 <br> Range:  4 <br>","Aid name:  Lorain Harbor Inner Harbor Detached Breakwater Light <br> Structure:  NY on post. <br> Characteristic:  Fl Y 2.5s <br> Height:  32 <br> Range:  4 <br>","Aid name:  Lorain Harbor East Breakwater Middle Light <br> Structure:  NY on post. <br> Characteristic:  Fl Y 4s <br> Height:  25 <br> Range:  8 <br>","Aid name:  Lorain Harbor Junction Light <br> Structure:  JG on post. <br> Characteristic:  Fl (2+1)G 6s <br> Height:  30 <br> Range:  6 <br>","Aid name:  Lakeview Park West Light <br> Structure:  NY on post. <br> Characteristic:  Fl Y 2.5s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Lakeview Park East Light <br> Structure:  NY on post. <br> Characteristic:  Fl Y 4s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Vermilion Detached Breakwater Light A <br> Structure:  NB on post. <br> Characteristic:  Q W <br> Height:  25 <br> Range:  4 <br>","Aid name:  Vermilion Detached Breakwater Light B <br> Structure:  NB on post. <br> Characteristic:  Fl W 6s <br> Height:  30 <br> Range:  8 <br>","Aid name:  Vermilion Breakwater Detached Light C <br> Structure:  NB on post. <br> Characteristic:  Q W <br> Height:  25 <br> Range:  4 <br>","Aid name:  Vermilion East Pierhead Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  22 <br> Range:  4 <br>","Aid name:  Vermilion West Pierhead Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Huron Harbor Light <br> Structure:  Square pyramidal tower. 80 <br> Characteristic:  Iso R 6s <br> Height:  80 <br> Range:  12 <br>","Aid name:  Huron Harbor Light 5 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Huron Harbor Light 8 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  27 <br> Range:  5 <br>","Aid name:  Huron Harbor Light 7 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Sandusky Harbor Breakwater Light <br> Structure:  White cylindrical tower with green band. 30 <br> Characteristic:  Fl W 6s <br> Height:  30 <br> Range:  11 <br>","Aid name:  Sandusky Dock Channel Light 21 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  19 <br> Range:  5 <br>","Aid name:  Sandusky Harbor Turning Basin Light <br> Structure:  NR on post. <br> Characteristic:  Fl W 2.5s <br> Height:  20 <br> Range:  5 <br>","Aid name:  Squaw Island Light <br> Structure:  NW \"\"\"\"DANGER SHOALING\"\"\"\" daymarks on structure <br> Characteristic:  Q W <br> Height:  25 <br> Range:  3 <br>","Aid name:  Marblehead Light <br> Structure:  White structure with red trim <br> Characteristic:  Fl G 6s <br> Height:  67 <br> Range:  12 <br>","Aid name:  West Harbor Entrance Channel Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  36 <br> Range:  4 <br>","Aid name:  West Harbor Entrance Channel Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  31 <br> Range:  4 <br>","Aid name:  West Harbor Access Channel Light 7 <br> Structure:  SG on piles. <br> Characteristic:  Fl G 2.5s <br> Height:  25 <br> Range:  4 <br>","Aid name:  West Harbor Access Channel Light 9 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 6s <br> Height:  15 <br> Range:  4 <br>","Aid name:  West Harbor Access Channel Light 10 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 6s <br> Height:  15 <br> Range:  4 <br>","Aid name:  West Harbor Junction Light <br> Structure:  JR on pile. <br> Characteristic:  Fl (2+1)R 6s <br> Height:  25 <br> Range:  4 <br>","Aid name:  South Bass Island Light <br> Structure:  NR on skeleton tower. 75 <br> Characteristic:  Fl R 6s <br> Height:  95 <br> Range:  12 <br>","Aid name:  Green Island Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 2.5s <br> Height:  80 <br> Range:  8 <br>","Aid name:  West Sister Island Light <br> Structure:  Tower. <br> Characteristic:  Fl W 4s <br> Height:  55 <br> Range:  9 <br>","Aid name:  Ballast Island Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  92 <br> Range:  8 <br>","Aid name:  Perry Memorial Monument Light <br> Structure:  On roof of monument. 352 <br> Characteristic:  Iso W 6s <br> Height:  341 <br> Range:  9 <br>","Aid name:  Port Clinton Light 2 <br> Structure:  TR on post. 30 <br> Characteristic:  Fl (2)R 6s <br> Height:  30 <br> Range:  10 <br>","Aid name:  Port Clinton East Pierhead Light 1 <br> Structure:  SG on white pile. <br> Characteristic:  Fl G 6s <br> Height:  25 <br> Range:  6 <br>","Aid name:  Ward Canal East Jetty Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  22 <br> Range:  4 <br>","Aid name:  Ward Canal West Jetty Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  28 <br> Range:  5 <br>","Aid name:  Cooley Canal Breakwater Light 1 <br> Structure:  SG on tower. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Cooley Canal Breakwater Light 2 <br> Structure:  TR on tower. <br> Characteristic:  Fl R 4s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Maumee Bay Entrance Light 2 <br> Structure:  TR on tower with red band. 35 <br> Characteristic:  Fl R 2.5s <br> Height:  44 <br> Range:  12 <br>","Aid name:  Maumee Bay Light 9 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  33 <br> Range:  5 <br>","Aid name:  Maumee Bay Light 29 <br> Structure:  SG on white cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  43 <br> Range:  5 <br>","Aid name:  Bolles Harbor Entrance Light 6 <br> Structure:  TR on post. <br> Characteristic:  Fl (2)R 5s <br> Height:  35 <br> Range:  8 <br>","Aid name:  Bolles Harbor Entrance Light 9 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Bolles Harbor Entrance Light 11 <br> Structure:  SG on post. <br> Characteristic:  F G <br> Height:  31 <br> Range:  8 <br>","Aid name:  Inner Light (C) <br> Structure:  White square tower, red upper portion. <br> Characteristic:  Fl W 10s <br> Height:  50 <br> Range:  17 <br>","Aid name:  Long Point Light (C) <br> Structure:  White octagonal tower with red upper portion. <br> Characteristic:  NA <br> Height:  97 <br> Range:  25 <br>","Aid name:  Southeast Shoal Light (C) <br> Structure:  White square structure with red stripes on pyramidal base. <br> Characteristic:  Fl R 10s <br> Height:  70 <br> Range:  21 <br>","Aid name:  Light (C) <br> Structure:  White circular tower with green upper and lower portions; on pier. <br> Characteristic:  Fl W 4s <br> Height:  91 <br> Range:  10 <br>","Aid name:  Scudder Wharf Light (C) <br> Structure:  On elevator. <br> Characteristic:  F R <br> Height:  30 <br> Range:  8 <br>","Aid name:  Colchester Reef Light (C) <br> Structure:  Red skeleton tower with red rectangular daymark on two sides. <br> Characteristic:  Fl R 4s <br> Height:  72 <br> Range:  6 <br>","Aid name:  Middle Sister Island Light (C) <br> Structure:  White square skeleton tower. <br> Characteristic:  Fl G 4s <br> Height:  65 <br> Range:  6 <br>","Aid name:  Detroit River Light <br> Structure:  White conical tower with black top on hexagonal top. <br> Characteristic:  Fl (2)W 6s <br> Height:  55 <br> Range:  12 <br>","Aid name:  East Outer Channel Light 1E <br> Structure:  Tower on platform with green band. <br> Characteristic:  Fl G 5s <br> Height:  44 <br> Range:  10 <br>","Aid name:  East Outer Channel Light 10 <br> Structure:  Cylindrical tower with red band on platform. <br> Characteristic:  Fl R 2.5s <br> Height:  44 <br> Range:  7 <br>","Aid name:  Bar Point Pier Light D33 (C) <br> Structure:  White square tower. <br> Characteristic:  Fl G 10s <br> Height:  46 <br> Range:  10 <br>","Aid name:  Livingstone Channel Upper Entrance Light (C) <br> Structure:  White circular tower mounted on white square crib. <br> Characteristic:  Al WR 10s <br> Height:  40 <br> Range:  15 <br>","Aid name:  Light D77 (C) <br> Structure:  Green stripes on the corners of a white square tower. <br> Characteristic:  Fl G 5s <br> Height:  37 <br> Range:  10 <br>","Aid name:  Livingstone Channel Light 25 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  34 <br> Range:  3 <br>","Aid name:  Livingstone Channel Light 26 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  34 <br> Range:  4 <br>","Aid name:  Livingstone Channel Light 23 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Iso G 6s <br> Height:  34 <br> Range:  3 <br>","Aid name:  Livingstone Channel Light 24 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Iso R 6s <br> Height:  34 <br> Range:  4 <br>","Aid name:  Livingstone Channel Light 21 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  34 <br> Range:  3 <br>","Aid name:  Livingstone Channel Light 19 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Iso G 6s <br> Height:  34 <br> Range:  3 <br>","Aid name:  Fighting Island Channel South Light <br> Structure:  TR on post. <br> Characteristic:  Iso R 6s <br> Height:  35 <br> Range:  8 <br>","Aid name:  Grassy Island Light <br> Structure:  SG on cylindrical tower with 6 foot green band. <br> Characteristic:  Fl G 4s <br> Height:  26 <br> Range:  5 <br>","Aid name:  Fighting Island North Anchorage Light (C) <br> Structure:  SY with black anchor on yellow circular tower. <br> Characteristic:  Fl Y 4s <br> Height:  32 <br> Range:  3 <br>","Aid name:  Belle Isle Light <br> Structure:  On pile. <br> Characteristic:  F G <br> Height:  30 <br> Range:  7 <br>","Aid name:  Peche Island Light <br> Structure:  TR on cylindrical tower. <br> Characteristic:  Fl R 4s <br> Height:  44 <br> Range:  6 <br>","Aid name:  William Livingstone Memorial Light <br> Structure:  Pyramidal monumental structure. <br> Characteristic:  Oc W 4s <br> Height:  58 <br> Range:  14 <br>","Aid name:  Windmill Point Light <br> Structure:  Tower. <br> Characteristic:  Iso W 6s <br> Height:  42 <br> Range:  15 <br>","Aid name:  Peche Island Range Front Passing Light <br> Structure:  On same structure as Peche Island Range Front Light. <br> Characteristic:  F W <br> Height:  31 <br> Range:  7 <br>","Aid name:  Lake St. Clair Light 1 <br> Structure:  SG on post. <br> Characteristic:  Q G <br> Height:  37 <br> Range:  5 <br>","Aid name:  Lake St. Clair Light 14 <br> Structure:  TR on post on concrete structure. <br> Characteristic:  Fl R 4s <br> Height:  30 <br> Range:  5 <br>","Aid name:  Lake St. Clair Light <br> Structure:  White square tower on cylindrical base. <br> Characteristic:  Iso G 6s <br> Height:  52 <br> Range:  12 <br>","Aid name:  Harsens Island Light 11 <br> Structure:  SG on white cylindrical tower. <br> Characteristic:  Fl G 4s <br> Height:  26 <br> Range:  4 <br>","Aid name:  St. Clair Shores Breakwater Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  16 <br> Range:  5 <br>","Aid name:  Clinton River North Breakwater Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  26 <br> Range:  4 <br>","Aid name:  Clinton River South Breakwater Light <br> Structure:  SG on green and white cylindrical tower. <br> Characteristic:  Fl G 4s <br> Height:  35 <br> Range:  5 <br>","Aid name:  Clinton River Inner Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Selfridge Field Southeast Breakwater Light <br> Structure:  On post. <br> Characteristic:  Fl Y 6s <br> Height:  11 <br> Range:  5 <br>","Aid name:  Selfridge Field Northwest Breakwater Light <br> Structure:  On post. <br> Characteristic:  Fl Y 6s <br> Height:  11 <br> Range:  5 <br>","Aid name:  Selfridge Marina South Breakwall Light 1 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  20 <br> Range:  5 <br>","Aid name:  Selfridge Marina North Breakwater Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  20 <br> Range:  4 <br>","Aid name:  St. Clair Flats Old Channel Light <br> Structure:  Yellow tower on crib. <br> Characteristic:  Fl W 4s <br> Height:  28 <br> Range:  6 <br>","Aid name:  St Clair Flats Danger Light <br> Structure:  NW on post marking submerged jetty worded DANGER ROCKS. <br> Characteristic:  Fl (2)W 5s <br> Height:  28 <br> Range:  8 <br>","Aid name:  St. Clair Flats Light 13 <br> Structure:  SG on post. <br> Characteristic:  F G <br> Height:  24 <br> Range:  6 <br>","Aid name:  Harsens Island Light 17 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Grande Pointe Light 23 <br> Structure:  SG on dolphin. <br> Characteristic:  Fl G 6s <br> Height:  28 <br> Range:  7 <br>","Aid name:  Walpole Island Light (C) <br> Structure:  White circular tower with red top. <br> Characteristic:  F R <br> Height:  30 <br> Range:  10 <br>","Aid name:  Russell Island Light <br> Structure:  SG on post. <br> Characteristic:  F G <br> Height:  33 <br> Range:  8 <br>","Aid name:  Walpole Island Lower Light A32 (C) <br> Structure:  White square tower with red top. <br> Characteristic:  Iso R 4s <br> Height:  18 <br> Range:  12 <br>","Aid name:  Russell Island Light 33 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  26 <br> Range:  7 <br>","Aid name:  Willow Point Light <br> Structure:  SG on post. <br> Characteristic:  F G <br> Height:  31 <br> Range:  8 <br>","Aid name:  Marine City Salt Dock Light <br> Structure:  SG on post. <br> Characteristic:  F G <br> Height:  28 <br> Range:  8 <br>","Aid name:  Kessel Point Light (C) <br> Structure:  Orange diamond daymark on white square skeleton mast. <br> Characteristic:  F Y <br> Height:  30 <br> Range:  8 <br>","Aid name:  Harts Landing Light <br> Structure:  SG on dolphin. <br> Characteristic:  Fl G 6s <br> Height:  26 <br> Range:  8 <br>","Aid name:  Courtright Light (C) <br> Structure:  White skeleton tower on dolphin. <br> Characteristic:  F Y <br> Height:  20 <br> Range:  7 <br>","Aid name:  Mooretown Light (C) <br> Structure:  White circular tower with red top. <br> Characteristic:  Fl Y 4s <br> Height:  30 <br> Range:  8 <br>","Aid name:  Stag Island Shoal Light (C) <br> Structure:  White circular tower. <br> Characteristic:  Fl W 4s <br> Height:  22 <br> Range:  4 <br>","Aid name:  Stag Island Middle Light <br> Structure:  SG on skeleton tower. <br> Characteristic:  Oc G 4s <br> Height:  16 <br> Range:  8 <br>","Aid name:  Stag Island Upper Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  26 <br> Range:  5 <br>","Aid name:  Black River Entrance Light 1 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  29 <br> Range:  3 <br>","Aid name:  Fort Gratiot Range Front Passing Light <br> Structure:  On same structure as Fort Gratiot Range Front Light. <br> Characteristic:  F G <br> Height:  44 <br> Range:  9 <br>","Aid name:  Fort Gratiot Light <br> Structure:  White conical brick tower. <br> Characteristic:  Fl G 6s <br> Height:  NA <br> Range:  16 <br>","Aid name:  Lake Huron Cut Light 7 <br> Structure:  SG on cylindrical tower. <br> Characteristic:  Q G <br> Height:  47 <br> Range:  10 <br>","Aid name:  Lexington Harbor East Breakwater Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  29 <br> Range:  5 <br>","Aid name:  Lexington Harbor West Breakwater Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Port Sanilac Light <br> Structure:  White octagonal tower. 69 <br> Characteristic:  Fl W 2.5s <br> Height:  69 <br> Range:  14 <br>","Aid name:  Port Sanilac North Breakwater Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  35 <br> Range:  7 <br>","Aid name:  Port Sanilac South Breakwater Light 3 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  29 <br> Range:  5 <br>","Aid name:  Harbor Beach Light \"\"\"\"2\"\"\"\" <br> Structure:  TR on navigation pole <br> Characteristic:  Fl R 6s <br> Height:  20 <br> Range:  8 <br>","Aid name:  Harbor Beach South Pier Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  27 <br> Range:  11 <br>","Aid name:  Point Aux Barques Light <br> Structure:  White conical tower with dwelling attached. 93 <br> Characteristic:  Fl (2)W 20s <br> Height:  93 <br> Range:  16 <br>","Aid name:  Port Austin Reef Light <br> Structure:  Buff square tower with house attached. <br> Characteristic:  Fl W 6s <br> Height:  76 <br> Range:  8 <br>","Aid name:  Port Austin Breakwater Light 4 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 2.5s <br> Height:  24 <br> Range:  4 <br>","Aid name:  Port Austin Light 5 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  25 <br> Range:  6 <br>","Aid name:  Caseville Harbor Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  27 <br> Range:  5 <br>","Aid name:  Gravelly Shoal Light <br> Structure:  White square tower on cylindrical base. 75 <br> Characteristic:  Fl R 6s <br> Height:  75 <br> Range:  10 <br>","Aid name:  Saginaw Bay Range Front Passing Light <br> Structure:  On same structure as Saginaw Bay Channel Range Front Light. <br> Characteristic:  F R <br> Height:  66 <br> Range:  8 <br>","Aid name:  Saginaw Bay Channel Light 1 <br> Structure:  White cylindrical tower with green band in middle. 50 <br> Characteristic:  Fl G 6s <br> Height:  50 <br> Range:  10 <br>","Aid name:  Saginaw Bay Channel Light 12 <br> Structure:  White cylindrical tower with red stripe in middle. <br> Characteristic:  Fl R 2.5s <br> Height:  20 <br> Range:  6 <br>","Aid name:  Saginaw Bay Channel Light 26 <br> Structure:  TR on pile. <br> Characteristic:  Q R <br> Height:  23 <br> Range:  6 <br>","Aid name:  Au Gres Harbor North Pier Light 4 <br> Structure:  TR on white cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  26 <br> Range:  6 <br>","Aid name:  Au Gres Harbor South Pier Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  7 <br>","Aid name:  Tawas Light <br> Structure:  Square skeleton tower. 46 <br> Characteristic:  Fl W 4s <br> Height:  46 <br> Range:  11 <br>","Aid name:  Tawas Bay Harbor Light 5 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 6s <br> Height:  25 <br> Range:  7 <br>","Aid name:  Au Sable South Pierhead Light <br> Structure:  SG on white tower. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  6 <br>","Aid name:  Au Sable North Pierhead Light <br> Structure:  TR on white tower. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  7 <br>","Aid name:  Harrisville East Breakwater Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  20 <br> Range:  7 <br>","Aid name:  Harrisville West Breakwater Light 4 <br> Structure:  TR on column. <br> Characteristic:  Fl R 4s <br> Height:  33 <br> Range:  5 <br>","Aid name:  Alpena Light <br> Structure:  Red skeleton tower with upper part enclosed. 44 <br> Characteristic:  Fl R 6s <br> Height:  44 <br> Range:  9 <br>","Aid name:  Alpena South Breakwater Light <br> Structure:  White tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  29 <br> Range:  5 <br>","Aid name:  Thunder Bay Island Light <br> Structure:  Conical tower with dwelling attached. 63 <br> Characteristic:  Fl G 10s <br> Height:  63 <br> Range:  16 <br>","Aid name:  Middle Island Light <br> Structure:  White conical tower with orange bands in middle with dwelling detached. 78 <br> Characteristic:  Fl W 10s <br> Height:  78 <br> Range:  14 <br>","Aid name:  Forty-Mile Point Light <br> Structure:  White square brick tower on dwelling. 66 <br> Characteristic:  Iso W 6s <br> Height:  66 <br> Range:  16 <br>","Aid name:  Hammond Bay Harbor Of Refuge East Breakwater Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Hammond Bay Harbor Of Refuge West Breakwater Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Spectacle Reef Light <br> Structure:  Gray conical tower on square concrete pier. 86 <br> Characteristic:  Fl R 5s <br> Height:  86 <br> Range:  11 <br>","Aid name:  Poe Reef Light <br> Structure:  Square tower with white and black bands on concrete crib. <br> Characteristic:  Iso W 2s <br> Height:  71 <br> Range:  9 <br>","Aid name:  Fourteen Foot Shoal Light <br> Structure:  White conical tower, square structure on concrete crib. 51 <br> Characteristic:  Oc W 4s <br> Height:  51 <br> Range:  13 <br>","Aid name:  Cheboygan River Light 4 <br> Structure:  TR on white cylindrical tower. 26 <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  10 <br>","Aid name:  Mullett Lake Light 21A <br> Structure:  SG on pole. <br> Characteristic:  Fl G 4s <br> Height:  24 <br> Range:  4 <br>","Aid name:  Mullett Lake Light 23 <br> Structure:  SG on dolphin. <br> Characteristic:  Fl G 6s <br> Height:  16 <br> Range:  3 <br>","Aid name:  Burt Lake Light 70 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  15 <br> Range:  4 <br>","Aid name:  Burt Lake Light 71 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  15 <br> Range:  4 <br>","Aid name:  Crooked Lake Light 77 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  15 <br> Range:  3 <br>","Aid name:  Pickerel Channel Entrance Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  15 <br> Range:  3 <br>","Aid name:  Mackinaw City Harbor Entrance Light 1 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 2.5s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Mackinaw City Harbor Entrance Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Martin Reef Light <br> Structure:  White square tower on concrete crib. 65 <br> Characteristic:  Fl R 10s <br> Height:  65 <br> Range:  13 <br>","Aid name:  Crow Island Leading Light <br> Structure:  Black rectangular daymark on gray tower. 32 <br> Characteristic:  Iso W 6s <br> Height:  31 <br> Range:  11 <br>","Aid name:  Bois Blanc Light <br> Structure:  White cylindrical tower. <br> Characteristic:  Fl W 2.5s <br> Height:  32 <br> Range:  7 <br>","Aid name:  Mackinac Island East Breakwater Light 2 <br> Structure:  TR on white pile. <br> Characteristic:  Fl R 2.5s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Mackinac Island West Breakwater Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  33 <br> Range:  4 <br>","Aid name:  Round Island Passage Light <br> Structure:  Lighthouse. 71 <br> Characteristic:  Fl R 5s <br> Height:  71 <br> Range:  11 <br>","Aid name:  St. Ignace Coast Guard Slip Light <br> Structure:  NW on dolphin. <br> Characteristic:  Fl W 6s <br> Height:  16 <br> Range:  3 <br>","Aid name:  Goderich (Main) Light (C) <br> Structure:  White square tower with red top. <br> Characteristic:  NA <br> Height:  140 <br> Range:  18 <br>","Aid name:  Point Clark Light (C) <br> Structure:  White circular tower. <br> Characteristic:  NA <br> Height:  93 <br> Range:  16 <br>","Aid name:  Cove Island Light (C) <br> Structure:  White circular tower with dwelling attached. <br> Characteristic:  Fl W 5s <br> Height:  101 <br> Range:  18 <br>","Aid name:  Burnt Island Reef Light 1 <br> Structure:  SG on skeleton tower. <br> Characteristic:  Fl G 4s <br> Height:  40 <br> Range:  5 <br>","Aid name:  Frying Pan Island Light 7 <br> Structure:  SG on post. <br> Characteristic:  Q G <br> Height:  14 <br> Range:  6 <br>","Aid name:  Detour Harbor Entrance Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  28 <br> Range:  4 <br>","Aid name:  Watsons Reefs Light 9A <br> Structure:  SG on post on tripod foundation. <br> Characteristic:  Fl G 4s <br> Height:  33 <br> Range:  6 <br>","Aid name:  Pipe Island Light <br> Structure:  KRW on yellow octagonal tower with black skeleton superstructure. <br> Characteristic:  Fl W 5s <br> Height:  52 <br> Range:  11 <br>","Aid name:  Pipe Island Twins Light <br> Structure:  NG on post. <br> Characteristic:  Fl W 2.5s <br> Height:  27 <br> Range:  9 <br>","Aid name:  Squaw Island Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  26 <br> Range:  6 <br>","Aid name:  Sweets Point Light 13 <br> Structure:  White cylindrical tower with green stripe in middle. <br> Characteristic:  Fl G 2.5s <br> Height:  20 <br> Range:  10 <br>","Aid name:  Lime Island Coal Dock Light <br> Structure:  On post. <br> Characteristic:  Oc Y 4s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Lime Island Coal Dock Passage Light CD <br> Structure:  On post. <br> Characteristic:  Fl Y 6s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Round Island Light <br> Structure:  NG on post. <br> Characteristic:  Fl W 2.5s <br> Height:  28 <br> Range:  7 <br>","Aid name:  Point Aux Frenes Light 19 <br> Structure:  White cylindrical tower with green band <br> Characteristic:  Fl G 2.5s <br> Height:  33 <br> Range:  7 <br>","Aid name:  Point Aux Frenes Light 21 <br> Structure:  SG on post on concrete structure. <br> Characteristic:  Q G <br> Height:  34 <br> Range:  9 <br>","Aid name:  Johnson Point Light 19 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 2.5s <br> Height:  29 <br> Range:  7 <br>","Aid name:  Munuscong Channel Light 39 <br> Structure:  SG on post on concrete cone. <br> Characteristic:  Q G <br> Height:  30 <br> Range:  5 <br>","Aid name:  Middle Neebish Channel Light 50 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  26 <br> Range:  4 <br>","Aid name:  Middle Neebish Channel Light 54 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  26 <br> Range:  4 <br>","Aid name:  Middle Neebish Channel Light 58 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  20 <br> Range:  4 <br>","Aid name:  Middle Neebish Channel Light 61 <br> Structure:  SG on post. <br> Characteristic:  Q G <br> Height:  26 <br> Range:  4 <br>","Aid name:  Middle Neebish Light 62 <br> Structure:  TR on post. <br> Characteristic:  Q R <br> Height:  34 <br> Range:  5 <br>","Aid name:  Lake Nicolet Light 80 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  27 <br> Range:  4 <br>","Aid name:  West Neebish Channel (Downbound) Light 54 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  34 <br> Range:  6 <br>","Aid name:  West Neebish Channel (Downbound) Light 49 <br> Structure:  SG on column on concrete cone. <br> Characteristic:  Q G <br> Height:  32 <br> Range:  6 <br>","Aid name:  West Neebish Channel (Downbound) Light 45 <br> Structure:  SG on black tripod tower. <br> Characteristic:  Fl G 2.5s <br> Height:  32 <br> Range:  5 <br>","Aid name:  West Neebish Light 36 <br> Structure:  White cylindrical tower with red band <br> Characteristic:  Fl R 2.5s <br> Height:  33 <br> Range:  7 <br>","Aid name:  West Neebish Channel (Downbound) Light 33 <br> Structure:  SG on black column adjoining small house. <br> Characteristic:  Q G <br> Height:  32 <br> Range:  4 <br>","Aid name:  West Neebish Channel (Downbound) Light 32 <br> Structure:  TR on post. <br> Characteristic:  Q R <br> Height:  31 <br> Range:  4 <br>","Aid name:  Rock Cut Lower Leading Light <br> Structure:  KRW on square skeleton tower. <br> Characteristic:  F W <br> Height:  29 <br> Range:  15 <br>","Aid name:  West Neebish Channel (Downbound) Light 30 <br> Structure:  TR on post. <br> Characteristic:  F R <br> Height:  31 <br> Range:  6 <br>","Aid name:  West Neebish Channel (Downbound) Light 29 <br> Structure:  SG on post. <br> Characteristic:  Q G <br> Height:  31 <br> Range:  5 <br>","Aid name:  West Neebish Channel (Downbound) Light 28 <br> Structure:  TR on triangular skeleton tower. <br> Characteristic:  Iso R 6s <br> Height:  32 <br> Range:  3 <br>","Aid name:  West Neebish Channel (Downbound) Light 27 <br> Structure:  SG on triangular skeleton tower. <br> Characteristic:  Iso G 6s <br> Height:  32 <br> Range:  3 <br>","Aid name:  West Neebish Channel (Downbound) Light 26 <br> Structure:  TR on triangular skeleton tower. <br> Characteristic:  F R <br> Height:  30 <br> Range:  4 <br>","Aid name:  West Neebish Channel (Downbound) Light 25 <br> Structure:  SG on triangular skeleton tower. <br> Characteristic:  Q G <br> Height:  30 <br> Range:  4 <br>","Aid name:  Moon Island Leading Light <br> Structure:  Cylindrical tower with black band. <br> Characteristic:  F W <br> Height:  40 <br> Range:  6 <br>","Aid name:  West Neebish Channel (Downbound) Light 17 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  32 <br> Range:  7 <br>","Aid name:  West Neebish Channel (Downbound) Light 16 <br> Structure:  TR on post on concrete base. <br> Characteristic:  Q R <br> Height:  32 <br> Range:  3 <br>","Aid name:  West Neebish Channel (Downbound) Light 14 <br> Structure:  TR on post. <br> Characteristic:  Q R <br> Height:  24 <br> Range:  4 <br>","Aid name:  West Neebish Channel (Downbound) Light 9 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  42 <br> Range:  6 <br>","Aid name:  Frechette Point Light 91 <br> Structure:  SG on same structure as Frechette Point Range Front Light. <br> Characteristic:  Fl G 2.5s <br> Height:  30 <br> Range:  5 <br>","Aid name:  Lake Nicolet Light 88 <br> Structure:  TR on post on concrete foundation. <br> Characteristic:  Fl R 2.5s <br> Height:  34 <br> Range:  7 <br>","Aid name:  Sugar Island Leading Light <br> Structure:  KRW on square skeleton tower. <br> Characteristic:  Iso W 6s <br> Height:  50 <br> Range:  15 <br>","Aid name:  Little Rapids Cut Light 95 <br> Structure:  SG on column on concrete pier. <br> Characteristic:  Fl G 2.5s <br> Height:  18 <br> Range:  4 <br>","Aid name:  Little Rapids Cut Light 96 <br> Structure:  TR on column on concrete pier. <br> Characteristic:  Fl R 2.5s <br> Height:  20 <br> Range:  4 <br>","Aid name:  Little Rapids Cut Light 98 <br> Structure:  TR on triangular tower. <br> Characteristic:  Q R <br> Height:  25 <br> Range:  7 <br>","Aid name:  Little Rapids Cut Light 99 <br> Structure:  SG on skeleton tower. <br> Characteristic:  F G <br> Height:  32 <br> Range:  8 <br>","Aid name:  Mission Point Obstruction Light D <br> Structure:  On post. <br> Characteristic:  Fl W 6s <br> Height:  20 <br> Range:  5 <br>","Aid name:  Mission Point Obstruction Light A <br> Structure:  On post. <br> Characteristic:  Fl W 4s <br> Height:  20 <br> Range:  5 <br>","Aid name:  Mission Point Obstruction Light E <br> Structure:  On post. <br> Characteristic:  Fl W 4s <br> Height:  20 <br> Range:  5 <br>","Aid name:  Mission Point Obstruction Light B <br> Structure:  On post. <br> Characteristic:  Fl W 6s <br> Height:  20 <br> Range:  5 <br>","Aid name:  Mission Point Obstruction Light C <br> Structure:  On post. <br> Characteristic:  Fl W 4s <br> Height:  20 <br> Range:  5 <br>","Aid name:  Brush Point Light A <br> Structure:  NB on post. <br> Characteristic:  Q W <br> Height:  25 <br> Range:  4 <br>","Aid name:  Pointe Aux Pins Main Light (C) <br> Structure:  On circular tower with red and white bands. <br> Characteristic:  Iso R 4s <br> Height:  27 <br> Range:  8 <br>","Aid name:  Round Island Light 26 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Q R <br> Height:  34 <br> Range:  5 <br>","Aid name:  Gros Cap Reefs Light (C) <br> Structure:  On white square block. <br> Characteristic:  Fl W 10s <br> Height:  59 <br> Range:  14 <br>","Aid name:  Ile Parisienne Light (C) <br> Structure:  White hexagonal tower. <br> Characteristic:  Fl W 10s <br> Height:  53 <br> Range:  16 <br>","Aid name:  Whitefish Harbor Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  29 <br> Range:  5 <br>","Aid name:  Whitefish Harbor Light 3 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  29 <br> Range:  4 <br>","Aid name:  Whitefish Harbor Light 4 <br> Structure:  TR on white column. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Whitefish Point Light <br> Structure:  White cylindrical tower. 90 <br> Characteristic:  Fl (2)W 20s <br> Height:  80 <br> Range:  15 <br>","Aid name:  Little Lake Harbor Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  28 <br> Range:  4 <br>","Aid name:  Grand Marais Harbor Of Refuge Outer Light <br> Structure:  Skeleton tower with upper part enclosed. 41 <br> Characteristic:  Fl W 2.5s <br> Height:  40 <br> Range:  10 <br>","Aid name:  Grand Marais Harbor Of Refuge Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  24 <br> Range:  4 <br>","Aid name:  Grand Marais Harbor Of Refuge Inner Light <br> Structure:  White square pryamidal skeleton tower with upper part enclosed. 64 <br> Characteristic:  F W <br> Height:  54 <br> Range:  16 <br>","Aid name:  Au Sable Light <br> Structure:  White conical tower with red dwelling attached. 110 <br> Characteristic:  Fl W 6s <br> Height:  100 <br> Range:  12 <br>","Aid name:  Grand Island Light <br> Structure:  On white post. <br> Characteristic:  Fl W 6s <br> Height:  190 <br> Range:  9 <br>","Aid name:  Bay Furnace Light <br> Structure:  White cylindrical tower. 21 <br> Characteristic:  Fl W 2.5s <br> Height:  20 <br> Range:  6 <br>","Aid name:  Marquette Light <br> Structure:  Red square tower on dwelling. <br> Characteristic:  Fl W 10s <br> Height:  77 <br> Range:  10 <br>","Aid name:  Marquette Breakwater Outer Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl W 2.5s <br> Height:  36 <br> Range:  12 <br>","Aid name:  Marquette Breakwater Inner Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 6s <br> Height:  38 <br> Range:  5 <br>","Aid name:  Presque Isle Harbor Breakwater Light <br> Structure:  White cylindrical tower with red band on octagonal building. 56 <br> Characteristic:  Fl R 4s <br> Height:  56 <br> Range:  11 <br>","Aid name:  Granite Island Light <br> Structure:  Gray skeleton tower. 50 <br> Characteristic:  Fl W 6s <br> Height:  96 <br> Range:  11 <br>","Aid name:  Big Bay Harbor West Pier Light <br> Structure:  TR on column. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Stannard Rock Light <br> Structure:  Gray conical tower on cylindrical crib. 110 <br> Characteristic:  Fl W 6s <br> Height:  102 <br> Range:  10 <br>","Aid name:  Huron Island Light <br> Structure:  Gray granite tower on dwelling. 39 <br> Characteristic:  Fl W 10s <br> Height:  197 <br> Range:  12 <br>","Aid name:  Huron Bay Light <br> Structure:  NG on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  34 <br> Range:  6 <br>","Aid name:  Sand Point Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  40 <br> Range:  6 <br>","Aid name:  Keweenaw Waterway Lower Entrance Light <br> Structure:  White octagonal tower on concrete pierhead. <br> Characteristic:  Fl W 6s <br> Height:  68 <br> Range:  9 <br>","Aid name:  Keweenaw Waterway Light 5 <br> Structure:  SG on white pile. <br> Characteristic:  Fl G 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 10 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 11 <br> Structure:  SG on white pile. <br> Characteristic:  Fl G 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 13 <br> Structure:  SG on white pile. <br> Characteristic:  Q G <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 15 <br> Structure:  SG on white pile. <br> Characteristic:  Fl G 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 17 <br> Structure:  SG on white pile. <br> Characteristic:  Fl G 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 16 <br> Structure:  TR on white pile. <br> Characteristic:  Fl R 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 19 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 18 <br> Structure:  TR on white pile. <br> Characteristic:  Fl R 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 20 <br> Structure:  TR on white pile. <br> Characteristic:  Q R <br> Height:  14 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 22 <br> Structure:  TR on white pile. <br> Characteristic:  Fl R 2.5s <br> Height:  13 <br> Range:  4 <br>","Aid name:  Keweenaw Waterway Light 25 <br> Structure:  SG on white pile. <br> Characteristic:  Fl G 2.5s <br> Height:  15 <br> Range:  4 <br>","Aid name:  Pilgrim Point Leading Light <br> Structure:  NB on post. <br> Characteristic:  Fl W 4s <br> Height:  22 <br> Range:  9 <br>","Aid name:  Osceola Point Light <br> Structure:  TR on post. <br> Characteristic:  Q R <br> Height:  20 <br> Range:  4 <br>","Aid name:  Cole Creek Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Lily Pond Leading Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  25 <br> Range:  6 <br>","Aid name:  Lily Pond South Light 68 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Lily Pond North Light 70 <br> Structure:  TR on post. <br> Characteristic:  Q R <br> Height:  25 <br> Range:  5 <br>","Aid name:  Keweenaw Upper Entrance East Revetment Light 72 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Keweenaw Upper Entrance West Revetment Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  5 <br>","Aid name:  Keweenaw Upper Entrance West Breakwater Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  32 <br> Range:  5 <br>","Aid name:  Keweenaw Upper Entrance Light <br> Structure:  White square tower on cylindrical base. <br> Characteristic:  Fl W 15s <br> Height:  82 <br> Range:  15 <br>","Aid name:  Grand Traverse Bay Harbor Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl (2)R 5s <br> Height:  29 <br> Range:  7 <br>","Aid name:  Grand Traverse Bay Harbor Light3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Lac La Belle South Pierhead Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  29 <br> Range:  7 <br>","Aid name:  Lac La Belle North Pierhead Light <br> Structure:  2 TR on gray pole. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Gull Rock Light <br> Structure:  White square tower on dwelling. <br> Characteristic:  Fl (2)W 5s <br> Height:  50 <br> Range:  8 <br>","Aid name:  Manitou Light <br> Structure:  Cylindrical tower. <br> Characteristic:  Fl W 10s <br> Height:  81 <br> Range:  10 <br>","Aid name:  Copper Harbor Light <br> Structure:  On white skeleton tower near white dwelling. <br> Characteristic:  Fl G 6s <br> Height:  90 <br> Range:  14 <br>","Aid name:  Eagle Harbor Light <br> Structure:  White octagonal tower on red dwelling. <br> Characteristic:  Al WR 20s <br> Height:  60 <br> Range:  23 <br>","Aid name:  Ontonagon Harbor East Breakwater Light <br> Structure:  SG on pile. <br> Characteristic:  Iso G 6s <br> Height:  25 <br> Range:  6 <br>","Aid name:  Ontonagon Harbor West Breakwater Light <br> Structure:  White skeleton tower with upper part enclosed. <br> Characteristic:  Fl R 4s <br> Height:  31 <br> Range:  8 <br>","Aid name:  Black River East Breakwater Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  31 <br> Range:  8 <br>","Aid name:  Black River West Breakwater Light 2 <br> Structure:  TR on tower. <br> Characteristic:  Fl R 4s <br> Height:  18 <br> Range:  3 <br>","Aid name:  Saxon Harbor East Breakwater Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 6s <br> Height:  29 <br> Range:  7 <br>","Aid name:  Saxon Harbor West Breakwater Light <br> Structure:  TR on white column. <br> Characteristic:  Fl R 6s <br> Height:  29 <br> Range:  7 <br>","Aid name:  Outer Island Light <br> Structure:  White concial tower with dwelling attached. 130 <br> Characteristic:  Fl W 10s <br> Height:  130 <br> Range:  12 <br>","Aid name:  Michigan Island Light <br> Structure:  White cylindrical tower. 11 <br> Characteristic:  Fl W 6s <br> Height:  170 <br> Range:  11 <br>","Aid name:  La Pointe Light <br> Structure:  White cylindrical tower. <br> Characteristic:  Iso G 6s <br> Height:  70 <br> Range:  10 <br>","Aid name:  Chequamegon Point Light <br> Structure:  White cylindrical tower. <br> Characteristic:  Fl G 4s <br> Height:  33 <br> Range:  7 <br>","Aid name:  Ashland Harbor Breakwater Light <br> Structure:  White octagonal pyramidal tower. <br> Characteristic:  Fl W 6s <br> Height:  60 <br> Range:  9 <br>","Aid name:  Ashland Harbor Breakwater South Light <br> Structure:  White pile. <br> Characteristic:  Fl R 4s <br> Height:  21 <br> Range:  5 <br>","Aid name:  Madeline Island Breakwater Light <br> Structure:  SG on pole. <br> Characteristic:  Fl G 4s <br> Height:  28 <br> Range:  6 <br>","Aid name:  Bayfield Harbor South Breakwater Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  7 <br>","Aid name:  Bayfield Harbor North Breakwater Light <br> Structure:  TR on white column. <br> Characteristic:  Fl R 4s <br> Height:  28 <br> Range:  6 <br>","Aid name:  Little Manitou Island Light <br> Structure:  SG on skeleton tower. <br> Characteristic:  Fl G 4s <br> Height:  21 <br> Range:  6 <br>","Aid name:  Devils Island Light <br> Structure:  Cylindrical tower. 100 <br> Characteristic:  Fl R 10s <br> Height:  100 <br> Range:  11 <br>","Aid name:  Sand Island Light <br> Structure:  Red tower on dwelling. <br> Characteristic:  Fl W 6s <br> Height:  60 <br> Range:  9 <br>","Aid name:  Cornucopia East Pier Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  29 <br> Range:  9 <br>","Aid name:  Port Wing East Pier Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  27 <br> Range:  5 <br>","Aid name:  Superior Entry South Breakwater Light <br> Structure:  White cylindrical tower on fog signal building. 70 <br> Characteristic:  Fl G 5s <br> Height:  70 <br> Range:  15 <br>","Aid name:  Superior Entry North Breakwater Light 2 <br> Structure:  TR on post. <br> Characteristic:  Q R <br> Height:  38 <br> Range:  5 <br>","Aid name:  Superior Entry Inner North Pierhead Light 2A <br> Structure:  TR on post. <br> Characteristic:  Iso R 6s <br> Height:  35 <br> Range:  7 <br>","Aid name:  Superior Entry Inner South Pierhead Light 1 <br> Structure:  SG on post. <br> Characteristic:  Iso G 6s <br> Height:  35 <br> Range:  5 <br>","Aid name:  Superior Harbor Basin Light 1A <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  35 <br> Range:  4 <br>","Aid name:  Superior Front Channel Range Front Passing Light <br> Structure:  On range front light structure. <br> Characteristic:  Fl G 4s <br> Height:  18 <br> Range:  5 <br>","Aid name:  Duluth Harbor South Breakwater Outer Light <br> Structure:  White tower on fog signal building. 44 <br> Characteristic:  F G <br> Height:  44 <br> Range:  16 <br>","Aid name:  Duluth Harbor North Pier Light <br> Structure:  White cylindrical tower with black top and base. 43 <br> Characteristic:  Iso R 6s <br> Height:  43 <br> Range:  12 <br>","Aid name:  Duluth Harbor South Breakwater Inner Light <br> Structure:  Black cylindrical tower with white lantern room. 68 <br> Characteristic:  Fl W 5s <br> Height:  68 <br> Range:  16 <br>","Aid name:  Knife River Harbor Entrance Light <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  31 <br> Range:  5 <br>","Aid name:  Two Harbors East Breakwater Light <br> Structure:  Square pyramidal skeleton tower with upper part enclosed. <br> Characteristic:  Fl R 6s <br> Height:  32 <br> Range:  9 <br>","Aid name:  Two Harbors West Breakwater Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  26 <br> Range:  4 <br>","Aid name:  Grand Marais Light <br> Structure:  White square pyramidal skeleton tower with upper part enclosed. <br> Characteristic:  Fl W 2.5s <br> Height:  48 <br> Range:  12 <br>","Aid name:  Grand Marais West Breakwater Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  32 <br> Range:  5 <br>","Aid name:  Grand Marais Harbor Inner Breakwater Light 7 <br> Structure:  SG on triangular tower. <br> Characteristic:  Fl G 2.5s <br> Height:  14 <br> Range:  4 <br>","Aid name:  Grand Portage Bay Entrance Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  39 <br> Range:  7 <br>","Aid name:  Rock Of Ages Light <br> Structure:  White conical tower on cylindrical base. <br> Characteristic:  Fl W 10s <br> Height:  130 <br> Range:  12 <br>","Aid name:  Isle Royale Light <br> Structure:  White octagonal tower with dwelling attached. <br> Characteristic:  Fl W 6s <br> Height:  72 <br> Range:  9 <br>","Aid name:  Blake Point Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 2.5s <br> Height:  40 <br> Range:  12 <br>","Aid name:  Passage Island Light <br> Structure:  Octagonal tower. <br> Characteristic:  Fl W 5s <br> Height:  78 <br> Range:  12 <br>","Aid name:  Caribou Island Light (C) <br> Structure:  Hexagonal structure. <br> Characteristic:  Fl W 15s <br> Height:  99 <br> Range:  20 <br>","Aid name:  Michipicoten Harbor Light (C) <br> Structure:  Skeleton tower. <br> Characteristic:  Fl W 30s <br> Height:  88 <br> Range:  18 <br>","Aid name:  Slate Islands Light (C) <br> Structure:  White tower. <br> Characteristic:  Oc W 10s <br> Height:  224 <br> Range:  23 <br>","Aid name:  Battle Island Light (C) <br> Structure:  Tower. <br> Characteristic:  NA <br> Height:  118 <br> Range:  15 <br>","Aid name:  Point Parphyry Light (C) <br> Structure:  White slatted daymark on tower. <br> Characteristic:  Fl W 10s <br> Height:  82 <br> Range:  17 <br>","Aid name:  Trowbridge Island Light (C) <br> Structure:  White octagonal tower. <br> Characteristic:  Fl W 5s <br> Height:  114 <br> Range:  18 <br>","Aid name:  Angus Island Light (C) <br> Structure:  Skeleton tower on four concrete piers. <br> Characteristic:  Fl W 20s <br> Height:  81 <br> Range:  18 <br>","Aid name:  Thunder Cape Light (C) <br> Structure:  Red and white rectangular daymark on tower. <br> Characteristic:  Fl W 4s <br> Height:  35 <br> Range:  6 <br>","Aid name:  Jarvis Rock Light (C) <br> Structure:  Red and white rectangular daymark on mast. <br> Characteristic:  Fl W 4s <br> Height:  40 <br> Range:  6 <br>","Aid name:  Thunder Bay (Main) Light (C) <br> Structure:  White square tower. <br> Characteristic:  Fl R 5s <br> Height:  49 <br> Range:  14 <br>","Aid name:  Penasse Island Light (C) <br> Structure:  Red and white rectangular daymark on circular mast. <br> Characteristic:  Fl W 4s <br> Height:  37 <br> Range:  6 <br>","Aid name:  Driftwood Point Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 6s <br> Height:  35 <br> Range:  3 <br>","Aid name:  Boucha Island Light (C) <br> Structure:  Green and white banded daymark on mast. <br> Characteristic:  Fl W 4s <br> Height:  38 <br> Range:  6 <br>","Aid name:  Oak Island Light 1 <br> Structure:  SG on skeleton tower. <br> Characteristic:  Fl G 4s <br> Height:  39 <br> Range:  3 <br>","Aid name:  Buffalo Point Light (C) <br> Structure:  Red and white banded diamond daymark on mast. <br> Characteristic:  Fl W 4s <br> Height:  35 <br> Range:  6 <br>","Aid name:  Warroad Jetty Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl W 4s <br> Height:  38 <br> Range:  3 <br>","Aid name:  Gull Rock Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  17 <br> Range:  3 <br>","Aid name:  Zipple Bay Light 2 <br> Structure:  White cylindrical tower. <br> Characteristic:  Fl R 2.5s <br> Height:  30 <br> Range:  3 <br>","Aid name:  Zipple Bay Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  28 <br> Range:  3 <br>","Aid name:  Brule Point Light (C) <br> Structure:  Red and white rectangular daymark with black square in center on post. <br> Characteristic:  Fl W 4s <br> Height:  30 <br> Range:  6 <br>","Aid name:  Rocky Point Light (C) <br> Structure:  White daymark on post. <br> Characteristic:  Fl W 4s <br> Height:  25 <br> Range:  9 <br>","Aid name:  Burton Island Light (C) <br> Structure:  Florescent red and white rectangular daymark with black square in center on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  35 <br> Range:  6 <br>","Aid name:  Oak Point Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 6s <br> Height:  34 <br> Range:  3 <br>","Aid name:  Wheeler Point Light 12 <br> Structure:  TR on skeleton tower. <br> Characteristic:  Fl R 4s <br> Height:  20 <br> Range:  3 <br>","Aid name:  Fransen Island Light 2A <br> Structure:  TR on skeleton tower. <br> Characteristic:  Fl R 4s <br> Height:  20 <br> Range:  3 <br>","Aid name:  Bald Rock Light <br> Structure:  NB on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  35 <br> Range:  3 <br>","Aid name:  Capstan Reef Light (C) <br> Structure:  White structure. <br> Characteristic:  Fl W 4s <br> Height:  17 <br> Range:  6 <br>","Aid name:  Roberts Island Light 2 <br> Structure:  TR on skeleton tower. <br> Characteristic:  Fl R 4s <br> Height:  27 <br> Range:  3 <br>","Aid name:  Canoe Channel Light 17 <br> Structure:  SG on skeleton tower. <br> Characteristic:  Fl G 2.5s <br> Height:  21 <br> Range:  3 <br>","Aid name:  Mackenzie Island Light (C) <br> Structure:  White diamond daymark on post. <br> Characteristic:  Fl W 4s <br> Height:  26 <br> Range:  6 <br>","Aid name:  Brule Island Light (C) <br> Structure:  Lattice tower on concrete base. <br> Characteristic:  Fl W 4s <br> Height:  22 <br> Range:  5 <br>","Aid name:  Rainy Lake Light 34 <br> Structure:  TR on skeleton tower. <br> Characteristic:  Fl R 4s <br> Height:  5 <br> Range:  3 <br>","Aid name:  Surveyor'S Island Light 43 <br> Structure:  SG on skeleton tower. <br> Characteristic:  Fl G 4s <br> Height:  NA <br> Range:  4 <br>","Aid name:  Your Island Light 9 <br> Structure:  SG on skeleton tower. <br> Characteristic:  Fl G 6s <br> Height:  25 <br> Range:  3 <br>","Aid name:  St Helena Light <br> Structure:  White conical tower connected to dwelling. <br> Characteristic:  Fl W 6s <br> Height:  71 <br> Range:  6 <br>","Aid name:  White Shoal Light <br> Structure:  Red and white spiral bands on conical crib. 125 <br> Characteristic:  Fl W 5s <br> Height:  125 <br> Range:  11 <br>","Aid name:  Grays Reef Light <br> Structure:  Square tower. 82 <br> Characteristic:  Fl R 10s <br> Height:  82 <br> Range:  14 <br>","Aid name:  Ile Aux Galets Light <br> Structure:  White octagonal tower. 58 <br> Characteristic:  Fl W 6s <br> Height:  58 <br> Range:  11 <br>","Aid name:  St. James Light <br> Structure:  Cylindrical tower. 38 <br> Characteristic:  Iso R 6s <br> Height:  38 <br> Range:  11 <br>","Aid name:  Little Traverse Light <br> Structure:  White skeleton tower. <br> Characteristic:  Fl G 6s <br> Height:  72 <br> Range:  8 <br>","Aid name:  Petoskey Light <br> Structure:  White cylindrical tower. <br> Characteristic:  Fl R 2.5s <br> Height:  44 <br> Range:  4 <br>","Aid name:  Charlevoix North Pierhead Light <br> Structure:  SG on post. 20 <br> Characteristic:  Fl G 2.5s <br> Height:  20 <br> Range:  10 <br>","Aid name:  Pine River Light 3 <br> Structure:  SG on skeleton tower. <br> Characteristic:  Fl G 2.5s <br> Height:  10 <br> Range:  5 <br>","Aid name:  Grand Traverse Light <br> Structure:  NR on skeleton tower. 50 <br> Characteristic:  Fl W 6s <br> Height:  50 <br> Range:  14 <br>","Aid name:  Mission Point Light <br> Structure:  White cylindrical tower. <br> Characteristic:  Fl W 6s <br> Height:  41 <br> Range:  6 <br>","Aid name:  Traverse City Breakwater Light <br> Structure:  TR on tube. <br> Characteristic:  Fl R 2.5s <br> Height:  40 <br> Range:  5 <br>","Aid name:  Traverse City West Breakwater Light 1 <br> Structure:  SG on white pile. <br> Characteristic:  Fl G 4s <br> Height:  24 <br> Range:  4 <br>","Aid name:  Leland Harbor Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  25 <br> Range:  6 <br>","Aid name:  Leland Harbor Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Frankfort North Breakwater Light <br> Structure:  White square pyramidal tower. 72 <br> Characteristic:  F W <br> Height:  72 <br> Range:  16 <br>","Aid name:  Frankfort South Breakwater Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  46 <br> Range:  8 <br>","Aid name:  Frankfort North Pierhead Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  31 <br> Range:  4 <br>","Aid name:  Frankfort South Pierhead Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 6s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Arcadia Harbor Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Arcadia Harbor Light 2 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Portage Lake North Pierhead Light <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  32 <br> Range:  5 <br>","Aid name:  Portage Lake Inner Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 6s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Manistee North Pierhead Light <br> Structure:  White cylindrical tower. 55 <br> Characteristic:  Fl G 6s <br> Height:  55 <br> Range:  12 <br>","Aid name:  Manistee South Breakwater Light <br> Structure:  White cylindrical tower, with red band. <br> Characteristic:  Fl R 4s <br> Height:  33 <br> Range:  5 <br>","Aid name:  Manistee South Pierhead Light <br> Structure:  TR on pole. <br> Characteristic:  Iso R 6s <br> Height:  29 <br> Range:  4 <br>","Aid name:  Big Sable Light <br> Structure:  White conical tower with top and middle third black with dwelling attached. <br> Characteristic:  F W <br> Height:  106 <br> Range:  9 <br>","Aid name:  Ludington North Pierhead Light <br> Structure:  SG on white column. <br> Characteristic:  Fl G 4s <br> Height:  26 <br> Range:  5 <br>","Aid name:  Ludington South Breakwater Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  30 <br> Range:  6 <br>","Aid name:  Ludington South Pierhead Light 6 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  30 <br> Range:  5 <br>","Aid name:  Pentwater North Pierhead Light 3 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  43 <br> Range:  9 <br>","Aid name:  Pentwater South Pierhead Light 4 <br> Structure:  TR on red skeleton tower. <br> Characteristic:  Fl R 4s <br> Height:  48 <br> Range:  4 <br>","Aid name:  White Lake North Pierhead Light 1 <br> Structure:  White column with green band. <br> Characteristic:  Fl G 6s <br> Height:  25 <br> Range:  8 <br>","Aid name:  White Lake South Pierhead Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  33 <br> Range:  5 <br>","Aid name:  White Lake Pierhead Inner Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  30 <br> Range:  4 <br>","Aid name:  White Lake Light 14 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 2.5s <br> Height:  12 <br> Range:  4 <br>","Aid name:  White Lake Light 15 <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  12 <br> Range:  4 <br>","Aid name:  Muskegon South Breakwater Light <br> Structure:  Pyramidal tower. <br> Characteristic:  Iso R 6s <br> Height:  70 <br> Range:  8 <br>","Aid name:  Muskegon South Pierhead Light <br> Structure:  Conical tower. <br> Characteristic:  Fl R 4s <br> Height:  50 <br> Range:  6 <br>","Aid name:  Muskegon North Breakwater Light <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  34 <br> Range:  4 <br>","Aid name:  Muskegon North Pier Outer Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 6s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Muskegon North Pier Inner Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Muskegon Lake Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  28 <br> Range:  4 <br>","Aid name:  Bank Point Light <br> Structure:  SG on post on concrete pier. <br> Characteristic:  Fl G 4s <br> Height:  24 <br> Range:  5 <br>","Aid name:  Muskegon Hartshorn Light <br> Structure:  TR on column. <br> Characteristic:  Fl R 4s <br> Height:  15 <br> Range:  3 <br>","Aid name:  Grand Haven South Pierhead Entrance Light <br> Structure:  Red fog signal building. 42 <br> Characteristic:  Fl R 10s <br> Height:  42 <br> Range:  15 <br>","Aid name:  Grand Haven South Pierhead Inner Light <br> Structure:  Red cylindrical tower. <br> Characteristic:  Oc R 4s <br> Height:  52 <br> Range:  6 <br>","Aid name:  Grand Haven North Pierhead Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  36 <br> Range:  6 <br>","Aid name:  Spring Lake Obstruction Light <br> Structure:  3 NW on pile worded DANGER. <br> Characteristic:  Fl W 2.5s <br> Height:  15 <br> Range:  5 <br>","Aid name:  Holland Harbor North Breakwater Light <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 6s <br> Height:  27 <br> Range:  7 <br>","Aid name:  Holland Harbor South Breakwater Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  27 <br> Range:  5 <br>","Aid name:  Holland Harbor North Pierhead Light <br> Structure:  SG on cylindrical tower. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Holland Harbor South Pierhead Light <br> Structure:  On square tower on building. 52 <br> Characteristic:  Al WR 10s <br> Height:  52 <br> Range:  17 <br>","Aid name:  Lake Macatawa Light <br> Structure:  TR on column. <br> Characteristic:  Fl R 2.5s <br> Height:  24 <br> Range:  4 <br>","Aid name:  Middle Ground Light 3 <br> Structure:  SG on column on cylindrical base. <br> Characteristic:  Fl G 4s <br> Height:  23 <br> Range:  4 <br>","Aid name:  Drake Point Light 4 <br> Structure:  TR on column on cylindrical base. <br> Characteristic:  Fl R 4s <br> Height:  23 <br> Range:  4 <br>","Aid name:  Point Superior Light 7 <br> Structure:  SG on column on cylindrical base. <br> Characteristic:  Fl G 4s <br> Height:  23 <br> Range:  4 <br>","Aid name:  Saugatuck South Pierhead Light <br> Structure:  Cylindrical structure with red band. <br> Characteristic:  Fl R 4s <br> Height:  30 <br> Range:  7 <br>","Aid name:  Saugatuck North Pierhead Light <br> Structure:  Cylindrical structure with green band. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  5 <br>","Aid name:  South Haven South Pierhead Light <br> Structure:  Red conical tower. 37 <br> Characteristic:  F R <br> Height:  37 <br> Range:  13 <br>","Aid name:  South Haven North Pier Light <br> Structure:  On pole. <br> Characteristic:  Fl G 4s <br> Height:  28 <br> Range:  6 <br>","Aid name:  St. Joseph North Pierhead Light <br> Structure:  White cylindrical tower. 31 <br> Characteristic:  Fl W 2.5s <br> Height:  31 <br> Range:  12 <br>","Aid name:  St. Joseph North Pier Inner Light <br> Structure:  Octagonal tower. 53 <br> Characteristic:  Iso W 2s <br> Height:  53 <br> Range:  7 <br>","Aid name:  New Buffalo Harbor Light 1 <br> Structure:  SG on column. <br> Characteristic:  Fl G 2.5s <br> Height:  25 <br> Range:  6 <br>","Aid name:  New Buffalo Harbor Light 2 <br> Structure:  TR on column. <br> Characteristic:  Fl R 2.5s <br> Height:  25 <br> Range:  6 <br>","Aid name:  Michigan City East Pierhead Light <br> Structure:  White octagonal tower with red roof attached to fog signal building. 55 <br> Characteristic:  Oc W 4s <br> Height:  55 <br> Range:  10 <br>","Aid name:  Michigan City Breakwater Light <br> Structure:  TR on pyramidal structure with red band. <br> Characteristic:  Fl R 4s <br> Height:  36 <br> Range:  6 <br>","Aid name:  Michigan City Breakwater South Light <br> Structure:  NY on pyramidal structure. <br> Characteristic:  Fl Y 2.5s <br> Height:  33 <br> Range:  4 <br>","Aid name:  Michigan City West Pierhead Light <br> Structure:  TR on tower. <br> Characteristic:  Fl R 6s <br> Height:  41 <br> Range:  4 <br>","Aid name:  Michigan City Outer Basin Light <br> Structure:  SG on pile. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Burns Harbor North Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 2.5s <br> Height:  36 <br> Range:  7 <br>","Aid name:  Burns Harbor South Light 3 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  47 <br> Range:  8 <br>","Aid name:  Burns Waterway Jetty North Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 6s <br> Height:  27 <br> Range:  7 <br>","Aid name:  Burns Waterway West Pier Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  27 <br> Range:  6 <br>","Aid name:  Indiana Harbor East Breakwater Light <br> Structure:  Square tower. <br> Characteristic:  Iso G 6s <br> Height:  78 <br> Range:  12 <br>","Aid name:  Indiana Harbor Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Oc R 4s <br> Height:  29 <br> Range:  6 <br>","Aid name:  Indiana Harbor Light 5 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  48 <br> Range:  5 <br>","Aid name:  Indiana Harbor Light 6 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  48 <br> Range:  6 <br>","Aid name:  Indiana Harbor Light 7 <br> Structure:  SG on white cylindrical tower. <br> Characteristic:  F G <br> Height:  45 <br> Range:  8 <br>","Aid name:  Indiana Harbor Light 8 <br> Structure:  TR on white cylindrical tower. <br> Characteristic:  Fl R 4s <br> Height:  13 <br> Range:  5 <br>","Aid name:  Calumet Park 101st Street Pier Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  28 <br> Range:  6 <br>","Aid name:  Calumet Harbor Breakwater South End Light <br> Structure:  White square skeleton tower with red band. Lower half open. 46 <br> Characteristic:  Fl R 10s <br> Height:  50 <br> Range:  16 <br>","Aid name:  Calumet Harbor Breakwater Obstruction Light <br> Structure:  White cylindrical tower with yellow band. <br> Characteristic:  Fl Y 2.5s <br> Height:  28 <br> Range:  8 <br>","Aid name:  Calumet Harbor Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  51 <br> Range:  7 <br>","Aid name:  Calumet Harbor Entrance South Side Light <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  6 <br>","Aid name:  Calumet Pierhead Light <br> Structure:  TR on post. <br> Characteristic:  Iso R 6s <br> Height:  31 <br> Range:  6 <br>","Aid name:  Calumet Harbor Disposal Area Light <br> Structure:  SG on tower. <br> Characteristic:  Fl G 6s <br> Height:  26 <br> Range:  4 <br>","Aid name:  Calumet River Entrance Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  28 <br> Range:  5 <br>","Aid name:  Chicago Harbor Light <br> Structure:  White conical tower. 82 <br> Characteristic:  Fl R 5s <br> Height:  82 <br> Range:  15 <br>","Aid name:  Chicago Harbor Outer Breakwater South End Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Iso R 6s <br> Height:  27 <br> Range:  6 <br>","Aid name:  Chicago Harbor Entrance South Side Light <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  27 <br> Range:  6 <br>","Aid name:  Chicago Harbor South Breakwater Northend Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  35 <br> Range:  5 <br>","Aid name:  Chicago Harbor Breakwater South Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  23 <br> Range:  4 <br>","Aid name:  Chicago Harbor Southeast Guide Wall Light <br> Structure:  White square tower with green band. <br> Characteristic:  Iso W 6s <br> Height:  48 <br> Range:  9 <br>","Aid name:  Oak Street Breakwater Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  5 <br>","Aid name:  Chicago Harbor Oak Street Breakwater Northeast End Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  26 <br> Range:  6 <br>","Aid name:  Chicago Harbor Oak Street Breakwater Southwest End Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  26 <br> Range:  6 <br>","Aid name:  Great Lakes Light 2 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  34 <br> Range:  6 <br>","Aid name:  Great Lakes Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  34 <br> Range:  5 <br>","Aid name:  Great Lakes Light 4 <br> Structure:  TR on tower. <br> Characteristic:  Fl R 2.5s <br> Height:  15 <br> Range:  4 <br>","Aid name:  Great Lakes Light 3 <br> Structure:  SG on tower. <br> Characteristic:  Fl G 2.5s <br> Height:  15 <br> Range:  5 <br>","Aid name:  Waukegan Harbor Light <br> Structure:  On cylindrical tower with green band. 36 <br> Characteristic:  Oc G 4s <br> Height:  36 <br> Range:  12 <br>","Aid name:  Waukegan Breakwater Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl (2)R 5s <br> Height:  32 <br> Range:  6 <br>","Aid name:  Waukegan North Pierhead Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  24 <br> Range:  4 <br>","Aid name:  Kenosha Breakwater Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  20 <br> Range:  8 <br>","Aid name:  Kenosha South Pier Light <br> Structure:  Green band on cylindrical tower. <br> Characteristic:  Fl G 4s <br> Height:  34 <br> Range:  6 <br>","Aid name:  Racine Reef Light <br> Structure:  On skeleton tower. 50 <br> Characteristic:  Fl W 6s <br> Height:  50 <br> Range:  11 <br>","Aid name:  Wind Point Light <br> Structure:  White conical tower connected to dwelling. 111 <br> Characteristic:  Fl W 20s <br> Height:  111 <br> Range:  21 <br>","Aid name:  Milwaukee Breakwater Light <br> Structure:  Black lantern on white square structure. 61 <br> Characteristic:  Fl R 10s <br> Height:  61 <br> Range:  15 <br>","Aid name:  Milwaukee Breakwater Entrance South Side Light <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  48 <br> Range:  7 <br>","Aid name:  Milwaukee South Entrance Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  27 <br> Range:  5 <br>","Aid name:  Milwaukee South Entrance Light 2 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  35 <br> Range:  5 <br>","Aid name:  Milwaukee North Entrance Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  34 <br> Range:  7 <br>","Aid name:  Milwaukee North Entrance Light 2 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  32 <br> Range:  4 <br>","Aid name:  Milwaukee Pierhead Light <br> Structure:  TR on cylindrical tower. <br> Characteristic:  Fl R 4s <br> Height:  45 <br> Range:  7 <br>","Aid name:  Milwaukee South Pierhead Light 3 <br> Structure:  On grey pole with concrete base. <br> Characteristic:  Fl G 4s <br> Height:  20 <br> Range:  7 <br>","Aid name:  Milwaukee South Disposal Area Light 2 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 2.5s <br> Height:  31 <br> Range:  4 <br>","Aid name:  Port Washington Breakwater Light <br> Structure:  On square tower. <br> Characteristic:  Fl R 6s <br> Height:  78 <br> Range:  7 <br>","Aid name:  Port Washington Harbor Breakwater Light 1 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  34 <br> Range:  6 <br>","Aid name:  Port Washington Harbor Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  27 <br> Range:  4 <br>","Aid name:  Port Washington Municipal Marina Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  27 <br> Range:  5 <br>","Aid name:  Sheboygan Breakwater Light <br> Structure:  On cylindrical tower. <br> Characteristic:  Fl R 4s <br> Height:  55 <br> Range:  8 <br>","Aid name:  Sheboygan South Pierhead Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  22 <br> Range:  6 <br>","Aid name:  Sheboygan North Pierhead Light <br> Structure:  TR on post. <br> Characteristic:  F R <br> Height:  29 <br> Range:  6 <br>","Aid name:  Manitowoc South Breakwater Light 3 <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 2.5s <br> Height:  35 <br> Range:  10 <br>","Aid name:  Manitowoc Breakwater Light <br> Structure:  On cylindrical tower on fog signal building. 52 <br> Characteristic:  Iso W 6s <br> Height:  52 <br> Range:  12 <br>","Aid name:  Manitowoc Harbor Of Refuge Pierhead Light 8 <br> Structure:  TR on skeleton tower. <br> Characteristic:  Fl R 4s <br> Height:  33 <br> Range:  4 <br>","Aid name:  Manitowoc Harbor Of Refuge Light 4 <br> Structure:  TR on post. <br> Characteristic:  Fl R 2.5s <br> Height:  15 <br> Range:  4 <br>","Aid name:  Manitowoc Harbor Of Refuge Light 5 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  15 <br> Range:  5 <br>","Aid name:  Two Rivers North Pierhead Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  34 <br> Range:  12 <br>","Aid name:  Two Rivers South Pierhead Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  30 <br> Range:  4 <br>","Aid name:  Rawley Point Light <br> Structure:  On cylindrical tower. 113 <br> Characteristic:  Fl W 15s <br> Height:  113 <br> Range:  21 <br>","Aid name:  Kewaunee Shoal Light <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  43 <br> Range:  8 <br>","Aid name:  Kewaunee Pierhead Light <br> Structure:  Square tower on fog signal building. 45 <br> Characteristic:  F W <br> Height:  45 <br> Range:  12 <br>","Aid name:  Kewaunee Breakwater Light <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 4s <br> Height:  39 <br> Range:  8 <br>","Aid name:  Kewaunee North Pierhead Light 4 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 6s <br> Height:  38 <br> Range:  4 <br>","Aid name:  Algoma Light <br> Structure:  Cylindrical tower. 48 <br> Characteristic:  Iso R 6s <br> Height:  48 <br> Range:  12 <br>","Aid name:  Algoma Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  20 <br> Range:  6 <br>","Aid name:  Algoma Light 2 <br> Structure:  TR on pile on post. <br> Characteristic:  Fl R 4s <br> Height:  28 <br> Range:  4 <br>","Aid name:  Sturgeon Bay Ship Canal Light <br> Structure:  On cylindrical tower. 107 <br> Characteristic:  Fl R 10s <br> Height:  107 <br> Range:  17 <br>","Aid name:  Sturgeon Bay Ship Canal North Pierhead Light <br> Structure:  Cylindrical tower attached to fog signal building. <br> Characteristic:  Fl R 2.5s <br> Height:  40 <br> Range:  11 <br>","Aid name:  Sturgeon Bay Ship Canal South Pierhead Light <br> Structure:  White cylindrical tower with green band. <br> Characteristic:  Fl G 4s <br> Height:  32 <br> Range:  5 <br>","Aid name:  Sturgeon Bay Ship Canal Light 6 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  11 <br> Range:  4 <br>","Aid name:  Sturgeon Bay Ship Canal Light 7 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  31 <br> Range:  4 <br>","Aid name:  Sturgeon Bay Ship Canal Light 12 <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  21 <br> Range:  4 <br>","Aid name:  Sturgeon Bay Ship Canal Leading Light <br> Structure:  NB on 2nd span from west end of highway bridge. <br> Characteristic:  F G <br> Height:  25 <br> Range:  5 <br>","Aid name:  Sturgeon Bay Ship Channel Light 21 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  31 <br> Range:  7 <br>","Aid name:  Sturgeon Bay Ship Channel Light 27 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  29 <br> Range:  5 <br>","Aid name:  Sturgeon Bay Ship Channel Entrance Leading Light <br> Structure:  KRW on cylindrical tower. 36 <br> Characteristic:  F Y <br> Height:  36 <br> Range:  17 <br>","Aid name:  Cana Island Light <br> Structure:  On conical tower connected to dwelling. 83 <br> Characteristic:  F W <br> Height:  83 <br> Range:  17 <br>","Aid name:  Pilot Island Light <br> Structure:  Yellow square tower with red roofs attached to dwelling. 48 <br> Characteristic:  Fl (2)W 6s <br> Height:  48 <br> Range:  9 <br>","Aid name:  Detroit Harbor Entrance Light <br> Structure:  SG on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  25 <br> Range:  11 <br>","Aid name:  Detroit Harbor Channel Light 8 <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  32 <br> Range:  5 <br>","Aid name:  Detroit Harbor Channel Light 9 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  32 <br> Range:  4 <br>","Aid name:  Pottawatomie Light <br> Structure:  On square skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  159 <br> Range:  7 <br>","Aid name:  St. Martin Island Light <br> Structure:  On hexagonal tower. 84 <br> Characteristic:  Fl W 10s <br> Height:  84 <br> Range:  16 <br>","Aid name:  Summer Island Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 4s <br> Height:  38 <br> Range:  6 <br>","Aid name:  Manistique Light <br> Structure:  On tower. <br> Characteristic:  Iso R 6s <br> Height:  50 <br> Range:  9 <br>","Aid name:  Manistique West Breakwater Light 1 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  26 <br> Range:  4 <br>","Aid name:  Manistique West Pierhead Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  23 <br> Range:  4 <br>","Aid name:  Gull Island Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 6s <br> Height:  77 <br> Range:  9 <br>","Aid name:  Lansing Shoals Light <br> Structure:  Gray square tower on concrete crib. 69 <br> Characteristic:  Fl W 10s <br> Height:  69 <br> Range:  12 <br>","Aid name:  Naubinway Island Light <br> Structure:  White cylindrical tower. <br> Characteristic:  Fl W 4s <br> Height:  32 <br> Range:  6 <br>","Aid name:  Minneapolis Shoal Light <br> Structure:  On white square tower with red stripe. <br> Characteristic:  Fl W 5s <br> Height:  82 <br> Range:  15 <br>","Aid name:  Escanaba Light <br> Structure:  White square tower with green band. <br> Characteristic:  Iso W 6s <br> Height:  45 <br> Range:  11 <br>","Aid name:  Saunders Point Light <br> Structure:  SG on post. <br> Characteristic:  Iso G 6s <br> Height:  28 <br> Range:  6 <br>","Aid name:  Jackson Harbor Light <br> Structure:  TR on pile. <br> Characteristic:  Fl R 4s <br> Height:  20 <br> Range:  7 <br>","Aid name:  Boyer Bluff Light <br> Structure:  On skeleton tower. <br> Characteristic:  Fl W 6s <br> Height:  220 <br> Range:  7 <br>","Aid name:  Cedar River Pierhead Light <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  26 <br> Range:  7 <br>","Aid name:  Cedar River Light 2 <br> Structure:  TR on pole. <br> Characteristic:  Fl R 4s <br> Height:  20 <br> Range:  4 <br>","Aid name:  Horseshoe Island Light <br> Structure:  NB on post. <br> Characteristic:  Fl G 4s <br> Height:  33 <br> Range:  4 <br>","Aid name:  Eagle Bluff Light <br> Structure:  Yellow square tower with brown roof attached to dwelling <br> Characteristic:  Fl W 6s <br> Height:  75 <br> Range:  6 <br>","Aid name:  Chambers Island Light <br> Structure:  On skeleton tower. 60 <br> Characteristic:  Fl W 6s <br> Height:  97 <br> Range:  12 <br>","Aid name:  Marinette Pierhead Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 4s <br> Height:  25 <br> Range:  4 <br>","Aid name:  Menominee Pier Light 6 <br> Structure:  On red skeleton tower. 50 <br> Characteristic:  Fl R 6s <br> Height:  59 <br> Range:  9 <br>","Aid name:  Green Island Light <br> Structure:  NR on skeleton tower. <br> Characteristic:  Fl W 6s <br> Height:  80 <br> Range:  9 <br>","Aid name:  Peshtigo Reef Light <br> Structure:  On white column with red band. <br> Characteristic:  Fl W 6s <br> Height:  72 <br> Range:  9 <br>","Aid name:  Oconto Harbor South Pierhead Light 3 <br> Structure:  SG on post. <br> Characteristic:  Fl G 6s <br> Height:  20 <br> Range:  7 <br>","Aid name:  Pensaukee Harbor Light <br> Structure:  TR on post. <br> Characteristic:  Fl R 4s <br> Height:  16 <br> Range:  7 <br>","Aid name:  Green Bay Harbor Entrance Light <br> Structure:  White conical tower on cylindrical base. 72 <br> Characteristic:  Oc R 4s <br> Height:  72 <br> Range:  12 <br>","Aid name:  Green Bay Harbor Entrance Channel Light 14 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Q R <br> Height:  40 <br> Range:  6 <br>","Aid name:  Green Bay Harbor Entrance Channel Range Front Passing Light <br> Structure:  On same structure as Green Bay Harbor Entrance Channel Range Front Light. <br> Characteristic:  Fl Y 4s <br> Height:  45 <br> Range:  5 <br>","Aid name:  Green Bay Harbor Entrance Channel Range Rear Passing Light <br> Structure:  On same structure as Green Bay Harbor Entrance Channel Range Rear Light <br> Characteristic:  Fl Y 4s <br> Height:  20 <br> Range:  5 <br>","Aid name:  Green Bay Harbor Entrance Channel Light 18 <br> Structure:  White cylindrical tower with red band. <br> Characteristic:  Fl R 2.5s <br> Height:  35 <br> Range:  7 <br>","Aid name:  Green Bay Harbor Entrance Channel Inner Range Front Passing Light <br> Structure:  On same structure as Green Bay Harbor Entrance Channel Inner Range Front Light. <br> Characteristic:  Fl Y 4s <br> Height:  30 <br> Range:  5 <br>","Aid name:  Green Bay Harbor Entrance Channel Inner Range Rear Passing Light <br> Structure:  On same structure as Green Bay Harbor Entrance Channel Inner Range Rear Light. <br> Characteristic:  Fl Y 4s <br> Height:  50 <br> Range:  5 <br>","Aid name:  Green Bay Harbor Entrance Channel Light 25 <br> Structure:  SG on post. <br> Characteristic:  Fl G 2.5s <br> Height:  28 <br> Range:  7 <br>"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"setView":[[44.641,-86.83],8,[]],"limits":{"lat":[41.3984833333333,49.3716747222222],"lng":[-95.2963013888889,-76.0104775]}},"evals":[],"jsHooks":[]}</script>
+<p>Figure 3: Upper Lake Michigan</p>
+</div>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>The points plotted are from the USCG list and a large portion of the data set was omitted due to incomplete data. The residual show broad coverage across the Great Lakes with greater density in places where ports are located, narrow channels or prominent points of land. Only twenty of the light aids are attached to a dwelling.</p>
+<section id="acknowledgements" class="level2">
+<h2 data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>This blog post was made possible thanks to:</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-internationalassoc.lighthouseauthoritiesMaritimeBuoyageSystem2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[1]
+</div>
+<div class="csl-right-inline">
+International Assoc. Lighthouse Authorities and International Assoc. of Marine Aids to Navigation, “Maritime Buoyage System and Other Aids to Navigation.” 2021 [Online]. Available: <a href="https://www.irishlights.ie/media/11141/IALA-MBS.pdf" class="uri">https://www.irishlights.ie/media/11141/IALA-MBS.pdf</a>. [Accessed: 10-Mar-2020]
+</div>
+</div>
+<div id="ref-unitedstatescoastguardWeeklyLightLists2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[2]
+</div>
+<div class="csl-right-inline">
+United States Coast Guard, “Weekly Light Lists.” 2021 [Online]. Available: <a href="https://www.navcen.uscg.gov/?pageName=lightListWeeklyUpdates" class="uri">https://www.navcen.uscg.gov/?pageName=lightListWeeklyUpdates</a>. [Accessed: 09-Mar-2021]
+</div>
+</div>
+<div id="ref-R-leaflet" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[3]
+</div>
+<div class="csl-right-inline">
+J. Cheng, B. Karambelkar, and Y. Xie, <em>Leaflet: Create interactive web maps with the JavaScript leaflet library</em>. 2021 [Online]. Available: <a href="https://rstudio.github.io/leaflet/" class="uri">https://rstudio.github.io/leaflet/</a>
+</div>
+</div>
+<div id="ref-R-base" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[4]
+</div>
+<div class="csl-right-inline">
+R Core Team, <em>R: A language and environment for statistical computing</em>. Vienna, Austria: R Foundation for Statistical Computing, 2020 [Online]. Available: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>
+</div>
+</div>
+<div id="ref-R-blogdown" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[5]
+</div>
+<div class="csl-right-inline">
+Y. Xie, C. Dervieux, and A. Presmanes Hill, <em>Blogdown: Create blogs and websites with r markdown</em>. 2021 [Online]. Available: <a href="https://CRAN.R-project.org/package=blogdown" class="uri">https://CRAN.R-project.org/package=blogdown</a>
+</div>
+</div>
+</div>
+</section>
+<section id="disclaimer" class="level2">
+<h2 data-anchor-id="disclaimer">Disclaimer</h2>
+<p>The views, analysis and conclusions presented within this paper represent the author’s alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.</p>
+</section>
+<section id="reproducibility" class="level2">
+<h2 data-anchor-id="reproducibility">Reproducibility</h2>
+<pre><code>─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ setting  value                       
+ version  R version 3.6.3 (2020-02-29)
+ os       macOS Catalina 10.15.7      
+ system   x86_64, darwin15.6.0        
+ ui       X11                         
+ language (EN)                        
+ collate  en_US.UTF-8                 
+ ctype    en_US.UTF-8                 
+ tz       America/Chicago             
+ date     2021-03-07                  
+
+─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ package       * version date       lib source        
+ assertthat      0.2.1   2019-03-21 [1] CRAN (R 3.6.0)
+ BiocManager     1.30.10 2019-11-16 [1] CRAN (R 3.6.0)
+ BiocStyle     * 2.14.4  2020-01-09 [1] Bioconductor  
+ blogdown      * 1.2     2021-03-04 [1] CRAN (R 3.6.3)
+ bookdown        0.21    2020-10-13 [1] CRAN (R 3.6.3)
+ bslib           0.2.4   2021-01-25 [1] CRAN (R 3.6.2)
+ cachem          1.0.4   2021-02-13 [1] CRAN (R 3.6.2)
+ callr           3.5.1   2020-10-13 [1] CRAN (R 3.6.2)
+ cli             2.3.1   2021-02-23 [1] CRAN (R 3.6.3)
+ codetools       0.2-18  2020-11-04 [1] CRAN (R 3.6.2)
+ colorspace      2.0-0   2020-11-11 [1] CRAN (R 3.6.2)
+ crayon          1.4.1   2021-02-08 [1] CRAN (R 3.6.2)
+ DBI             1.1.1   2021-01-15 [1] CRAN (R 3.6.2)
+ desc            1.3.0   2021-03-05 [1] CRAN (R 3.6.3)
+ devtools      * 2.3.2   2020-09-18 [1] CRAN (R 3.6.2)
+ digest          0.6.27  2020-10-24 [1] CRAN (R 3.6.2)
+ dplyr           1.0.5   2021-03-05 [1] CRAN (R 3.6.3)
+ ellipsis        0.3.1   2020-05-15 [1] CRAN (R 3.6.2)
+ evaluate        0.14    2019-05-28 [1] CRAN (R 3.6.0)
+ fansi           0.4.2   2021-01-15 [1] CRAN (R 3.6.2)
+ farver          2.1.0   2021-02-28 [1] CRAN (R 3.6.3)
+ fastmap         1.1.0   2021-01-25 [1] CRAN (R 3.6.2)
+ fs              1.5.0   2020-07-31 [1] CRAN (R 3.6.2)
+ generics        0.1.0   2020-10-31 [1] CRAN (R 3.6.2)
+ ggplot2       * 3.3.3   2020-12-30 [1] CRAN (R 3.6.2)
+ ggthemes      * 4.2.4   2021-01-20 [1] CRAN (R 3.6.2)
+ glue            1.4.2   2020-08-27 [1] CRAN (R 3.6.2)
+ gtable          0.3.0   2019-03-25 [1] CRAN (R 3.6.0)
+ highr           0.8     2019-03-20 [1] CRAN (R 3.6.0)
+ htmltools       0.5.1.1 2021-01-22 [1] CRAN (R 3.6.2)
+ httr            1.4.2   2020-07-20 [1] CRAN (R 3.6.2)
+ jquerylib       0.1.3   2020-12-17 [1] CRAN (R 3.6.2)
+ jsonlite        1.7.2   2020-12-09 [1] CRAN (R 3.6.2)
+ knitcitations * 1.0.12  2021-01-10 [1] CRAN (R 3.6.2)
+ knitr           1.31    2021-01-27 [1] CRAN (R 3.6.2)
+ labeling        0.4.2   2020-10-20 [1] CRAN (R 3.6.2)
+ lifecycle       1.0.0   2021-02-15 [1] CRAN (R 3.6.2)
+ lubridate       1.7.10  2021-02-26 [1] CRAN (R 3.6.3)
+ magrittr        2.0.1   2020-11-17 [1] CRAN (R 3.6.2)
+ memoise         2.0.0   2021-01-26 [1] CRAN (R 3.6.2)
+ munsell         0.5.0   2018-06-12 [1] CRAN (R 3.6.0)
+ pillar          1.5.1   2021-03-05 [1] CRAN (R 3.6.3)
+ pkgbuild        1.2.0   2020-12-15 [1] CRAN (R 3.6.2)
+ pkgconfig       2.0.3   2019-09-22 [1] CRAN (R 3.6.0)
+ pkgload         1.2.0   2021-02-23 [1] CRAN (R 3.6.3)
+ plyr            1.8.6   2020-03-03 [1] CRAN (R 3.6.0)
+ prettyunits     1.1.1   2020-01-24 [1] CRAN (R 3.6.0)
+ processx        3.4.5   2020-11-30 [1] CRAN (R 3.6.2)
+ ps              1.6.0   2021-02-28 [1] CRAN (R 3.6.3)
+ purrr           0.3.4   2020-04-17 [1] CRAN (R 3.6.2)
+ R6              2.5.0   2020-10-28 [1] CRAN (R 3.6.2)
+ Rcpp            1.0.6   2021-01-15 [1] CRAN (R 3.6.2)
+ RefManageR      1.3.0   2020-11-13 [1] CRAN (R 3.6.2)
+ remotes         2.2.0   2020-07-21 [1] CRAN (R 3.6.2)
+ rlang           0.4.10  2020-12-30 [1] CRAN (R 3.6.2)
+ rmarkdown       2.7     2021-02-19 [1] CRAN (R 3.6.3)
+ rprojroot       2.0.2   2020-11-15 [1] CRAN (R 3.6.2)
+ sass            0.3.1   2021-01-24 [1] CRAN (R 3.6.2)
+ scales          1.1.1   2020-05-11 [1] CRAN (R 3.6.2)
+ sessioninfo     1.1.1   2018-11-05 [1] CRAN (R 3.6.0)
+ stringi         1.5.3   2020-09-09 [1] CRAN (R 3.6.2)
+ stringr         1.4.0   2019-02-10 [1] CRAN (R 3.6.0)
+ testthat        3.0.2   2021-02-14 [1] CRAN (R 3.6.2)
+ tibble          3.1.0   2021-02-25 [1] CRAN (R 3.6.3)
+ tidyselect      1.1.0   2020-05-11 [1] CRAN (R 3.6.2)
+ usethis       * 2.0.1   2021-02-10 [1] CRAN (R 3.6.2)
+ utf8            1.1.4   2018-05-24 [1] CRAN (R 3.6.0)
+ vctrs           0.3.6   2020-12-17 [1] CRAN (R 3.6.2)
+ withr           2.4.1   2021-01-26 [1] CRAN (R 3.6.2)
+ xfun            0.21    2021-02-10 [1] CRAN (R 3.6.2)
+ xml2            1.3.2   2020-04-23 [1] CRAN (R 3.6.2)
+ yaml            2.2.1   2020-02-01 [1] CRAN (R 3.6.0)
+
+[1] /Library/Frameworks/R.framework/Versions/3.6/Resources/library</code></pre>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/robwiederstein\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2021–2026 Rob Wiederstein · Built with Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
