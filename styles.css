@@ -31,3 +31,6 @@
 
 /* category tags: full-contrast text (muted grey failed WCAG AA) */
 .listing-category, .quarto-category { color: var(--bs-body-color) !important; opacity: 1 !important; }
+.built-with { white-space: nowrap; }
+.footer-heart { color: var(--bs-link-color); vertical-align: -0.15em; }
+@media (min-width: 576px) { .nav-footer-center { min-width: max-content; } }
