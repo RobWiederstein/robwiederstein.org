@@ -14,7 +14,7 @@ resources:
 - '*.svg'
 - '*.webp'
 engine: markdown
-draft: yes
+draft: true
 ---
 
 
