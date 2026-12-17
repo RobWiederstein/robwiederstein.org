@@ -1,0 +1,361 @@
+---
+title: 'Part 5: Good enough AI'
+author: Rob Wiederstein
+date: '2026-12-15'
+description: For everyday work, I no longer need the best AI models. This post looks
+  at who tracks AI progress, how fast models are improving, how much economists expect
+  AI to raise productivity, and why falling prices haven't cut spending.
+categories:
+- ai
+- llm
+- productivity
+- epoch-ai
+image: feature_500_800.jpg
+image-alt: 'Title card: An opinionated AI workflow, part 5 of 5: Good enough AI'
+aliases:
+- /2026/12/15/good-enough-ai/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+---
+
+![Part 5 of 5 in the series An opinionated AI workflow.](feature_500_800.jpg){fig-alt="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI"}
+
+
+## Introduction
+
+The previous posts showed how to set up a highly customizable AI chat or coding agent with open-source tools. They spent a lot of time on model selection, because cost differences are large: Claude Fable 5.2 scores 65 on the Artificial Analysis Intelligence Index at about \$27 a task, while GPT-6.2 Sol scores 57 at about \$1. This post asks a different question: when is AI good enough?
+
+For background, I run a home server with a couple dozen services, and I build analytical dashboards and models in Python and R. When I built the server in summer 2025 with help from frontier models, they often hallucinated and got basic configurations wrong. The local UPS Store got to know me from all the parts I returned. Eighteen months later, even mid-tier models are reliable partners for this work.
+
+I no longer need the best models. To see why, this post looks at who tracks AI performance, how fast it is improving, how much economists expect it to raise productivity, and what is happening to costs.
+
+## What history says
+
+Vaclav Smil is a professor emeritus at the University of Manitoba who studies energy, technology, and the history of innovation. In [Invention and Innovation: A Brief History of Hype and Failure (2023)](https://direct.mit.edu/books/book/5538/Invention-and-InnovationA-Brief-History-of-Hype) [[\[1\]](#ref-smil_invention_2023)]{.citation}, he asks why some inventions transform society while others disappoint or, worse, do lasting harm. Gordon Moore, a co-founder of Intel, predicted that the number of transistors on a chip would double roughly every two years. His prediction, known as "Moore's Law", became famous because it held for decades and became a target the chip industry worked to meet. Smil argues that most technologies improve at more modest rates. Gains in crop yields and power-plant efficiency compound too, but at a few percent a year, not at the pace of chipmaking.
+
+Innovation raises long-run productivity by letting people produce more in an hour of work, but the gains often take years as businesses adopt new tools and change how they work. Smil draws on a [study](https://www.aeaweb.org/doi/10.1257/aeri.20190499) by economist Bryan Kelly and his colleagues [[\[2\]](#ref-kelly_measuring_2021)]{.citation} that used U.S. patent records from 1840 to 2010 to find each industry's wave of breakthrough inventions. Most waves peaked long ago: transportation equipment, machinery, and construction before 1900, and electrical equipment and plastics before 1950.
+
+Only a few sectors, led by computers and electronics, have peaked since 1970. For Smil, the findings "refute any assertions about an ever-increasing rate of innovation" [[\[1, p. 168\]](#ref-smil_invention_2023)]{.citation}. Productivity tells a similar story of slow, steady gains: the Bureau of Labor Statistics [reports](https://www.bls.gov/news.release/archives/prod2_02062025.htm) that output per hour in the U.S. nonfarm business sector grew by an average of 2.1 percent a year from 1947 through 2024. Still, sustained growth of 2 percent is impressive and doubles output per hour in about 35 years.
+
+Smil brings the same skepticism to AI. Computers beat the world's best chess and Go players years ago, he notes, yet in January 2022 IBM announced it was selling Watson and leaving health care rather than replacing radiologists. "Apparently, doctors still matter!" he writes (p. 154). He concludes that the quest for AI is "an enormously complex, multifaceted process whose progress must be measured across decades and generations" (p. 159). Its impressive results on relatively easy tasks, he argues, sit beside a much larger realm of intelligence that machines still can't reach.
+
+Erik Brynjolfsson is more optimistic. He directs the [Stanford Digital Economy Lab](https://digitaleconomy.stanford.edu/research-area/economics-of-transformative-ai/) and has spent decades measuring how technology affects productivity. In a [study](https://doi.org/10.1093/qje/qjae044) of more than 5,000 customer-support agents at one company, he and his colleagues [[\[3\]](#ref-brynjolfsson_generative_2025)]{.citation} found that workers using an AI assistant resolved 15 percent more issues per hour on average. That is a real workplace gain, though not yet evidence of an economy-wide boom.
+
+## Who is tracking AI progress?
+
+Benchmark scores come from the labs that build the models, and they have reason to report their best results. Three independent groups give a steadier view. Each one measures something different. Artificial Analysis, used in the earlier posts, is the place to compare today's models on score, price, and speed. The groups below look at the longer trend.
+
+[Epoch AI](https://epoch.ai/) is a research institute that studies where AI is heading and forecasts its economic and social effects. It keeps public databases of notable AI models, including how much computing power and data each one took to train. It also runs its own benchmarks and tests models on real work. Its charts appear later in this post.
+
+[METR](https://github.com/METR/eval-analysis-public) measures how long a task an AI agent can complete on its own. It times how long skilled people take to do a set of tasks, then finds the length of task an agent can finish about half the time. That length has doubled about every seven months. The measure is useful because it turns a benchmark score into something easier to picture: an hour of work, a day of work, a week of work.
+
+The [Stanford Digital Economy Lab](https://digitaleconomy.stanford.edu/research-area/economics-of-transformative-ai/), led by Erik Brynjolfsson, looks at the economy rather than the models. Its work on transformative AI studies how advanced AI affects jobs, skills, wages, and how firms operate. It asks whether better models lead to measurable gains in productivity.
+
+Together, they answer three questions: how fast the models are improving (Epoch AI), what the models can actually do (METR), and whether any of it shows up in the economy (Stanford).
+
+## How fast is AI improving?
+
+Opinions differ on how fast AI is improving. Here are two views: Epoch AI's and Paul Kedrosky's.
+
+### Epoch AI
+
+Epoch AI's [trends page](https://epoch.ai/trends), updated November 5, 2026, covers training compute, training costs, chip performance, context windows, and consumer hardware. Here, I'll focus on capabilities.
+
+Epoch AI has argued that progress is speeding up. One of its charts, titled "AI capabilities progress has sped up," shows the best models gaining 8.3 points a year on its index before 2024 and 15.5 points a year after. The index, shown on the vertical axis, combines results from many benchmarks into one score, scaled so that Claude 3.5 Sonnet scores 130 and GPT-5 scores 150. Its trends page makes the same case with two slope lines. One is fit to the best models without reasoning, which gained about 6 points a year. The other starts when reasoning models arrived in late 2024 and climbs about 14 points a year.
+
+::: {.figure style="text-align: center"}
+[]{#fig:fig-1 style="display:block;"} ![Epoch AI chart of the Epoch Capabilities Index from 2023 to 2027, showing the best non-reasoning models gaining about 6 points a year and the best reasoning models gaining about 14 points a year since late 2024, with other releases scattered below](epoch_eci_frontier_trend.png){width="100%"}
+
+Figure 1: Source: Epoch AI, [trends](https://epoch.ai/trends), CC BY.
+:::
+
+### Kedrosky
+
+Paul Kedrosky, an investor and analyst, disagrees. He argues that the jump comes from picking only the top models and choosing where to split the line. When he uses all of Epoch's data and controls for who built each model, he finds no statistically significant break in the trend (p = 0.615). "There is no evidence that model progress recently re-accelerated," he writes. "The data are consistent with a continuing linear trend" [[\[4\]](#ref-kedrosky_ai_2026)]{.citation}.
+
+The full set of models shows no upward curve. The top scores climb at a steady rate.
+
+::: {.figure style="text-align: center"}
+[]{#fig:fig-2 style="display:block;"} ![Epoch AI chart of the Epoch Capabilities Index for 253 models released from early 2023 to late 2026, showing top scores rising steadily from about 120 to about 172 while the spread between the strongest and weakest models narrows](epoch_eci_over_time.png){width="100%"}
+
+Figure 2: Source: Epoch AI, [Epoch Capabilities Index](https://epoch.ai/eci), CC BY.
+:::
+
+### Revisiting Epoch's data
+
+I downloaded Epoch's [model scores](https://epoch.ai/data/eci_scores.csv) and fit straight lines to the frontier: each model that set a new record when it was released, starting with GPT-4 Turbo in January 2024. I left out the original GPT-4, which has an outsized pull on the earlier slope (see below).
+
+  Frontier models      Period                   Models   Points a year   R²
+  -------------------- ------------------------ -------- --------------- ------
+  GPT-4 Turbo onward   Jan. 2024 to Nov. 2026   25       16.8            0.99
+  Before o1            Jan. 2024 to Jun. 2024   5        12.6            0.91
+  From o1 on           Sep. 2024 to Nov. 2026   20       16.4            0.99
+
+*R² measures how closely the points follow the line, from 0 (not at all) to 1 (exactly). The "Before o1" row covers only five models over five months, so treat it as rough. Data: Epoch AI, CC BY, downloaded December 14, 2026.*
+
+My slope since o1 is a little steeper than Epoch's because I count only record-setting models and use newer data.
+
+::: {.figure style="text-align: center"}
+[]{#fig:fig-3 style="display:block;"} ![Chart of the Epoch Capabilities Index from 2023 to 2027 with GPT-4 excluded from the non-reasoning fit. The best non-reasoning models gain about 11 points a year and the best reasoning models about 14 points a year. A dotted line shows Epoch\'s original non-reasoning fit with GPT-4, at about 6 points a year](epoch_eci_frontier_gpt4_dropped.png){width="100%"}
+
+Figure 3: Source: Author's refit of Epoch AI's [ECI frontier trend](https://epoch.ai/trends) data, CC BY.
+:::
+
+Without GPT-4, non-reasoning models gained about 11 points a year, not 6. (Regression diagnostics flag GPT-4 as highly influential, with a Cook's distance of 8.1 against a common cutoff of 1; a Theil-Sen fit, which limits any one point's influence, gives 10.9 with GPT-4 included.)
+
+### So which is it?
+
+Mostly steady. Epoch's case for a speedup leans heavily on one model, GPT-4. Without it, the best models without reasoning gained about 11 points a year, and the best reasoning models about 14. That's a modest step up, not a new era. Since reasoning models arrived, the record scores have followed an almost perfectly straight line.
+
+The more striking pattern is how the models are bunching together. In 2023, scores ranged from about 50 to about 120. By late 2026, nearly every model falls between about 140 and 172. Kedrosky finds that the spread among all models fell from 14.6 to 5.9 points. And because the top models gain about the same number of points each year, each year's gain is a smaller share of where they started. He concludes that AI capabilities "continue to improve, albeit more slowly than ever."
+
+That fits the idea behind this post. The frontier keeps moving, but the models just behind it are catching up. For everyday work, a cheaper model is closer to the best than it has ever been.
+
+## Productivity gains
+
+Estimates of how AI will affect the economy vary widely and are disputed. Here are estimates from sources I consider credible.
+
+- **Acemoglu, "[The Simple Macroeconomics of AI](https://www.nber.org/papers/w32487)"** (*Economic Policy*, vol. 40, issue 121, 2025) [[\[5\]](#ref-acemoglu_simple_2025)]{.citation}
+  - The low-end benchmark; builds up from task-level evidence.
+  - Estimates at most a 0.66% rise in total factor productivity (TFP) over 10 years, and possibly under 0.53%, because AI will have a harder time with tasks that lack clear, measurable outcomes.
+- **Aghion & Bunel, "[AI and Growth: Where Do We Stand?](https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf)"** (2024) [[\[6\]](#ref-aghion_ai_2024)]{.citation}
+  - The more optimistic response to Acemoglu.
+  - Comparing AI with past technological revolutions, they estimate it will add 0.8 to 1.3 percentage points a year to aggregate productivity growth over the next decade.
+  - Using Acemoglu's own method with their own reading of the evidence, their median estimate is 0.68 percentage points a year of additional TFP growth.
+- **Filippucci, Gal, Laengle & Schief, "[Macroeconomic Productivity Gains from Artificial Intelligence in G7 Economies](https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html)"** (OECD Artificial Intelligence Paper No. 41, 2025) [[\[7\]](#ref-filippucci_macroeconomic_2025)]{.citation}
+  - In G7 countries that are highly exposed to AI and adopting it widely (e.g., U.S., U.K.), they estimate it will add 0.4 to 1.3 percentage points a year to labor productivity growth.
+  - A [companion review](https://csls.ca/ipm-archive/ipm-issue-48/opportunities-and-risks-of-artificial-intelligence-for-productivity/) [[\[8\]](#ref-filippucci_opportunities_2025)]{.citation} in *International Productivity Monitor* (No. 48, 2025) puts the likely U.S. boost to annual TFP growth at about 0.3 to 0.7 points, and expects gains in other G7 economies to be as much as 50% smaller.
+- **Penn Wharton Budget Model, "[The Projected Impact of Generative AI on Future Productivity Growth](https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth)"** (2025) [[\[9\]](#ref-pwbm_projected_2025)]{.citation}
+  - Projects the boost will be largest in the early 2030s, peaking at about 0.2 percentage points in 2032.
+  - Cumulative effect: TFP and GDP levels about 1.5% higher by 2035 and 3.7% higher by 2075.
+
+## Falling prices
+
+The price of a given level of AI keeps falling. Luke Emberson and David Roodman at Epoch AI find that the cost to reach a fixed level of performance has fallen about 47 percent a quarter since 2023, averaged over five benchmarks [[\[10\]](#ref-emberson_plunging_2026)]{.citation}. That's about 13 times cheaper each year.
+
+Note the phrase "a given level." Last year's capability gets cheap fast. The frontier does not. The newest frontier models still cost far more per task: Claude Fable 5.2 runs about \$27 a task, compared with about \$1 for GPT-6.2 Sol.
+
+### So why is everyone spending more?
+
+In 1865, the economist William Stanley Jevons noticed something odd in *The Coal Question*. As steam engines became more efficient, Britain burned more coal, not less. Cheaper power found new uses, and the new uses outweighed the savings. This is known as the Jevons paradox: when efficiency lowers the cost of using something, total use can rise.
+
+AI follows the same pattern. The price per token falls, but the number of tokens used grows faster. Reasoning models work through a problem in thousands of tokens before they answer. Agents run in long loops, calling a model again and again. A task that once took one prompt can now take dozens or hundreds of calls. So spending keeps climbing: Epoch AI estimates that OpenAI's revenue has grown about 3.2 times a year since 2024, and that the cost to train frontier models has grown about 3.5 times a year since 2020.
+
+The same thing happens on a small scale. Once a good-enough model is cheap, it's easy to use it more: longer agent sessions, more automation, more questions you wouldn't have bothered to ask. The bill may not fall much, but it buys far more. For most users, falling prices change how much AI they use more than what they pay.
+
+Jevons has a limit. It holds only while demand keeps growing as prices fall. At some point, there are only so many summaries to write and so much code to review, and cheaper tokens stop adding use. That point is another way of describing good enough.
+
+## Conclusion
+
+History urges patience. Smil reminds us that most technologies improve by a few percent a year and pay off slowly, while Brynjolfsson's customer-support study shows real gains where AI is put to work. Independent trackers such as Epoch AI, METR, and the Stanford Digital Economy Lab give a steadier view than the labs' own benchmark scores.
+
+Their data shows AI improving at a steady pace, not an accelerating one, with the models just behind the frontier closing the gap. Economists expect those gains to reach the wider economy, but modestly: their estimates range from less than a tenth of a percentage point to about 1.3 points of added productivity growth a year. Meanwhile, the price of a given level of AI is falling about 13-fold a year, and, as Jevons would predict, people are using far more of it.
+
+For my own work, that adds up to a simple answer. Open-weight and low-cost models are already good enough. What I'd welcome next isn't a smarter model but a faster, more efficient one: answers that come back sooner, use less energy, and cost less. In the 18 months since I built my server, the improvements have been stunning. The next gains may matter less to me, and that's the point: good enough has arrived.
+
+## Resources
+
+- [METR time horizon analysis](https://github.com/METR/eval-analysis-public): Code and data behind METR's measure of how long a task AI agents can complete. Its README reports that this length has doubled about every seven months.
+- [Epoch AI](https://epoch.ai/): A research institute that studies where AI is heading and forecasts its economic and social effects.
+- [Epoch AI trends](https://epoch.ai/trends): Epoch AI's summary of trends in AI capabilities, compute, costs, and hardware.
+- [Epoch Capabilities Index](https://epoch.ai/eci): Epoch AI's index combining many benchmarks into one score, with downloadable model scores.
+- [The plunging price of thought](https://epoch.ai/publications/the-plunging-price-of-thought): Luke Emberson and David Roodman's 2026 estimate of how fast the cost of a given level of AI performance is falling [[\[10\]](#ref-emberson_plunging_2026)]{.citation}.
+- [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models): A leaderboard comparing current models on intelligence, price, and speed, used in the earlier posts.
+- [Stanford Digital Economy Lab: Economics of Transformative AI](https://digitaleconomy.stanford.edu/research-area/economics-of-transformative-ai/): Erik Brynjolfsson's research area on how advanced AI affects jobs, skills, wages, and firms.
+- [The Simple Macroeconomics of AI](https://www.nber.org/papers/w32487): Daron Acemoglu's low-end estimate of AI's effect on productivity [[\[5\]](#ref-acemoglu_simple_2025)]{.citation}.
+- [AI and Growth: Where Do We Stand?](https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf): Philippe Aghion and Simon Bunel's 2024 response to Acemoglu, with higher estimates [[\[6\]](#ref-aghion_ai_2024)]{.citation}.
+- [Macroeconomic Productivity Gains from Artificial Intelligence in G7 Economies](https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html): OECD estimates of AI's effect on labor productivity across the G7 [[\[7\]](#ref-filippucci_macroeconomic_2025)]{.citation}.
+- [Opportunities and Risks of Artificial Intelligence for Productivity](https://csls.ca/ipm-archive/ipm-issue-48/opportunities-and-risks-of-artificial-intelligence-for-productivity/): The OECD authors' review in *International Productivity Monitor*, No. 48 [[\[8\]](#ref-filippucci_opportunities_2025)]{.citation}.
+- [The Projected Impact of Generative AI on Future Productivity Growth](https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth): Penn Wharton Budget Model's 2025 projection [[\[9\]](#ref-pwbm_projected_2025)]{.citation}.
+- [Epoch AI notable models](https://epoch.ai/data/ai-models?view=graph&tab=notable): A database and graph of notable AI models over time.
+- [Will we run out of data?](https://epoch.ai/publications/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data): Epoch AI's 2024 projection of when training will use up the stock of public human-written text [[\[11\]](#ref-villalobos_will_2024)]{.citation}.
+- [The AI Re-Acceleration That Wasn't](https://paulkedrosky.com/the-ai-re-acceleration-that-wasnt/): Paul Kedrosky's September 2026 argument that Epoch AI's full capabilities data shows a steady, linear trend, not a recent speedup. Most of the post is for paid subscribers [[\[4\]](#ref-kedrosky_ai_2026)]{.citation}.
+
+## References
+
+:::::::::::::::::::::::::::::::::::: {#refs .references .csl-bib-body entry-spacing="0"}
+::::: {#ref-smil_invention_2023 .csl-entry}
+::: csl-left-margin
+\[1\]
+:::
+
+::: csl-right-inline
+V. Smil, *Invention and innovation: A brief history of hype and failure*. Cambridge, MA: The MIT Press, 2023 \[Online\]. Available: <https://direct.mit.edu/books/book/5538/Invention-and-InnovationA-Brief-History-of-Hype>
+:::
+:::::
+
+::::: {#ref-kelly_measuring_2021 .csl-entry}
+::: csl-left-margin
+\[2\]
+:::
+
+::: csl-right-inline
+B. Kelly, D. Papanikolaou, A. Seru, and M. Taddy, "Measuring technological innovation over the long run," *American Economic Review: Insights*, vol. 3, no. 3, pp. 303--320, 2021, doi: [10.1257/aeri.20190499](https://doi.org/10.1257/aeri.20190499). \[Online\]. Available: <https://www.aeaweb.org/doi/10.1257/aeri.20190499>
+:::
+:::::
+
+::::: {#ref-brynjolfsson_generative_2025 .csl-entry}
+::: csl-left-margin
+\[3\]
+:::
+
+::: csl-right-inline
+E. Brynjolfsson, D. Li, and L. Raymond, "Generative AI at work," *The Quarterly Journal of Economics*, vol. 140, no. 2, pp. 889--942, 2025, doi: [10.1093/qje/qjae044](https://doi.org/10.1093/qje/qjae044). \[Online\]. Available: <https://doi.org/10.1093/qje/qjae044>
+:::
+:::::
+
+::::: {#ref-kedrosky_ai_2026 .csl-entry}
+::: csl-left-margin
+\[4\]
+:::
+
+::: csl-right-inline
+P. Kedrosky, "The AI re-acceleration that wasn't," 02-Sept-2026. \[Online\]. Available: <https://paulkedrosky.com/the-ai-re-acceleration-that-wasnt/>. \[Accessed: 15-Dec-2026\]
+:::
+:::::
+
+::::: {#ref-acemoglu_simple_2025 .csl-entry}
+::: csl-left-margin
+\[5\]
+:::
+
+::: csl-right-inline
+D. Acemoglu, "The simple macroeconomics of AI," *Economic Policy*, vol. 40, no. 121, pp. 13--58, 2025, doi: [10.1093/epolic/eiae042](https://doi.org/10.1093/epolic/eiae042). \[Online\]. Available: <https://www.nber.org/papers/w32487>
+:::
+:::::
+
+::::: {#ref-aghion_ai_2024 .csl-entry}
+::: csl-left-margin
+\[6\]
+:::
+
+::: csl-right-inline
+P. Aghion and S. Bunel, "AI and growth: Where do we stand?" Federal Reserve Bank of San Francisco, Note, June 2024 \[Online\]. Available: <https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf>
+:::
+:::::
+
+::::: {#ref-filippucci_macroeconomic_2025 .csl-entry}
+::: csl-left-margin
+\[7\]
+:::
+
+::: csl-right-inline
+F. Filippucci, P. Gal, K. Laengle, and M. Schief, "Macroeconomic productivity gains from artificial intelligence in G7 economies," OECD Publishing, Paris, OECD Artificial Intelligence Papers 41, June 2025 \[Online\]. Available: <https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html>
+:::
+:::::
+
+::::: {#ref-filippucci_opportunities_2025 .csl-entry}
+::: csl-left-margin
+\[8\]
+:::
+
+::: csl-right-inline
+F. Filippucci, P. Gal, K. Laengle, M. Schief, and F. Unsal, "Opportunities and risks of artificial intelligence for productivity," *International Productivity Monitor*, no. 48, pp. 1--26, 2025 \[Online\]. Available: <https://csls.ca/ipm-archive/ipm-issue-48/opportunities-and-risks-of-artificial-intelligence-for-productivity/>
+:::
+:::::
+
+::::: {#ref-pwbm_projected_2025 .csl-entry}
+::: csl-left-margin
+\[9\]
+:::
+
+::: csl-right-inline
+Penn Wharton Budget Model, "The projected impact of generative AI on future productivity growth," 08-Sept-2025. \[Online\]. Available: <https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth>. \[Accessed: 15-Dec-2026\]
+:::
+:::::
+
+::::: {#ref-emberson_plunging_2026 .csl-entry}
+::: csl-left-margin
+\[10\]
+:::
+
+::: csl-right-inline
+L. Emberson and D. Roodman, "The plunging price of thought," 22-Sept-2026. \[Online\]. Available: <https://epoch.ai/publications/the-plunging-price-of-thought>. \[Accessed: 15-Dec-2026\]
+:::
+:::::
+
+::::: {#ref-villalobos_will_2024 .csl-entry}
+::: csl-left-margin
+\[11\]
+:::
+
+::: csl-right-inline
+P. Villalobos, A. Ho, J. Sevilla, T. Besiroglu, L. Heim, and M. Hobbhahn, "Will we run out of data? Limits of LLM scaling based on human-generated data," *arXiv preprint arXiv:2211.04325*, 2024 \[Online\]. Available: <https://arxiv.org/abs/2211.04325>
+:::
+:::::
+::::::::::::::::::::::::::::::::::::
+
+## Reproducibility
+
+    ## ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+    ##  setting  value
+    ##  version  R version 4.4.3 (2025-02-28)
+    ##  os       Ubuntu 24.04.3 LTS
+    ##  system   x86_64, linux-gnu
+    ##  ui       X11
+    ##  language (EN)
+    ##  collate  en_US.UTF-8
+    ##  ctype    en_US.UTF-8
+    ##  tz       America/New_York
+    ##  date     2026-12-15
+    ##  pandoc   3.8.2.1 @ /usr/bin/ (via rmarkdown)
+    ##  quarto   1.5.57 @ /usr/local/bin/quarto
+    ## 
+    ## ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+    ##  package     * version date (UTC) lib source
+    ##  blogdown      1.25    2026-12-03 [1] RSPM (R 4.4.0)
+    ##  bookdown      0.48    2026-08-28 [1] RSPM (R 4.4.0)
+    ##  bslib         0.9.0   2025-01-30 [2] RSPM (R 4.4.0)
+    ##  cachem        1.1.0   2024-05-16 [2] RSPM (R 4.4.0)
+    ##  cli           3.6.6   2026-04-09 [1] RSPM (R 4.4.0)
+    ##  devtools      2.4.5   2022-10-11 [2] RSPM (R 4.4.0)
+    ##  digest        0.6.37  2024-08-19 [2] RSPM (R 4.4.0)
+    ##  ellipsis      0.3.2   2021-04-29 [2] RSPM (R 4.4.0)
+    ##  evaluate      1.0.5   2025-08-27 [1] RSPM
+    ##  fastmap       1.2.0   2024-05-15 [2] RSPM (R 4.4.0)
+    ##  fs            2.1.0   2026-04-18 [1] RSPM
+    ##  glue          1.8.1   2026-04-17 [1] RSPM
+    ##  htmltools     0.5.8.1 2024-04-04 [2] RSPM (R 4.4.0)
+    ##  htmlwidgets   1.6.4   2023-12-06 [2] RSPM (R 4.4.0)
+    ##  httpuv        1.6.15  2024-03-26 [2] RSPM (R 4.4.0)
+    ##  jquerylib     0.1.4   2021-04-26 [2] RSPM (R 4.4.0)
+    ##  jsonlite      2.0.0   2025-03-27 [1] RSPM
+    ##  knitr         1.50    2025-03-16 [2] RSPM (R 4.4.0)
+    ##  later         1.4.2   2025-04-08 [2] RSPM (R 4.4.0)
+    ##  lifecycle     1.0.5   2026-01-08 [1] RSPM
+    ##  magrittr      2.0.5   2026-04-04 [1] RSPM
+    ##  memoise       2.0.1   2021-11-26 [2] RSPM (R 4.4.0)
+    ##  mime          0.13    2025-03-17 [2] RSPM (R 4.4.0)
+    ##  miniUI        0.1.1.1 2018-05-18 [2] RSPM (R 4.4.0)
+    ##  pkgbuild      1.4.8   2025-05-26 [1] RSPM
+    ##  pkgload       1.5.3   2026-06-15 [1] RSPM
+    ##  profvis       0.4.0   2024-09-20 [2] RSPM (R 4.4.0)
+    ##  promises      1.3.2   2024-11-28 [2] RSPM (R 4.4.0)
+    ##  purrr         1.0.4   2025-02-05 [2] RSPM (R 4.4.0)
+    ##  R6            2.6.1   2025-02-15 [1] RSPM
+    ##  Rcpp          1.0.14  2025-01-12 [2] RSPM (R 4.4.0)
+    ##  remotes       2.5.0   2024-03-17 [2] RSPM (R 4.4.0)
+    ##  rlang         1.3.0   2026-07-05 [1] RSPM (R 4.4.0)
+    ##  rmarkdown     2.29    2024-11-04 [2] RSPM (R 4.4.0)
+    ##  rstudioapi    0.17.1  2024-10-22 [2] RSPM (R 4.4.0)
+    ##  sass          0.4.9   2024-03-15 [2] RSPM (R 4.4.0)
+    ##  sessioninfo   1.2.3   2025-02-05 [2] RSPM (R 4.4.0)
+    ##  shiny         1.10.0  2024-12-14 [2] RSPM (R 4.4.0)
+    ##  urlchecker    1.0.1   2021-11-30 [2] RSPM (R 4.4.0)
+    ##  usethis       3.2.2   2026-09-10 [1] RSPM (R 4.4.0)
+    ##  vctrs         0.7.3   2026-04-11 [1] RSPM
+    ##  xfun          0.61    2026-09-16 [1] RSPM (R 4.4.0)
+    ##  xtable        1.8-4   2019-04-21 [2] RSPM (R 4.4.0)
+    ##  yaml          2.3.10  2024-07-26 [2] RSPM (R 4.4.0)
+    ## 
+    ##  [1] /home/rstudio/R/x86_64-pc-linux-gnu-library/4.4
+    ##  [2] /usr/local/lib/R/site-library
+    ##  [3] /usr/local/lib/R/library
+    ## 
+    ## ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────

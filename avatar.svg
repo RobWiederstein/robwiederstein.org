@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Rob Wiederstein avatar">
+  <rect width="400" height="400" fill="#e9ecef"/>
+  <!-- shirt -->
+  <path d="M60 400 C70 330 120 300 200 295 C280 300 330 330 340 400 Z" fill="#a9c8e8"/>
+  <!-- neck -->
+  <path d="M168 255 L168 305 C185 318 215 318 232 305 L232 255 Z" fill="#e7b896"/>
+  <!-- collar -->
+  <path d="M160 285 L200 318 L178 345 L148 300 Z" fill="#c4dbf2"/>
+  <path d="M240 285 L200 318 L222 345 L252 300 Z" fill="#c4dbf2"/>
+  <circle cx="200" cy="350" r="4" fill="#ffffff"/>
+  <circle cx="200" cy="378" r="4" fill="#ffffff"/>
+  <!-- ears -->
+  <ellipse cx="123" cy="185" rx="16" ry="24" fill="#e2ad8a"/>
+  <ellipse cx="277" cy="185" rx="16" ry="24" fill="#e2ad8a"/>
+  <!-- face -->
+  <path d="M125 150 C125 95 160 75 200 75 C240 75 275 95 275 150 L275 195 C275 245 240 278 200 278 C160 278 125 245 125 195 Z" fill="#f0c4a2"/>
+  <!-- hair -->
+  <path d="M120 168 C112 118 128 84 150 72 L158 62 L170 70 L182 56 L194 66 L208 54 L220 66 L234 58 L242 72 L256 66 L262 82 C284 98 290 130 280 168 C274 145 268 128 258 118 C248 124 236 116 226 122 C214 112 202 122 190 114 C178 122 166 114 154 122 C142 118 132 132 120 168 Z" fill="#dcdcd8"/>
+  <path d="M170 82 L178 92 M198 76 L204 88 M226 80 L230 92" stroke="#c4c4c0" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyebrows -->
+  <path d="M152 160 Q168 152 184 158" stroke="#b9a58f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M216 158 Q232 152 248 160" stroke="#b9a58f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="168" cy="180" rx="7" ry="8" fill="#3b4a52"/>
+  <ellipse cx="232" cy="180" rx="7" ry="8" fill="#3b4a52"/>
+  <circle cx="170" cy="177" r="2" fill="#ffffff"/>
+  <circle cx="234" cy="177" r="2" fill="#ffffff"/>
+  <!-- nose -->
+  <path d="M194 214 Q200 220 206 214" stroke="#d39a78" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- cheeks -->
+  <circle cx="155" cy="215" r="12" fill="#eaa98c" opacity=".5"/>
+  <circle cx="245" cy="215" r="12" fill="#eaa98c" opacity=".5"/>
+  <!-- smile -->
+  <path d="M170 232 Q200 262 230 232 Q200 245 170 232 Z" fill="#ffffff" stroke="#a5584a" stroke-width="4" stroke-linejoin="round"/>
+</svg>

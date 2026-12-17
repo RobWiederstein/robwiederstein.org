@@ -1,0 +1,210 @@
+---
+title: US Immigration Policies in the Trump Administration
+author: Rob Wiederstein
+date: '2021-04-01'
+description: This post presents a timeline of US immigration policy from the Immigration
+  Policy Tracking Project and Professor Lucas Guttentag.
+categories:
+- R
+- immigration
+- rvest
+image: feature.jpg
+image-alt: immigration sign
+aliases:
+- /2021/04/01/us-immigration-policies-in-the-trump-administration/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+---
+
+```{=html}
+<script src="index_files/header-attrs/header-attrs.js"></script>
+```
+
+![Photo by Nick Youngson CC BY-SA 3.0 pix4free.org.  Image cropped and rescaled from original.](feature.jpg){fig-alt="immigration sign"}
+
+
+# Overview
+
+The post uses the data from the [Immigration Policy Tracking Project](https://immpolicytracking.org/home/), a project of Professor Lucas Guttentag, with the assistance of Stanford and Yale law students. The post explores the volume and type of changes in immigration policies of the U.S. during President Trump's administration. It is informally known as the "Trump-tracker."
+
+# Background
+
+Beginning in January of 2017, Professor Guttentag began compiling the different changes in administration policy with regards to immigration.[[\[1\]](#ref-guttentagImmigrationPolicyTracking2021){role="doc-biblioref"}]{.citation} On April 1, 2021, the data was scraped from the website and there were 1064 changes during President Trump's tenure.
+
+# Data and model
+
+The data for the project was scraped from the website using `rvest`. [[\[2\]](#ref-R-rvest){role="doc-biblioref"}]{.citation}
+
+# Results
+
+## Plot Policy Changes by Type
+
+![](index_files/figure-html/plot-imm-actions-1.svg){width="100%" style="display: block; margin: auto;"}
+
+## Plot Google Search Volume
+
+The google search volume was downloaded for the term 'immigration' over a five year period. The highest value over the time period is assigned a value of 100.The google trend data is reported on a weekly basis. A simple 4 interval moving average was superimposed to eliminate volatility using the `tidyquant` package. [[\[3\]](#ref-R-tidyquant){role="doc-biblioref"}]{.citation}
+
+Google trends found the highest value to have occurred in January, 2017, just after President Trump took office. It should be noted that other reasons for the surge in "immigration" searches, other than changes in U.S. policy and President Trump, might account for the interest on the internet.
+
+![](index_files/figure-html/plot-google-searches-1.svg){width="100%" style="display: block; margin: auto;"}
+
+The first surge in immigration search was in January, 2017 and may have been as a result of three sweeping executive orders President Trump issued. The first executive order became known as the ["muslim ban"](https://www.cnn.com/2017/01/28/politics/donald-trump-executive-order-immigration-reaction/index.html) by its critics and created confustion as to who could be admitted to the U.S. The second order required the building of the Mexican border wall. And finally, the third order expanded efforts to cut illegal immigration. See story [here.](https://www.nytimes.com/2017/01/25/us/politics/refugees-immigrants-wall-trump.html)
+
+# Conclusion
+
+The Trump administration made a consistent effort after the first couple of months in office to change existing immigration policies. The policy initiatives seemed to spike at and around the November, 2020, election for the presidency. Without a longer timeline, it is difficult to say how the Trump administration differed from previous adminisrations at least in terms of the volume and types of changes. Public interest in immigration appeared to have waned in the end of Trump's term when measured by internet searches. Of course, the pandemic was the preeminent story for most of 2020 and may have subsumed the public's attention.
+
+# Acknowledgements
+
+The author wishes to acknowledge and thank the following people and organizations:
+
+- Roman Cheplyaka for the [tip](https://ro-che.info/articles/2017-02-22-group_by_month_r) to group the time series data using `lubridate::floor_date` function; and
+
+- the [Immigration Policy Tracking Project](https://immpolicytracking.org/home/).
+
+# References
+
+:::::::::::::::::: {#refs .references .csl-bib-body}
+::::: {#ref-guttentagImmigrationPolicyTracking2021 .csl-entry}
+::: csl-left-margin
+\[1\]
+:::
+
+::: csl-right-inline
+L. Guttentag, "Immigration Policy Tracking Project." 2021 \[Online\]. Available: <https://immpolicytracking.org/home/>. \[Accessed: 02-Apr-2021\]
+:::
+:::::
+
+::::: {#ref-R-rvest .csl-entry}
+::: csl-left-margin
+\[2\]
+:::
+
+::: csl-right-inline
+H. Wickham, *Rvest: Easily harvest (scrape) web pages*. 2020 \[Online\]. Available: <https://CRAN.R-project.org/package=rvest>
+:::
+:::::
+
+::::: {#ref-R-tidyquant .csl-entry}
+::: csl-left-margin
+\[3\]
+:::
+
+::: csl-right-inline
+M. Dancho and D. Vaughan, *Tidyquant: Tidy quantitative financial analysis*. 2021 \[Online\]. Available: <https://github.com/business-science/tidyquant>
+:::
+:::::
+
+::::: {#ref-R-base .csl-entry}
+::: csl-left-margin
+\[4\]
+:::
+
+::: csl-right-inline
+R Core Team, *R: A language and environment for statistical computing*. Vienna, Austria: R Foundation for Statistical Computing, 2020 \[Online\]. Available: <https://www.R-project.org/>
+:::
+:::::
+
+::::: {#ref-R-blogdown .csl-entry}
+::: csl-left-margin
+\[5\]
+:::
+
+::: csl-right-inline
+Y. Xie, C. Dervieux, and A. Presmanes Hill, *Blogdown: Create blogs and websites with r markdown*. 2021 \[Online\]. Available: <https://CRAN.R-project.org/package=blogdown>
+:::
+:::::
+::::::::::::::::::
+
+# Disclaimer
+
+The views, analysis and conclusions presented within this paper represent the author's alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.
+
+# Reproducibility
+
+    ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+     setting  value                       
+     version  R version 3.6.3 (2020-02-29)
+     os       macOS Catalina 10.15.7      
+     system   x86_64, darwin15.6.0        
+     ui       X11                         
+     language (EN)                        
+     collate  en_US.UTF-8                 
+     ctype    en_US.UTF-8                 
+     tz       America/Chicago             
+     date     2021-04-01                  
+
+    ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+     package     * version date       lib source        
+     assertthat    0.2.1   2019-03-21 [1] CRAN (R 3.6.0)
+     blogdown    * 1.2     2021-03-04 [1] CRAN (R 3.6.3)
+     bookdown      0.21    2020-10-13 [1] CRAN (R 3.6.3)
+     bslib         0.2.4   2021-01-25 [1] CRAN (R 3.6.2)
+     cachem        1.0.4   2021-02-13 [1] CRAN (R 3.6.2)
+     callr         3.5.1   2020-10-13 [1] CRAN (R 3.6.2)
+     cli           2.3.1   2021-02-23 [1] CRAN (R 3.6.3)
+     codetools     0.2-18  2020-11-04 [1] CRAN (R 3.6.2)
+     colorspace    2.0-0   2020-11-11 [1] CRAN (R 3.6.2)
+     crayon        1.4.1   2021-02-08 [1] CRAN (R 3.6.2)
+     DBI           1.1.1   2021-01-15 [1] CRAN (R 3.6.2)
+     desc          1.3.0   2021-03-05 [1] CRAN (R 3.6.3)
+     devtools    * 2.3.2   2020-09-18 [1] CRAN (R 3.6.2)
+     digest        0.6.27  2020-10-24 [1] CRAN (R 3.6.2)
+     dplyr         1.0.5   2021-03-05 [1] CRAN (R 3.6.3)
+     ellipsis      0.3.1   2020-05-15 [1] CRAN (R 3.6.2)
+     evaluate      0.14    2019-05-28 [1] CRAN (R 3.6.0)
+     fansi         0.4.2   2021-01-15 [1] CRAN (R 3.6.2)
+     farver        2.1.0   2021-02-28 [1] CRAN (R 3.6.3)
+     fastmap       1.1.0   2021-01-25 [1] CRAN (R 3.6.2)
+     fs            1.5.0   2020-07-31 [1] CRAN (R 3.6.2)
+     generics      0.1.0   2020-10-31 [1] CRAN (R 3.6.2)
+     ggplot2     * 3.3.3   2020-12-30 [1] CRAN (R 3.6.2)
+     ggthemes    * 4.2.4   2021-01-20 [1] CRAN (R 3.6.2)
+     glue          1.4.2   2020-08-27 [1] CRAN (R 3.6.2)
+     gtable        0.3.0   2019-03-25 [1] CRAN (R 3.6.0)
+     highr         0.8     2019-03-20 [1] CRAN (R 3.6.0)
+     htmltools     0.5.1.1 2021-01-22 [1] CRAN (R 3.6.2)
+     jquerylib     0.1.3   2020-12-17 [1] CRAN (R 3.6.2)
+     jsonlite      1.7.2   2020-12-09 [1] CRAN (R 3.6.2)
+     knitr         1.31    2021-01-27 [1] CRAN (R 3.6.2)
+     labeling      0.4.2   2020-10-20 [1] CRAN (R 3.6.2)
+     lifecycle     1.0.0   2021-02-15 [1] CRAN (R 3.6.2)
+     magrittr      2.0.1   2020-11-17 [1] CRAN (R 3.6.2)
+     memoise       2.0.0   2021-01-26 [1] CRAN (R 3.6.2)
+     munsell       0.5.0   2018-06-12 [1] CRAN (R 3.6.0)
+     pillar        1.5.1   2021-03-05 [1] CRAN (R 3.6.3)
+     pkgbuild      1.2.0   2020-12-15 [1] CRAN (R 3.6.2)
+     pkgconfig     2.0.3   2019-09-22 [1] CRAN (R 3.6.0)
+     pkgload       1.2.0   2021-02-23 [1] CRAN (R 3.6.3)
+     prettyunits   1.1.1   2020-01-24 [1] CRAN (R 3.6.0)
+     processx      3.4.5   2020-11-30 [1] CRAN (R 3.6.2)
+     ps            1.6.0   2021-02-28 [1] CRAN (R 3.6.3)
+     purrr         0.3.4   2020-04-17 [1] CRAN (R 3.6.2)
+     R6            2.5.0   2020-10-28 [1] CRAN (R 3.6.2)
+     remotes       2.2.0   2020-07-21 [1] CRAN (R 3.6.2)
+     rlang         0.4.10  2020-12-30 [1] CRAN (R 3.6.2)
+     rmarkdown     2.7     2021-02-19 [1] CRAN (R 3.6.3)
+     rprojroot     2.0.2   2020-11-15 [1] CRAN (R 3.6.2)
+     sass          0.3.1   2021-01-24 [1] CRAN (R 3.6.2)
+     scales        1.1.1   2020-05-11 [1] CRAN (R 3.6.2)
+     sessioninfo   1.1.1   2018-11-05 [1] CRAN (R 3.6.0)
+     stringi       1.5.3   2020-09-09 [1] CRAN (R 3.6.2)
+     stringr       1.4.0   2019-02-10 [1] CRAN (R 3.6.0)
+     testthat      3.0.2   2021-02-14 [1] CRAN (R 3.6.2)
+     tibble        3.1.0   2021-02-25 [1] CRAN (R 3.6.3)
+     tidyselect    1.1.0   2020-05-11 [1] CRAN (R 3.6.2)
+     usethis     * 2.0.1   2021-02-10 [1] CRAN (R 3.6.2)
+     utf8          1.1.4   2018-05-24 [1] CRAN (R 3.6.0)
+     vctrs         0.3.6   2020-12-17 [1] CRAN (R 3.6.2)
+     withr         2.4.1   2021-01-26 [1] CRAN (R 3.6.2)
+     xfun          0.21    2021-02-10 [1] CRAN (R 3.6.2)
+     yaml          2.2.1   2020-02-01 [1] CRAN (R 3.6.0)
+
+    [1] /Library/Frameworks/R.framework/Versions/3.6/Resources/library

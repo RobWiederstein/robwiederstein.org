@@ -1,0 +1,33 @@
+project:
+  type: website
+
+website:
+  title: "Rob Wiederstein"
+  description: "A blog about coding, data and public policy"
+  site-url: https://robwiederstein.org
+  favicon: favicon.ico
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    logo: logo.png
+    right:
+      - text: Posts
+        href: posts.qmd
+      - about.qmd
+      - icon: github
+        href: https://github.com/RobWiederstein
+  page-footer:
+    center: "© 2021–2026 Rob Wiederstein · Built with Quarto"
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme-light.scss]
+      dark: [cosmo, theme-dark.scss]
+    css: styles.css
+    toc: true
+    toc-location: right
+    toc-title: Contents
+    code-copy: true
+    highlight-style: github

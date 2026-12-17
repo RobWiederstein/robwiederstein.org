@@ -1,0 +1,207 @@
+---
+title: U.S. Life Expectancy
+author: Rob Wiederstein
+date: '2025-01-22'
+description: A review of U.S. life expectancy by county.
+categories:
+- R
+aliases:
+- /2025/01/22/u-s-life-expectancy/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+draft: yes
+---
+
+
+# R image
+
+# Overview
+
+(Describe the problem.)
+
+# Background
+
+"For a number of years, the United States has ranked last in life expectancy among high-income countries." [[\[1\]](#ref-montez_us_2020)]{.citation}
+
+"The fall of the United States to the bottom in international rankings began in the 1980s, first with slower gains in longevity than other countries and then with absolute declines in recent years." [[\[1\]](#ref-montez_us_2020)]{.citation}
+
+Beginning in 2010, life expectancy in the U.S. stagnated while continuing to rise in other advanced economies. [[\[2\]](#ref-harris_high_2021)]{.citation}
+
+Life expectancy in the U.S. declined from 2014 to 2017, the longest sustained decline since the influenza epidemic in 1918-1919. [[\[2\]](#ref-harris_high_2021)]{.citation}
+
+U.S. life expectancy "varies dramatically depending on where one lives, the economic conditions in that location, and one's racial and ethnic identity." [[\[3\]](#ref-dwyer-lindgren_ten_2024)]{.citation}
+
+When examining the time period 2000 through 2021, "\[l\]arge disparities in life expectancy" across groups "were apparent . . . but grew more substantial over time, particularly during the first 2 years of the COVID-19 pandemic." [[\[3\]](#ref-dwyer-lindgren_ten_2024)]{.citation}
+
+Life expectancy for American Indians and Alaska Natives in the West declined over the study period and accelerated during the COVID-19 pandemic. [[\[3\]](#ref-dwyer-lindgren_ten_2024)]{.citation}
+
+Dwyer, et. al. divided the U.S. into ten different Americas based on location, race and ethnic identity, metropolitan status, income, and Black-White residential segregation. They found that the gap in life expectancy between the high and low performing counties was 20.4 years in 2021. [[\[3\]](#ref-dwyer-lindgren_ten_2024)]{.citation}
+
+"The role of socioeconomic disparities is also well documented, with substantial gradients in US life expectancy by income and education, as is the role of systemic racism, which drives large racial and ethnic disparities in life expectancy." [[\[3\]](#ref-dwyer-lindgren_ten_2024)]{.citation}
+
+Montez and others have explored the impact of state-level policies on their citizens' life expectancies. [[\[1\]](#ref-montez_us_2020)]{.citation} States were assigned a score along a liberal-conservative continuum based on the adoption of 18 policies. States that implemented more conservative policies had lower life expectancies. [[\[1\]](#ref-montez_us_2020)]{.citation}
+
+A National Academies of Science 2021 report identified three drivers of mortality in the working age adults 25 to 64 as (1) drug overdoes and alcohol-induced deaths, (2) suicide, and (3) cardiometabolic diseases (e.g. ischemic heart disease). [[\[2\]](#ref-harris_high_2021)]{.citation}
+
+Stating that the U.S. was "losing far too many lives, far too early", the NAS report described the decline of U.S. life expectancy as a crisis that "threatens the future of the nation's families, workforce, economy and national security." [[\[2\]](#ref-harris_high_2021)]{.citation}
+
+# Data and model
+
+(What data did you use, where did you get it?)
+
+# Results
+
+# Conclusion
+
+# Acknowledgements
+
+This blog post was made possible thanks to:
+
+# References
+
+:::::::::::::::::: {#refs .references .csl-bib-body entry-spacing="0"}
+::::: {#ref-montez_us_2020 .csl-entry}
+::: csl-left-margin
+\[1\]
+:::
+
+::: csl-right-inline
+J. K. Montez *et al.*, "US State Policies, Politics, and Life Expectancy," *The Milbank Quarterly*, vol. 98, no. 3, pp. 668--699, 2020, doi: [10.1111/1468-0009.12469](https://doi.org/10.1111/1468-0009.12469). \[Online\]. Available: <https://onlinelibrary.wiley.com/doi/abs/10.1111/1468-0009.12469>. \[Accessed: 02-Jan-2025\]
+:::
+:::::
+
+::::: {#ref-harris_high_2021 .csl-entry}
+::: csl-left-margin
+\[2\]
+:::
+
+::: csl-right-inline
+K. M. Harris, M. K. Majmundar, and T. Becker, Eds., *High and Rising Mortality Rates Among Working-Age Adults*. Washington, D.C.: National Academies Press, 2021 \[Online\]. Available: <https://www.nap.edu/catalog/25976>. \[Accessed: 04-Jan-2025\]
+:::
+:::::
+
+::::: {#ref-dwyer-lindgren_ten_2024 .csl-entry}
+::: csl-left-margin
+\[3\]
+:::
+
+::: csl-right-inline
+L. Dwyer-Lindgren *et al.*, "Ten Americas: A systematic analysis of life expectancy disparities in the USA," *The Lancet*, vol. 404, no. 10469, pp. 2299--2313, Dec. 2024, doi: [10.1016/S0140-6736(24)01495-8](https://doi.org/10.1016/S0140-6736(24)01495-8). \[Online\]. Available: <https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)01495-8/fulltext>. \[Accessed: 16-Jan-2025\]
+:::
+:::::
+
+::::: {#ref-R-base .csl-entry}
+::: csl-left-margin
+\[4\]
+:::
+
+::: csl-right-inline
+R Core Team, *R: A language and environment for statistical computing*. Vienna, Austria: R Foundation for Statistical Computing, 2024 \[Online\]. Available: <https://www.R-project.org/>
+:::
+:::::
+
+::::: {#ref-R-blogdown .csl-entry}
+::: csl-left-margin
+\[5\]
+:::
+
+::: csl-right-inline
+Y. Xie, C. Dervieux, and A. Presmanes Hill, *Blogdown: Create blogs and websites with r markdown*. 2024 \[Online\]. Available: <https://github.com/rstudio/blogdown>
+:::
+:::::
+::::::::::::::::::
+
+# Disclaimer
+
+The views, analysis and conclusions presented within this paper represent the author's alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.
+
+# Reproducibility
+
+    ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+     setting  value
+     version  R version 4.4.0 (2024-04-24)
+     os       macOS 15.2
+     system   aarch64, darwin20
+     ui       X11
+     language (EN)
+     collate  en_US.UTF-8
+     ctype    en_US.UTF-8
+     tz       America/New_York
+     date     2025-01-22
+     pandoc   3.2 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64/ (via rmarkdown)
+
+    ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+     package     * version  date (UTC) lib source
+     blogdown    * 1.19     2024-02-01 [1] CRAN (R 4.4.0)
+     bookdown      0.41     2024-10-16 [1] CRAN (R 4.4.1)
+     bslib         0.8.0    2024-07-29 [1] CRAN (R 4.4.0)
+     cachem        1.1.0    2024-05-16 [1] CRAN (R 4.4.0)
+     cli           3.6.3    2024-06-21 [1] CRAN (R 4.4.0)
+     codetools     0.2-20   2024-03-31 [2] CRAN (R 4.4.0)
+     colorspace    2.1-1    2024-07-26 [1] CRAN (R 4.4.0)
+     devtools    * 2.4.5    2022-10-11 [1] CRAN (R 4.4.0)
+     digest        0.6.37   2024-08-19 [1] CRAN (R 4.4.1)
+     dplyr         1.1.4    2023-11-17 [1] CRAN (R 4.4.0)
+     ellipsis      0.3.2    2021-04-29 [1] CRAN (R 4.4.0)
+     evaluate      1.0.1    2024-10-10 [1] CRAN (R 4.4.1)
+     fansi         1.0.6    2023-12-08 [1] CRAN (R 4.4.0)
+     fastmap       1.2.0    2024-05-15 [1] CRAN (R 4.4.0)
+     fs            1.6.5    2024-10-30 [1] CRAN (R 4.4.1)
+     generics      0.1.3    2022-07-05 [1] CRAN (R 4.4.0)
+     ggplot2     * 3.5.1    2024-04-23 [1] CRAN (R 4.4.0)
+     ggthemes    * 5.1.0    2024-02-10 [1] CRAN (R 4.4.0)
+     glue          1.8.0    2024-09-30 [1] CRAN (R 4.4.1)
+     gtable        0.3.6    2024-10-25 [1] CRAN (R 4.4.1)
+     htmltools     0.5.8.1  2024-04-04 [1] CRAN (R 4.4.0)
+     htmlwidgets   1.6.4    2023-12-06 [1] CRAN (R 4.4.0)
+     httpuv        1.6.15   2024-03-26 [1] CRAN (R 4.4.0)
+     jquerylib     0.1.4    2021-04-26 [1] CRAN (R 4.4.0)
+     jsonlite      1.8.9    2024-09-20 [1] CRAN (R 4.4.1)
+     knitr         1.49     2024-11-08 [1] CRAN (R 4.4.1)
+     later         1.4.1    2024-11-27 [1] CRAN (R 4.4.1)
+     lifecycle     1.0.4    2023-11-07 [1] CRAN (R 4.4.0)
+     magrittr      2.0.3    2022-03-30 [1] CRAN (R 4.4.0)
+     memoise       2.0.1    2021-11-26 [1] CRAN (R 4.4.0)
+     mime          0.12     2021-09-28 [1] CRAN (R 4.4.0)
+     miniUI        0.1.1.1  2018-05-18 [1] CRAN (R 4.4.0)
+     munsell       0.5.1    2024-04-01 [1] CRAN (R 4.4.0)
+     pillar        1.9.0    2023-03-22 [1] CRAN (R 4.4.0)
+     pkgbuild      1.4.5    2024-10-28 [1] CRAN (R 4.4.1)
+     pkgconfig     2.0.3    2019-09-22 [1] CRAN (R 4.4.0)
+     pkgload       1.4.0    2024-06-28 [1] CRAN (R 4.4.0)
+     profvis       0.4.0    2024-09-20 [1] CRAN (R 4.4.1)
+     promises      1.3.2    2024-11-28 [1] CRAN (R 4.4.1)
+     purrr         1.0.2    2023-08-10 [1] CRAN (R 4.4.0)
+     R6            2.5.1    2021-08-19 [1] CRAN (R 4.4.0)
+     Rcpp          1.0.13-1 2024-11-02 [1] CRAN (R 4.4.1)
+     remotes       2.5.0    2024-03-17 [1] CRAN (R 4.4.0)
+     rlang         1.1.4    2024-06-04 [1] CRAN (R 4.4.0)
+     rmarkdown     2.29     2024-11-04 [1] CRAN (R 4.4.1)
+     rstudioapi    0.17.1   2024-10-22 [1] CRAN (R 4.4.1)
+     sass          0.4.9    2024-03-15 [1] CRAN (R 4.4.0)
+     scales        1.3.0    2023-11-28 [1] CRAN (R 4.4.0)
+     sessioninfo   1.2.2    2021-12-06 [1] CRAN (R 4.4.0)
+     shiny         1.9.1    2024-08-01 [1] CRAN (R 4.4.0)
+     stringi       1.8.4    2024-05-06 [1] CRAN (R 4.4.0)
+     stringr       1.5.1    2023-11-14 [1] CRAN (R 4.4.0)
+     tibble        3.2.1    2023-03-20 [1] CRAN (R 4.4.0)
+     tidyselect    1.2.1    2024-03-11 [1] CRAN (R 4.4.0)
+     urlchecker    1.0.1    2021-11-30 [1] CRAN (R 4.4.0)
+     usethis     * 3.1.0    2024-11-26 [1] CRAN (R 4.4.1)
+     utf8          1.2.4    2023-10-22 [1] CRAN (R 4.4.0)
+     vctrs         0.6.5    2023-12-01 [1] CRAN (R 4.4.0)
+     withr         3.0.2    2024-10-28 [1] CRAN (R 4.4.1)
+     xfun          0.49     2024-10-31 [1] CRAN (R 4.4.1)
+     xtable        1.8-4    2019-04-21 [1] CRAN (R 4.4.0)
+     yaml          2.3.10   2024-07-26 [1] CRAN (R 4.4.0)
+
+     [1] /Users/rkw/Library/R/arm64/4.4/library
+     [2] /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library
+
+    ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────

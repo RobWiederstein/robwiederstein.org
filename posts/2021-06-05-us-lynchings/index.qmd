@@ -1,0 +1,273 @@
+---
+title: US Lynchings
+author: Rob Wiederstein
+date: '2021-06-05'
+description: 4134 people were killed outside of the judicial process in the United
+  States between 1882 and 1936.  Most of the victims were black males living in former
+  slave states of the deep South and were killed by lynching. However, lynchings were
+  not unique to the South and occurred in other places as well.
+categories:
+- R
+image: feature.jpg
+image-alt: Senator Ellender celebrates the blocking of the anti-lynching bill in 1938
+aliases:
+- /2021/06/05/us-lynchings/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+---
+
+```{=html}
+<script src="index_files/header-attrs/header-attrs.js"></script>
+<script src="index_files/htmlwidgets/htmlwidgets.js"></script>
+<script src="index_files/pymjs/pym.v1.js"></script>
+<script src="index_files/widgetframe-binding/widgetframe.js"></script>
+```
+
+![Louisiana Senator Allen J. Ellender celebrates the defeat of the Anti-lynching bill in 1938.  Photo courtesy of PICRYL. No anti-lynching bill has passed both houses as of March, 2021.](feature.jpg){fig-alt="Senator Ellender celebrates the blocking of the anti-lynching bill in 1938"}
+
+
+# Overview
+
+4134 people were killed outside of the judicial process in the United States between 1882 and 1936. Most of the victims were black males living in former slave states of the deep South and were killed by lynching. However, lynchings were not unique to the South and occurred in other places as well.
+
+:::: {.figure style="text-align: center"}
+[]{#fig:leaflet-map-lynchings}
+
+::: {#htmlwidget-1 .widgetframe .html-widget style="width:100%;height:400px;"}
+:::
+
+<script type="application/json" data-for="htmlwidget-1">{"x":{"url":"index_files/figure-html//widgets/widget_leaflet-map-lynchings.html","options":{"xdomain":"*","allowfullscreen":false,"lazyload":false}},"evals":[],"jsHooks":[]}</script>
+
+Figure 1: After geocoding, 3984 lynchings remained. Locations were plotted to the center of the declared county.
+::::
+
+# Background
+
+The original lynching data was collected starting in the 1880s and ending through the 1910s by the Chicago Tribune, Tuskegee University, and the NAACP. Two sociologists, Stewart Tolnay and E.M. Beck, combined the original data sources into a single dataset. It was the basis for their book, "A festival of violence: an analysis of Southern lynchings, 1882-1930," published in 1995.
+
+They document the extrajudicial killings of 2800+ victims in ten Southern states, most of them black and most of them men. The original ten states were Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina and South Carolina. Their findings include that "lynching responded to fluctuations in the price of cotton, decreasing in frequency when prices rose and increasing when they fell."[[\[1\]](#ref-tolnayFestivalViolenceAnalysis1995){role="doc-biblioref"}]{.citation} The authors' data can be found at [Project HAL: Historical American Lynching Data Collection Project](http://people.uncw.edu/hinese/HAL/HAL%20Web%20Page.htm). For purposes of this post, the original dataset will be referred to as the "Tolnay dataset."
+
+In 2019, sociologists Charles Seguin and David Rigby extended the original data by expanding the search for lynchings to the 38 states outside of the South. In their article, "National Crimes: A New National Data Set of Lynchings in the United States, 1883 to 1941," Seguin and Rigby discovered an additional 1,328 victims.[[\[2\]](#ref-seguinNationalCrimesNew2019){role="doc-biblioref"}]{.citation} The Seguin "data include every lynching victim \[verified in local newspapers\] . . . from 1883 to 1941 in the 38 contiguous U.S. states not included in the original Tolnay-Beck data." [[\[2\]](#ref-seguinNationalCrimesNew2019){role="doc-biblioref"}]{.citation} For purposes of this post, this expanded dataset will be referred to as the "Seguin dataset."
+
+Both Tolnay and Seguin used the same definition for lynching as "(1) an extrajudicial killing, (2) motivated or justified by reference to "justice" or tradition, and (3) committed by three or more people.\"
+
+"When combined with the new Tolnay-Beck data, we record 4,467 total victims of lynching from 1883 to 1941. Of these victims, 4,027 were men, 99 were women, and 341 were unknown gender (although likely male); 3,265 were black, 1,082 were white,671 were Mexican or of Mexican descent, 38 were American Indian, 10 were Chinese, and 1 was Japanese."[[\[2\]](#ref-seguinNationalCrimesNew2019){role="doc-biblioref"}]{.citation}
+
+# Data and model
+
+The Tolnay dataset was downloaded from [Project HAL](http://people.uncw.edu/hinese/HAL/HAL%20Web%20Page.htm) as an excel spreadsheet. The Seguin dataset was downloaded from [OSF](https://osf.io/kr8yc/). The two sets were combined.
+
+# Results
+
+## Lynchings by Dataset
+
+![](index_files/figure-html/plot-by-dataset-1.svg){width="100%" style="display: block; margin: auto;"}
+
+## Total Lynchings
+
+![](index_files/figure-html/plot-total-lynchings-1.svg){width="100%" style="display: block; margin: auto;"}
+
+## Lynchings by State
+
+::: {.figure style="text-align: center"}
+[]{#fig:plot-lynchings-by-state} ![Facet panels are in descending order by the total number of lynchings.](index_files/figure-html/plot-lynchings-by-state-1.svg){width="100%"}
+
+Figure 2: Facet panels are in descending order by the total number of lynchings.
+:::
+
+## Lynching by Gender & Race
+
+![](index_files/figure-html/treemap-demographics-1.svg){width="576" style="display: block; margin: auto;"}
+
+# Conclusion
+
+Lynching remains a historic tragedy borne, primarily but not exclusively, by black men in the South where slavery was formerly practiced. Since 1900, the Chicago Tribune, The Tuskegee Institute and the NAACP documented these tragedies. But for their early efforts, the breadth of the horror might have never been discovered. Academics like Tolnay and Beck substantiated the early reports and it was further extended by Seguin and Rigby. The Sequin dataset showed other states like Texas, Missouri and Oklahoma were the sites of many lynchings.
+
+Several legislative efforts to federally criminalize lynchings have been made and failed. The most recent effort occurred on February 26, 2020. The Emmett Till Antilynching Act passed the House of Representatives, by a vote of 410--4. Emmit Till was a 14-year-old who was lynched in Mississippi in 1955. Senator Rand Paul of Kentucky has held the bill from passage by unanimous consent in the Senate. Kentucky was home to 192 lynchings between 1891 and 1921.
+
+# Acknowledgements
+
+This blog post was made possible thanks to:
+
+- [NAACP](NAACPhttps://naacp.org)
+
+- [Tuskegee University (formerly "The Tuskegee Institute")](https://www.tuskegee.edu/)
+
+- [The Chicago Tribune](https://www.chicagotribune.com/)
+
+- [Professor Stewart Tolnay](https://soc.washington.edu/people/stewart-tolnay)
+
+- [Professor E.M. Beck](https://www.sociology.uga.edu/directory/people/e-m-beck)
+
+- [Professor Charles Seguin](http://www.charlieseguin.com/)
+
+- [Doctoral Candidate David Rigby](https://rigby.netlify.app)
+
+# References
+
+:::::::::::::::::: {#refs .references .csl-bib-body}
+::::: {#ref-tolnayFestivalViolenceAnalysis1995 .csl-entry}
+::: csl-left-margin
+\[1\]
+:::
+
+::: csl-right-inline
+S. E. Tolnay and E. M. Beck, *A festival of violence: An analysis of Southern lynchings, 1882-1930*. Urbana: University of Illinois Press, 1995.
+:::
+:::::
+
+::::: {#ref-seguinNationalCrimesNew2019 .csl-entry}
+::: csl-left-margin
+\[2\]
+:::
+
+::: csl-right-inline
+C. Seguin and D. Rigby, "National Crimes: A New National Data Set of Lynchings in the United States, 1883 to 1941," *Socius*, vol. 5, p. 2378023119841780, Jan. 2019, doi: [10.1177/2378023119841780](https://doi.org/10.1177/2378023119841780). \[Online\]. Available: <https://doi.org/10.1177/2378023119841780>. \[Accessed: 05-Jun-2021\]
+:::
+:::::
+
+::::: {#ref-R-base .csl-entry}
+::: csl-left-margin
+\[3\]
+:::
+
+::: csl-right-inline
+R Core Team, *R: A language and environment for statistical computing*. Vienna, Austria: R Foundation for Statistical Computing, 2020 \[Online\]. Available: <https://www.R-project.org/>
+:::
+:::::
+
+::::: {#ref-R-blogdown .csl-entry}
+::: csl-left-margin
+\[4\]
+:::
+
+::: csl-right-inline
+Y. Xie, C. Dervieux, and A. Presmanes Hill, *Blogdown: Create blogs and websites with r markdown*. 2021 \[Online\]. Available: <https://CRAN.R-project.org/package=blogdown>
+:::
+:::::
+
+::::: {#ref-R-tidyverse .csl-entry}
+::: csl-left-margin
+\[5\]
+:::
+
+::: csl-right-inline
+H. Wickham, *Tidyverse: Easily install and load the tidyverse*. 2019 \[Online\]. Available: <https://CRAN.R-project.org/package=tidyverse>
+:::
+:::::
+::::::::::::::::::
+
+# Disclaimer
+
+The views, analysis and conclusions presented within this paper represent the author's alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.
+
+# Reproducibility
+
+    ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+     setting  value                       
+     version  R version 3.6.3 (2020-02-29)
+     os       macOS Catalina 10.15.7      
+     system   x86_64, darwin15.6.0        
+     ui       X11                         
+     language (EN)                        
+     collate  en_US.UTF-8                 
+     ctype    en_US.UTF-8                 
+     tz       America/Chicago             
+     date     2021-06-05                  
+
+    ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+     package     * version    date       lib source                             
+     assertthat    0.2.1      2019-03-21 [1] CRAN (R 3.6.0)                     
+     backports     1.2.1      2020-12-09 [1] CRAN (R 3.6.2)                     
+     blogdown    * 1.3        2021-04-14 [1] CRAN (R 3.6.2)                     
+     bookdown      0.21       2020-10-13 [1] CRAN (R 3.6.3)                     
+     broom         0.7.6      2021-04-05 [1] CRAN (R 3.6.2)                     
+     bslib         0.2.4      2021-01-25 [1] CRAN (R 3.6.2)                     
+     cachem        1.0.4      2021-02-13 [1] CRAN (R 3.6.2)                     
+     callr         3.5.1      2020-10-13 [1] CRAN (R 3.6.2)                     
+     cellranger    1.1.0      2016-07-27 [1] CRAN (R 3.6.0)                     
+     cli           2.5.0      2021-04-26 [1] CRAN (R 3.6.2)                     
+     clisymbols    1.2.0      2017-05-21 [1] CRAN (R 3.6.0)                     
+     codetools     0.2-18     2020-11-04 [1] CRAN (R 3.6.2)                     
+     colorspace    2.0-1      2021-05-04 [1] CRAN (R 3.6.2)                     
+     crayon        1.4.1      2021-02-08 [1] CRAN (R 3.6.2)                     
+     DBI           1.1.1      2021-01-15 [1] CRAN (R 3.6.2)                     
+     dbplyr        2.1.0      2021-02-03 [1] CRAN (R 3.6.2)                     
+     desc          1.3.0      2021-03-05 [1] CRAN (R 3.6.3)                     
+     devtools    * 2.3.2      2020-09-18 [1] CRAN (R 3.6.2)                     
+     digest        0.6.27     2020-10-24 [1] CRAN (R 3.6.2)                     
+     dplyr       * 1.0.5      2021-03-05 [1] CRAN (R 3.6.3)                     
+     ellipsis      0.3.2      2021-04-29 [1] CRAN (R 3.6.2)                     
+     evaluate      0.14       2019-05-28 [1] CRAN (R 3.6.0)                     
+     fansi         0.4.2      2021-01-15 [1] CRAN (R 3.6.2)                     
+     farver        2.1.0      2021-02-28 [1] CRAN (R 3.6.3)                     
+     fastmap       1.1.0      2021-01-25 [1] CRAN (R 3.6.2)                     
+     forcats     * 0.5.1      2021-01-27 [1] CRAN (R 3.6.2)                     
+     fs            1.5.0      2020-07-31 [1] CRAN (R 3.6.2)                     
+     generics      0.1.0      2020-10-31 [1] CRAN (R 3.6.2)                     
+     ggplot2     * 3.3.3      2020-12-30 [1] CRAN (R 3.6.2)                     
+     ggthemes    * 4.2.4      2021-01-20 [1] CRAN (R 3.6.2)                     
+     glue          1.4.2      2020-08-27 [1] CRAN (R 3.6.2)                     
+     gtable        0.3.0      2019-03-25 [1] CRAN (R 3.6.0)                     
+     haven         2.3.1      2020-06-01 [1] CRAN (R 3.6.2)                     
+     highr         0.8        2019-03-20 [1] CRAN (R 3.6.0)                     
+     hms           1.0.0      2021-01-13 [1] CRAN (R 3.6.2)                     
+     htmltools     0.5.1.1    2021-01-22 [1] CRAN (R 3.6.2)                     
+     httr          1.4.2      2020-07-20 [1] CRAN (R 3.6.2)                     
+     jquerylib     0.1.3      2020-12-17 [1] CRAN (R 3.6.2)                     
+     jsonlite      1.7.2      2020-12-09 [1] CRAN (R 3.6.2)                     
+     knitr         1.32       2021-04-14 [1] CRAN (R 3.6.2)                     
+     labeling      0.4.2      2020-10-20 [1] CRAN (R 3.6.2)                     
+     lifecycle     1.0.0      2021-02-15 [1] CRAN (R 3.6.2)                     
+     lubridate     1.7.10     2021-02-26 [1] CRAN (R 3.6.3)                     
+     magrittr    * 2.0.1      2020-11-17 [1] CRAN (R 3.6.2)                     
+     memoise       2.0.0      2021-01-26 [1] CRAN (R 3.6.2)                     
+     modelr        0.1.8      2020-05-19 [1] CRAN (R 3.6.2)                     
+     munsell       0.5.0      2018-06-12 [1] CRAN (R 3.6.0)                     
+     mypkg       * 0.0.0.9000 2021-06-03 [1] local                              
+     pillar        1.6.0      2021-04-13 [1] CRAN (R 3.6.2)                     
+     pkgbuild      1.2.0      2020-12-15 [1] CRAN (R 3.6.2)                     
+     pkgconfig     2.0.3      2019-09-22 [1] CRAN (R 3.6.0)                     
+     pkgload       1.2.0      2021-02-23 [1] CRAN (R 3.6.3)                     
+     prettyunits   1.1.1      2020-01-24 [1] CRAN (R 3.6.0)                     
+     processx      3.4.5      2020-11-30 [1] CRAN (R 3.6.2)                     
+     prompt      * 1.0.0      2020-03-25 [1] Github (gaborcsardi/prompt@b332c42)
+     ps            1.6.0      2021-02-28 [1] CRAN (R 3.6.3)                     
+     purrr       * 0.3.4      2020-04-17 [1] CRAN (R 3.6.2)                     
+     R6            2.5.0      2020-10-28 [1] CRAN (R 3.6.2)                     
+     Rcpp          1.0.6      2021-01-15 [1] CRAN (R 3.6.2)                     
+     readr       * 1.4.0      2020-10-05 [1] CRAN (R 3.6.2)                     
+     readxl        1.3.1      2019-03-13 [1] CRAN (R 3.6.0)                     
+     remotes       2.3.0      2021-04-01 [1] CRAN (R 3.6.2)                     
+     reprex        1.0.0      2021-01-27 [1] CRAN (R 3.6.2)                     
+     rlang         0.4.11     2021-04-30 [1] CRAN (R 3.6.2)                     
+     rmarkdown     2.7        2021-02-19 [1] CRAN (R 3.6.3)                     
+     roxygen2    * 7.1.1      2020-06-27 [1] CRAN (R 3.6.2)                     
+     rprojroot     2.0.2      2020-11-15 [1] CRAN (R 3.6.2)                     
+     rstudioapi    0.13       2020-11-12 [1] CRAN (R 3.6.2)                     
+     rvest         0.3.6      2020-07-25 [1] CRAN (R 3.6.2)                     
+     sass          0.3.1      2021-01-24 [1] CRAN (R 3.6.2)                     
+     scales        1.1.1      2020-05-11 [1] CRAN (R 3.6.2)                     
+     sessioninfo   1.1.1      2018-11-05 [1] CRAN (R 3.6.0)                     
+     stringi       1.5.3      2020-09-09 [1] CRAN (R 3.6.2)                     
+     stringr     * 1.4.0      2019-02-10 [1] CRAN (R 3.6.0)                     
+     testthat      3.0.2      2021-02-14 [1] CRAN (R 3.6.2)                     
+     tibble      * 3.1.1      2021-04-18 [1] CRAN (R 3.6.2)                     
+     tidyr       * 1.1.3      2021-03-03 [1] CRAN (R 3.6.3)                     
+     tidyselect    1.1.0      2020-05-11 [1] CRAN (R 3.6.2)                     
+     tidyverse   * 1.3.0      2019-11-21 [1] CRAN (R 3.6.0)                     
+     usethis     * 2.0.1      2021-02-10 [1] CRAN (R 3.6.2)                     
+     utf8          1.2.1      2021-03-12 [1] CRAN (R 3.6.2)                     
+     vctrs         0.3.8      2021-04-29 [1] CRAN (R 3.6.2)                     
+     withr         2.4.2      2021-04-18 [1] CRAN (R 3.6.2)                     
+     xfun          0.22       2021-03-11 [1] CRAN (R 3.6.2)                     
+     xml2          1.3.2      2020-04-23 [1] CRAN (R 3.6.2)                     
+     yaml          2.2.1      2020-02-01 [1] CRAN (R 3.6.0)                     
+
+    [1] /Library/Frameworks/R.framework/Versions/3.6/Resources/library

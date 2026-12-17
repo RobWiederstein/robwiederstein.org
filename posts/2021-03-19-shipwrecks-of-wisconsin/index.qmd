@@ -1,0 +1,33 @@
+---
+title: Shipwrecks of Wisconsin
+author: Rob Wiederstein
+date: '2021-03-19'
+description: hello
+categories:
+- R
+- leaflet
+image: feature.jpg
+image-alt: wisconsin shipwreck
+aliases:
+- /2021/03/19/shipwrecks-of-wisconsin/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+---
+
+```{=html}
+<script src="index_files/header-attrs/header-attrs.js"></script>
+```
+
+![Image by Wisconsin Historical Society.  Cropped and rescaled from original.](feature.jpg){fig-alt="wisconsin shipwreck"}
+
+
+# Map {#section-map}
+
+<iframe height="800" width="100%" frameborder="no" src="https://rob-wiederstein.shinyapps.io/shipwrecks_wisconsin/">
+</iframe>

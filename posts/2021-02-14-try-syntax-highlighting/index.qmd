@@ -1,0 +1,73 @@
+---
+title: Code Highlighting in Rmarkdown
+author: Rob Wiederstein
+date: '2021-02-14'
+description: Code highlighting, when done well, is subtle.  It allows for readers
+  to distinguish between key parts of the code like text and numbers.  The easier
+  it is to read, the easier it is to find potential mistakes. Like a multicolored
+  polestar, it guides the lost through the darkness.
+categories:
+- R
+- R Markdown
+image: feature.jpg
+image-alt: colorful lights in the dark
+aliases:
+- /2021/02/14/try-syntax-highlighting/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+draft: yes
+---
+
+```{=html}
+<script src="index_files/header-attrs/header-attrs.js"></script>
+```
+
+![Photo by Brian Suh on Unsplash.](feature.jpg){fig-alt="colorful lights in the dark"}
+
+
+# Introduction
+
+The highlighting for the blog is set in its `.yaml` configuration file and it closely matches the [code](https://bookdown.org/yihui/blogdown/themes.html) in the `blogdown` book.
+
+     highlightjsCDN: //cdnjs.cloudflare.com/ajax/libs
+      highlightjsLang:
+        - r
+        - yaml
+        - go
+      highlightjsTheme: github
+      highlightjsVersion: 9.12.0
+
+# Example 1
+
+``` r
+# Dr Seuss
+a <- 1:2
+fish.number <- paste(a, "fish", sep ="_")
+b <- c("red", "blue")
+fish.color <- paste(b, "fish", sep = "_")
+print(c(fish.number, fish.color))
+```
+
+    ## [1] "1_fish"    "2_fish"    "red_fish"  "blue_fish"
+
+# Example 2
+
+``` r
+data(mtcars)
+p <- ggplot(mtcars, aes(hp,mpg, group = factor(cyl), color = factor(cyl)))
+p <- p + geom_point()
+p <- p + ggtitle("Mtcars")
+p
+```
+
+::: {.figure style="text-align: center"}
+[]{#fig:plot-mtcars} ![A plot constructed with \`ggplot2\`.](index_files/figure-html/plot-mtcars-1.svg){width="576"}
+
+Figure 1: A plot constructed with `ggplot2`.
+:::

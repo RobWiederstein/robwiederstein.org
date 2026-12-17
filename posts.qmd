@@ -1,0 +1,9 @@
+---
+title: "All Posts"
+toc: false
+listing:
+  contents: posts
+  sort: ["date desc", "title desc"]
+  template: archive.ejs
+  categories: true
+---

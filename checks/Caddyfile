@@ -1,0 +1,7 @@
+# Serves _site compressed, like Netlify, for the checks
+:7790 {
+	bind 127.0.0.1
+	root * /srv
+	encode zstd gzip
+	file_server
+}

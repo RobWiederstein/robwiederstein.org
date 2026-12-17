@@ -1,0 +1,323 @@
+---
+title: 'Part 3: The Pareto frontier in AI model selection'
+author: Rob Wiederstein
+date: '2026-12-15'
+description: The Pareto frontier is the set of options where you can't improve one
+  measure without making another worse. This post uses it to compare AI models on
+  cost, time, and accuracy, and ranks them with a three-factor index.
+categories:
+- ai
+- llm
+- model-selection
+- openrouter
+image: feature_500_800.jpg
+image-alt: 'Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier
+  in AI model selection'
+aliases:
+- /2026/12/15/the-pareto-frontier-in-ai-model-selection/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+---
+
+![Part 3 of 5 in the series An opinionated AI workflow.](feature_500_800.jpg){fig-alt="Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier in AI model selection"}
+
+
+The **Pareto frontier** is the set of options where you can't improve one measure without making another worse. The idea comes from the Italian economist Vilfredo Pareto's work on efficiency.
+
+## Cost, time, and accuracy
+
+When you choose an AI model, you're weighing three competing factors: cost, time, and accuracy. Each is hard to define, and there's little agreement on the best way to measure them. Still, comparing the tradeoffs can narrow your choices.
+
+A third factor makes a two-dimensional chart difficult. Most websites show cost against accuracy by default and put time on a separate tab. We'll start with cost per task from two sources, then weigh all three factors later in the post. By the end, you should be able to narrow your choices for your project.
+
+I'm not alone in looking beyond accuracy. Researchers studying AI agents [propose comparing them on a Pareto curve of accuracy and cost](https://arxiv.org/abs/2407.01502) [[\[1\]](#ref-kapoor_ai_2024)]{.citation}, and found that similar accuracy could come at vastly different prices. The frontier won't make the final choice, though. [Other researchers note](https://arxiv.org/abs/2507.03834) [[\[2\]](#ref-zellinger_economic_2025)]{.citation} that it can't compare models with different strengths. For that, you need to decide what mistakes and delays cost you.
+
+## Score versus cost per task
+
+We'll use the [Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) from Artificial Analysis as a stand-in for model effectiveness. Its chart plots each model's score against its cost per task. Cost per task can tell you more about what you'll pay than token prices alone, though your own tasks may differ.
+
+The dotted Pareto line marks the frontier, and you want a model on or near it. Artificial Analysis calls the shaded green area the "most attractive quadrant," where scores are higher and costs are lower.
+
+The cost axis is logarithmic, so equal distances represent equal ratios. Many people find these scales hard to read, so I avoid them unless I need to spread out the data, as this chart does.
+
+::: {.figure style="text-align: center"}
+[]{#fig:fig-1 style="display:block;"} ![Artificial Analysis chart of Intelligence Index score against cost per task on a logarithmic scale, with OpenAI models highlighted along much of the dotted Pareto line](2026-12-05_artificialanalysis_intelligence-vs-cost.png){width="100%"}
+
+Figure 1: Source: Artificial Analysis (artificialanalysis.ai). Screenshot taken December 5, 2026.
+:::
+
+OpenAI dominates the frontier inside the green area. At the high end, Claude Fable 5.2 (Max) has the top score, at \$26.54 per task.
+
+## Why are OpenAI's tasks so cheap?
+
+Why do OpenAI's models cost so little per task compared with those from its competitor Anthropic? Bloomberg [reports that OpenAI has cut some prices aggressively](https://finance.yahoo.com/technology/ai/articles/openai-tells-staff-target-revenue-190843411.html) to compete with a long list of affordable models.
+
+The same report describes a December memo from OpenAI President Greg Brockman. Ahead of a planned public stock offering, it told staff to focus on revenue, using a measure called "time-discounted revenue," instead of user counts. [The Next Web also summarized the report](https://thenextweb.com/news/openai-brockman-memo-revenue-north-star-ipo).
+
+My guess is that low prices are part of a strategy to win revenue. Neither article says the memo discussed pricing, so treat that as my interpretation.
+
+## A second view from OpenRouter
+
+OpenRouter draws a similar chart but measures cost differently: the average price per 100 requests. The vertical axis is the Intelligence Index score, and the horizontal axis is price.
+
+::: {.figure style="text-align: center"}
+[]{#fig:fig-2 style="display:block;"} ![OpenRouter chart plotting Intelligence Index scores against average price per 100 requests, with a dotted line marking the Pareto frontier](openrouter_2026-12-05_pareto_frontier.png){width="100%"}
+
+Figure 2: Source: OpenRouter (openrouter.ai), with Artificial Analysis Intelligence Index scores. Screenshot taken December 5, 2026.
+:::
+
+**GPT-6.2 Sol (Max)** sits on this frontier. It scores 57 to Claude Fable 5.2's 65, about 88 percent as high, at roughly 12 percent of the price.
+
+## A three-factor index
+
+To weigh all three factors at once, I built an app that uses OpenRouter's published benchmark runs. A script collects the public data every Monday, without an application programming interface (API) key. The runs come from an endpoint that OpenRouter's website uses but doesn't document, so it could change without notice.
+
+### How the index works
+
+The index gives accuracy, cost per task, and time per task equal weight, one-third each:
+
+- **Accuracy:** correct answers divided by tasks attempted. Higher is better.
+- **Cost:** total run cost divided by tasks. Lower is better.
+- **Time:** total model generation time divided by tasks. Lower is better. This isn't necessarily the elapsed time you'd experience.
+
+For each benchmark, I rescale every factor so the worst result scores zero and the best scores 100. The index is the average of the three. This is my method, not an official OpenRouter score.
+
+I include only successful runs with at least 10 tasks. I also exclude runs that used tokens but recorded no cost. I group runs by benchmark, model, cost tier, and reasoning effort.
+
+### What I examined
+
+The data was last pulled on November 30, 2026. From 357 saved benchmark test runs, 281 qualified. They cover 29 models and routers (services that choose a model for you), in 145 combinations of benchmark and settings.
+
+### Top results
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------
+  Benchmark            What it tests              Top model or router (reasoning effort)     Index   Accuracy   Cost per task   Generation seconds per task
+  -------------------- -------------------------- ---------------------------------------- ------- ---------- --------------- -----------------------------
+  Deep SWE             Software engineering       GPT-6.1 Sol (medium)                        93.2        73%          \$0.30                           221
+
+  SWE Atlas QA         Questions about code       GPT-6.2 Sol (xhigh)                         89.6        62%          \$0.39                           229
+
+  Terminal Bench 4.0   Command-line tasks         OpenRouter Auto (high)                      87.7        55%          \$1.33                         1,505
+
+  Tau3 Banking         Banking customer service   Gemini 4 Neon (medium)                      85.7        49%          \$0.64                           158
+
+  MMMU Pro Vision      Questions about images     GPT-6.1 Terra (high)                        88.9        80%         \$0.006                             6
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+No single model leads every benchmark. A top index also doesn't mean top accuracy. On Terminal Bench 4.0, OpenRouter Auto ranks first with 55 percent, while Kimi K3.1 Pro ranks second with 71 percent but costs about twice as much and takes more than twice as long.
+
+Keep these limits in mind:
+
+- Scores are relative to each benchmark, so don't compare them across benchmarks.
+- One unusually slow or expensive entry can shift the other scores.
+- Some results rest on only one run.
+- A benchmark leader may not be best for your own tasks.
+
+### Explore the data
+
+Use [my app](https://apps.robwiederstein.org/openrouter/) to explore OpenRouter benchmarks yourself.
+
+::: {.figure style="text-align: center"}
+[]{#fig:fig-3 style="display:block;"} ![OpenRouter benchmarks app showing the Deep SWE chart of accuracy against cost per task, with a frontier line, beside a table of models ranked by the index](2026-12-05_openrouter-app_deep-swe-benchmarks.png){width="100%"}
+
+Figure 3: The app's Deep SWE view, using data from November 30, 2026.
+:::
+
+## My personal models
+
+My model choices are partly subjective. Benchmarks guide most of them, but I include some models for other reasons.
+
+OpenCode's menu shows nine cloud options, all reached through LiteLLM, and three of the six local models I run on Ollama. This is my setup as of late November 2026.
+
+### Cloud models
+
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Name in OpenCode                    What it points to                                     Why it's there
+  ----------------------------------- ----------------------------------------------------- -----------------------------------------------------------------------------------------------------------------------------------
+  `or-pareto-code-medium` (default)   OpenRouter's Pareto Code router                       Picks a coding model near the cost-accuracy frontier for each request
+
+  `or-auto-code-medium`               OpenRouter's Auto Code router, medium cost tier       Lets OpenRouter pick a coding model within a price range
+
+  `or-auto-medium`                    OpenRouter's Auto router, medium cost tier            The same for general tasks
+
+  `or-auto`                           OpenRouter's Auto router, no cost limit               Lets OpenRouter pick any model
+
+  `gpt-6.2-sol-medium`                GPT-6.2 Sol, medium reasoning, directly from OpenAI   On or near the frontier in both charts in this post
+
+  `or-gpt61-terra`                    GPT-6.1 Terra                                         Led MMMU Pro Vision in my index
+
+  `or-kimi-k3-1-pro`                  Kimi K3.1 Pro                                         The strongest open-weight model in [my last post](/2026/12/15/being-thrifty-in-ai-model-selection/); second on Terminal Bench 4.0
+
+  `or-deepseek-flash`                 DeepSeek V4.1 Flash                                   A popular, cheap open-weight model, at \$0.15 per million input tokens
+
+  `or-glm-flash`                      GLM-5.3 Flash                                         A strong performer and the cheapest option, at \$0.12 per million input tokens
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### Local models
+
+My local models run on an NVIDIA GeForce RTX 5060 Ti with 16 GB of VRAM, and that memory shapes every choice below. The two largest files, Qwen at 14 GB and gpt-oss at 13 GB, fit with only a few gigabytes to spare for context.
+
+The first three appear in OpenCode. I use the others outside it.
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------
+  Model                       Notes
+  --------------------------- -----------------------------------------------------------------------------------------------------------------------
+  gpt-oss 20b                 A fast general-purpose model
+
+  Qwen 3.6 35B-A3B (IQ3_S)    My largest local model. It's sparse: "A3B" means about 3 billion parameters are active at a time
+
+  Ornith 1.5 9B (Q8_0)        The 8-bit quantized model from the naming example in [my last post](/2026/12/15/being-thrifty-in-ai-model-selection/)
+
+  Gemma 4 12B, abliterated    A version of Google's Gemma 4 with its refusal training removed
+
+  Dolphin 3 8B, abliterated   A small model, also with its refusal training removed
+
+  BGE-M3                      An embedding model, which turns text into numbers for search rather than generating answers
+  ---------------------------------------------------------------------------------------------------------------------------------------------------
+
+Most of my choices follow the benchmarks. Artificial Analysis shows OpenAI's GPT models as cheap and effective. OpenRouter's routers draw on a mix of models and scored high on software engineering and terminal tasks. Kimi K3.1 Pro and GLM-5.3 Flash also performed well, and both are open-weight. DeepSeek is the exception: I include its Flash model mainly because DeepSeek's open-weight models are popular and cheap.
+
+## Conclusion
+
+Two-factor charts are useful, and good ones are readily available. Adding a third factor gives you a fuller picture.
+
+In my equally weighted index, GPT Sol models led two of the five benchmarks. GPT-6.1 Sol (medium) ranked first on Deep SWE, and GPT-6.2 Sol (xhigh) ranked first on SWE Atlas QA. That broadly agrees with the Artificial Analysis and OpenRouter charts, where GPT-6.2 Sol is on or near the frontier. The agreement gives me more confidence in my app, though it doesn't prove the app is accurate.
+
+My own lineup reflects these results: a Pareto router as my default, with named models for specific jobs.
+
+## Resources
+
+- [AI Agents That Matter](https://arxiv.org/abs/2407.01502): Kapoor and others [[\[1\]](#ref-kapoor_ai_2024)]{.citation} argue for judging AI agents on cost as well as accuracy.
+- [Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110): Liang and others [[\[3\]](#ref-liang_holistic_2023)]{.citation} measure models on more than accuracy to expose tradeoffs.
+- [FrugalGPT](https://arxiv.org/abs/2305.05176): Chen, Zaharia, and Zou [[\[4\]](#ref-chen_frugalgpt_2023)]{.citation} combine models to reduce cost.
+- [RouteLLM](https://arxiv.org/abs/2406.18665): Ong and others [[\[5\]](#ref-ong_routellm_2025)]{.citation} study how to route requests between stronger and cheaper models.
+- [Economic Evaluation of LLMs](https://arxiv.org/abs/2507.03834): Zellinger and Thomson [[\[2\]](#ref-zellinger_economic_2025)]{.citation} explain the limits of Pareto frontiers and propose an alternative based on economic costs.
+
+## References
+
+:::::::::::::::::: {#refs .references .csl-bib-body entry-spacing="0"}
+::::: {#ref-kapoor_ai_2024 .csl-entry}
+::: csl-left-margin
+\[1\]
+:::
+
+::: csl-right-inline
+S. Kapoor, B. Stroebl, Z. S. Siegel, N. Nadgir, and A. Narayanan, "AI agents that matter," *arXiv preprint arXiv:2407.01502*, 2024 \[Online\]. Available: <https://arxiv.org/abs/2407.01502>
+:::
+:::::
+
+::::: {#ref-zellinger_economic_2025 .csl-entry}
+::: csl-left-margin
+\[2\]
+:::
+
+::: csl-right-inline
+M. J. Zellinger and M. Thomson, "Economic evaluation of LLMs," *arXiv preprint arXiv:2507.03834*, 2025 \[Online\]. Available: <https://arxiv.org/abs/2507.03834>
+:::
+:::::
+
+::::: {#ref-liang_holistic_2023 .csl-entry}
+::: csl-left-margin
+\[3\]
+:::
+
+::: csl-right-inline
+P. Liang *et al.*, "Holistic evaluation of language models," *arXiv preprint arXiv:2211.09110*, 2023 \[Online\]. Available: <https://arxiv.org/abs/2211.09110>
+:::
+:::::
+
+::::: {#ref-chen_frugalgpt_2023 .csl-entry}
+::: csl-left-margin
+\[4\]
+:::
+
+::: csl-right-inline
+L. Chen, M. Zaharia, and J. Zou, "FrugalGPT: How to use large language models while reducing cost and improving performance," *arXiv preprint arXiv:2305.05176*, 2023 \[Online\]. Available: <https://arxiv.org/abs/2305.05176>
+:::
+:::::
+
+::::: {#ref-ong_routellm_2025 .csl-entry}
+::: csl-left-margin
+\[5\]
+:::
+
+::: csl-right-inline
+I. Ong *et al.*, "RouteLLM: Learning to route LLMs with preference data," *arXiv preprint arXiv:2406.18665*, 2025 \[Online\]. Available: <https://arxiv.org/abs/2406.18665>
+:::
+:::::
+::::::::::::::::::
+
+## Reproducibility
+
+    ## ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+    ##  setting  value
+    ##  version  R version 4.4.3 (2025-02-28)
+    ##  os       Ubuntu 24.04.3 LTS
+    ##  system   x86_64, linux-gnu
+    ##  ui       X11
+    ##  language (EN)
+    ##  collate  en_US.UTF-8
+    ##  ctype    en_US.UTF-8
+    ##  tz       America/New_York
+    ##  date     2026-12-15
+    ##  pandoc   3.8.2.1 @ /usr/bin/ (via rmarkdown)
+    ##  quarto   1.5.57 @ /usr/local/bin/quarto
+    ## 
+    ## ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+    ##  package     * version date (UTC) lib source
+    ##  blogdown      1.25    2026-12-03 [1] RSPM (R 4.4.0)
+    ##  bookdown      0.48    2026-08-28 [1] RSPM (R 4.4.0)
+    ##  bslib         0.9.0   2025-01-30 [2] RSPM (R 4.4.0)
+    ##  cachem        1.1.0   2024-05-16 [2] RSPM (R 4.4.0)
+    ##  cli           3.6.6   2026-04-09 [1] RSPM (R 4.4.0)
+    ##  devtools      2.4.5   2022-10-11 [2] RSPM (R 4.4.0)
+    ##  digest        0.6.37  2024-08-19 [2] RSPM (R 4.4.0)
+    ##  ellipsis      0.3.2   2021-04-29 [2] RSPM (R 4.4.0)
+    ##  evaluate      1.0.5   2025-08-27 [1] RSPM
+    ##  fastmap       1.2.0   2024-05-15 [2] RSPM (R 4.4.0)
+    ##  fs            2.1.0   2026-04-18 [1] RSPM
+    ##  glue          1.8.1   2026-04-17 [1] RSPM
+    ##  htmltools     0.5.8.1 2024-04-04 [2] RSPM (R 4.4.0)
+    ##  htmlwidgets   1.6.4   2023-12-06 [2] RSPM (R 4.4.0)
+    ##  httpuv        1.6.15  2024-03-26 [2] RSPM (R 4.4.0)
+    ##  jquerylib     0.1.4   2021-04-26 [2] RSPM (R 4.4.0)
+    ##  jsonlite      2.0.0   2025-03-27 [1] RSPM
+    ##  knitr         1.50    2025-03-16 [2] RSPM (R 4.4.0)
+    ##  later         1.4.2   2025-04-08 [2] RSPM (R 4.4.0)
+    ##  lifecycle     1.0.5   2026-01-08 [1] RSPM
+    ##  magrittr      2.0.5   2026-04-04 [1] RSPM
+    ##  memoise       2.0.1   2021-11-26 [2] RSPM (R 4.4.0)
+    ##  mime          0.13    2025-03-17 [2] RSPM (R 4.4.0)
+    ##  miniUI        0.1.1.1 2018-05-18 [2] RSPM (R 4.4.0)
+    ##  pkgbuild      1.4.8   2025-05-26 [1] RSPM
+    ##  pkgload       1.5.3   2026-06-15 [1] RSPM
+    ##  profvis       0.4.0   2024-09-20 [2] RSPM (R 4.4.0)
+    ##  promises      1.3.2   2024-11-28 [2] RSPM (R 4.4.0)
+    ##  purrr         1.0.4   2025-02-05 [2] RSPM (R 4.4.0)
+    ##  R6            2.6.1   2025-02-15 [1] RSPM
+    ##  Rcpp          1.0.14  2025-01-12 [2] RSPM (R 4.4.0)
+    ##  remotes       2.5.0   2024-03-17 [2] RSPM (R 4.4.0)
+    ##  rlang         1.3.0   2026-07-05 [1] RSPM (R 4.4.0)
+    ##  rmarkdown     2.29    2024-11-04 [2] RSPM (R 4.4.0)
+    ##  rstudioapi    0.17.1  2024-10-22 [2] RSPM (R 4.4.0)
+    ##  sass          0.4.9   2024-03-15 [2] RSPM (R 4.4.0)
+    ##  sessioninfo   1.2.3   2025-02-05 [2] RSPM (R 4.4.0)
+    ##  shiny         1.10.0  2024-12-14 [2] RSPM (R 4.4.0)
+    ##  urlchecker    1.0.1   2021-11-30 [2] RSPM (R 4.4.0)
+    ##  usethis       3.2.2   2026-09-10 [1] RSPM (R 4.4.0)
+    ##  vctrs         0.7.3   2026-04-11 [1] RSPM
+    ##  xfun          0.61    2026-09-16 [1] RSPM (R 4.4.0)
+    ##  xtable        1.8-4   2019-04-21 [2] RSPM (R 4.4.0)
+    ##  yaml          2.3.10  2024-07-26 [2] RSPM (R 4.4.0)
+    ## 
+    ##  [1] /home/rstudio/R/x86_64-pc-linux-gnu-library/4.4
+    ##  [2] /usr/local/lib/R/site-library
+    ##  [3] /usr/local/lib/R/library
+    ## 
+    ## ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────

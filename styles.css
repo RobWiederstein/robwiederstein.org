@@ -1,0 +1,20 @@
+/* narrow centered column, like LoveIt */
+#quarto-content main { max-width: 800px; }
+.navbar { border-bottom: 1px solid rgba(128,128,128,.2); }
+.navbar-brand .navbar-title { font-weight: 600; }
+
+/* home profile */
+.home-profile { text-align: center; margin: 2.5rem 0 3rem; }
+.home-profile img { width: 140px; border-radius: 50%; border: 3px solid rgba(128,128,128,.25); }
+.home-profile .subtitle { font-size: 1.15rem; margin-top: 1rem; }
+.home-profile .links a { margin: 0 .4rem; font-size: 1.4rem; }
+
+/* home summaries: no thumbnails, separated by rules */
+.quarto-post .thumbnail { display: none; }
+.quarto-post { border-bottom: 1px solid rgba(128,128,128,.2); padding-bottom: 1.5rem; }
+
+/* archive */
+.archive h2 { border: none; margin-top: 2rem; }
+.archive ul { list-style: none; padding-left: 0; }
+.archive li { display: flex; justify-content: space-between; padding: .35rem 0; border-bottom: 1px dashed rgba(128,128,128,.25); }
+.archive .date { opacity: .6; font-variant-numeric: tabular-nums; margin-left: 1rem; white-space: nowrap; }

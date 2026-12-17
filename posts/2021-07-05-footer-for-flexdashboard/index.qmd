@@ -1,0 +1,251 @@
+---
+title: Footer for Flexdashboard
+author: Rob Wiederstein
+date: '2021-07-05'
+description: You can create a data dashboard in `R` using the `flexdashboard` package.
+  In the background, there are a handful of other packages like bootstrap, bootswatch
+  and fontawesome. The generated website did not have a footer though.  Here is a
+  mashup of some html and css. The code was posted in a codepen repo.
+categories:
+- R
+- flexdashboard
+image: feature.jpg
+image-alt: dashboard with footer
+aliases:
+- /2021/07/05/footer-for-flexdashboard/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+---
+
+```{=html}
+<script src="index_files/header-attrs/header-attrs.js"></script>
+```
+
+![Flexdashboard with footer](feature.jpg){fig-alt="dashboard with footer"}
+
+
+# Overview
+
+Flexdashboard creates slick dashboards for the presentation of data. However, the out-of-the-box webpage didn't have a footer. The footer relies on older versions of bootstrap and it displays differently in codepen than in the "Indiana Early Childhood" [dashboard](https://robwiederstein.github.io/early_childhood/)
+
+Ideally, a footer should complement and match the navigation bar of the dashboard. And it shouldn't distract from the presentation of the data. It was a bit of a challenge to find a simple footer.
+
+# Yaml Frontmatter
+
+The code was used in the Indiana Early Childhood [repo](https://github.com/RobWiederstein/early_childhood) and the files are `./my-css-rules.css` and `./includes/footer.html` . The YAML frontmatter for the flexdashboard looks like this:
+
+``` r
+---
+title: "Indiana Early Childhood"
+output:
+  flexdashboard::flex_dashboard:
+    theme:
+      version: 4
+      bootswatch: sandstone
+      base_font: 
+        google: Castoro
+      heading_font:
+        google: Lato
+      code_font:
+        google: 
+          # arguments to sass::font_google() 
+          family: Roboto Mono
+          local: false
+      font_scale: 1
+    css: my-css-rules.css
+    mathjax: NULL
+    orientation: columns
+    vertical_layout: fill
+    source_code: embed
+    includes:
+      after_body: ./includes/footer.html
+  bibliography: ./refs.bib
+---
+```
+
+# CodePen Embed
+
+<iframe height="600" style="width: 100%;" scrolling="no" title="Bootstrap 4 Footer with Social icons" src="https://codepen.io/rob_wiederstein/embed/MWmazZq?defaultTab=html%2Cresult" frameborder="no" loading="lazy" allowtransparency="true" allowfullscreen="true">
+See the Pen [Bootstrap 4 Footer with Social icons](https://codepen.io/rob_wiederstein/pen/MWmazZq) by Rob Wiederstein ([[[**rob_wiederstein?**](#ref-rob_wiederstein){role="doc-biblioref"}]{.citation}](https://codepen.io/rob_wiederstein)) on [CodePen](https://codepen.io).
+</iframe>
+
+# Acknowledgements
+
+The footer's original code was forked in Codepen from [here](https://codepen.io/scanfcode/pen/MEZPNd).
+
+# References
+
+::::::::::::::::::::: {#refs .references .csl-bib-body}
+::::: {#ref-R-base .csl-entry}
+::: csl-left-margin
+\[1\]
+:::
+
+::: csl-right-inline
+R Core Team, *R: A language and environment for statistical computing*. Vienna, Austria: R Foundation for Statistical Computing, 2021 \[Online\]. Available: <https://www.R-project.org/>
+:::
+:::::
+
+::::: {#ref-R-blogdown .csl-entry}
+::: csl-left-margin
+\[2\]
+:::
+
+::: csl-right-inline
+Y. Xie, C. Dervieux, and A. Presmanes Hill, *Blogdown: Create blogs and websites with r markdown*. 2021.
+:::
+:::::
+
+::::: {#ref-R-bslib .csl-entry}
+::: csl-left-margin
+\[3\]
+:::
+
+::: csl-right-inline
+C. Sievert and J. Cheng, *Bslib: Custom bootstrap 'sass' themes for shiny and rmarkdown*. 2021 \[Online\]. Available: <https://CRAN.R-project.org/package=bslib>
+:::
+:::::
+
+::::: {#ref-R-flexdashboard .csl-entry}
+::: csl-left-margin
+\[4\]
+:::
+
+::: csl-right-inline
+C. Sievert, R. Iannone, J. Allaire, and B. Borges, *Flexdashboard: R markdown format for flexible dashboards*. 2021.
+:::
+:::::
+
+::::: {#ref-R-rmarkdown .csl-entry}
+::: csl-left-margin
+\[5\]
+:::
+
+::: csl-right-inline
+J. Allaire *et al.*, *Rmarkdown: Dynamic documents for r*. 2021 \[Online\]. Available: <https://CRAN.R-project.org/package=rmarkdown>
+:::
+:::::
+
+::::: {#ref-R-tidyverse .csl-entry}
+::: csl-left-margin
+\[6\]
+:::
+
+::: csl-right-inline
+H. Wickham, *Tidyverse: Easily install and load the tidyverse*. 2021 \[Online\]. Available: <https://CRAN.R-project.org/package=tidyverse>
+:::
+:::::
+:::::::::::::::::::::
+
+# Disclaimer
+
+The views, analysis and conclusions presented within this paper represent the author's alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.
+
+# Reproducibility
+
+    ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+     setting  value                       
+     version  R version 4.1.0 (2021-05-18)
+     os       macOS Catalina 10.15.7      
+     system   x86_64, darwin17.0          
+     ui       X11                         
+     language (EN)                        
+     collate  en_US.UTF-8                 
+     ctype    en_US.UTF-8                 
+     tz       America/Chicago             
+     date     2021-07-05                  
+
+    ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+     package     * version date       lib source        
+     assertthat    0.2.1   2019-03-21 [1] CRAN (R 4.1.0)
+     backports     1.2.1   2020-12-09 [1] CRAN (R 4.1.0)
+     blogdown    * 1.3     2021-04-14 [1] CRAN (R 4.1.0)
+     bookdown      0.22    2021-04-22 [1] CRAN (R 4.1.0)
+     broom         0.7.8   2021-06-24 [1] CRAN (R 4.1.0)
+     bslib         0.2.5.1 2021-05-18 [1] CRAN (R 4.1.0)
+     cachem        1.0.5   2021-05-15 [1] CRAN (R 4.1.0)
+     callr         3.7.0   2021-04-20 [1] CRAN (R 4.1.0)
+     cellranger    1.1.0   2016-07-27 [1] CRAN (R 4.1.0)
+     cli           2.5.0   2021-04-26 [1] CRAN (R 4.1.0)
+     codetools     0.2-18  2020-11-04 [1] CRAN (R 4.1.0)
+     colorspace    2.0-1   2021-05-04 [1] CRAN (R 4.1.0)
+     crayon        1.4.1   2021-02-08 [1] CRAN (R 4.1.0)
+     DBI           1.1.1   2021-01-15 [1] CRAN (R 4.1.0)
+     dbplyr        2.1.1   2021-04-06 [1] CRAN (R 4.1.0)
+     desc          1.3.0   2021-03-05 [1] CRAN (R 4.1.0)
+     devtools    * 2.4.2   2021-06-07 [1] CRAN (R 4.1.0)
+     digest        0.6.27  2020-10-24 [1] CRAN (R 4.1.0)
+     dplyr       * 1.0.7   2021-06-18 [1] CRAN (R 4.1.0)
+     ellipsis      0.3.2   2021-04-29 [1] CRAN (R 4.1.0)
+     evaluate      0.14    2019-05-28 [1] CRAN (R 4.1.0)
+     fansi         0.5.0   2021-05-25 [1] CRAN (R 4.1.0)
+     farver        2.1.0   2021-02-28 [1] CRAN (R 4.1.0)
+     fastmap       1.1.0   2021-01-25 [1] CRAN (R 4.1.0)
+     forcats     * 0.5.1   2021-01-27 [1] CRAN (R 4.1.0)
+     fs            1.5.0   2020-07-31 [1] CRAN (R 4.1.0)
+     generics      0.1.0   2020-10-31 [1] CRAN (R 4.1.0)
+     ggplot2     * 3.3.4   2021-06-16 [1] CRAN (R 4.1.0)
+     ggthemes    * 4.2.4   2021-01-20 [1] CRAN (R 4.1.0)
+     glue          1.4.2   2020-08-27 [1] CRAN (R 4.1.0)
+     gtable        0.3.0   2019-03-25 [1] CRAN (R 4.1.0)
+     haven         2.4.1   2021-04-23 [1] CRAN (R 4.1.0)
+     highr         0.9     2021-04-16 [1] CRAN (R 4.1.0)
+     hms           1.1.0   2021-05-17 [1] CRAN (R 4.1.0)
+     htmltools     0.5.1.1 2021-01-22 [1] CRAN (R 4.1.0)
+     httr          1.4.2   2020-07-20 [1] CRAN (R 4.1.0)
+     jquerylib     0.1.4   2021-04-26 [1] CRAN (R 4.1.0)
+     jsonlite      1.7.2   2020-12-09 [1] CRAN (R 4.1.0)
+     knitr         1.33    2021-04-24 [1] CRAN (R 4.1.0)
+     labeling      0.4.2   2020-10-20 [1] CRAN (R 4.1.0)
+     lifecycle     1.0.0   2021-02-15 [1] CRAN (R 4.1.0)
+     lubridate     1.7.10  2021-02-26 [1] CRAN (R 4.1.0)
+     magrittr    * 2.0.1   2020-11-17 [1] CRAN (R 4.1.0)
+     memoise       2.0.0   2021-01-26 [1] CRAN (R 4.1.0)
+     modelr        0.1.8   2020-05-19 [1] CRAN (R 4.1.0)
+     munsell       0.5.0   2018-06-12 [1] CRAN (R 4.1.0)
+     pillar        1.6.1   2021-05-16 [1] CRAN (R 4.1.0)
+     pkgbuild      1.2.0   2020-12-15 [1] CRAN (R 4.1.0)
+     pkgconfig     2.0.3   2019-09-22 [1] CRAN (R 4.1.0)
+     pkgload       1.2.1   2021-04-06 [1] CRAN (R 4.1.0)
+     prettyunits   1.1.1   2020-01-24 [1] CRAN (R 4.1.0)
+     processx      3.5.2   2021-04-30 [1] CRAN (R 4.1.0)
+     prompt      * 1.0.1   2021-03-12 [1] CRAN (R 4.1.0)
+     ps            1.6.0   2021-02-28 [1] CRAN (R 4.1.0)
+     purrr       * 0.3.4   2020-04-17 [1] CRAN (R 4.1.0)
+     R6            2.5.0   2020-10-28 [1] CRAN (R 4.1.0)
+     Rcpp          1.0.6   2021-01-15 [1] CRAN (R 4.1.0)
+     readr       * 1.4.0   2020-10-05 [1] CRAN (R 4.1.0)
+     readxl        1.3.1   2019-03-13 [1] CRAN (R 4.1.0)
+     remotes       2.4.0   2021-06-02 [1] CRAN (R 4.1.0)
+     reprex        2.0.0   2021-04-02 [1] CRAN (R 4.1.0)
+     rlang         0.4.11  2021-04-30 [1] CRAN (R 4.1.0)
+     rmarkdown     2.9     2021-06-15 [1] CRAN (R 4.1.0)
+     roxygen2    * 7.1.1   2020-06-27 [1] CRAN (R 4.1.0)
+     rprojroot     2.0.2   2020-11-15 [1] CRAN (R 4.1.0)
+     rstudioapi    0.13    2020-11-12 [1] CRAN (R 4.1.0)
+     rvest         1.0.0   2021-03-09 [1] CRAN (R 4.1.0)
+     sass          0.4.0   2021-05-12 [1] CRAN (R 4.1.0)
+     scales        1.1.1   2020-05-11 [1] CRAN (R 4.1.0)
+     sessioninfo   1.1.1   2018-11-05 [1] CRAN (R 4.1.0)
+     stringi       1.6.2   2021-05-17 [1] CRAN (R 4.1.0)
+     stringr     * 1.4.0   2019-02-10 [1] CRAN (R 4.1.0)
+     testthat      3.0.3   2021-06-16 [1] CRAN (R 4.1.0)
+     tibble      * 3.1.2   2021-05-16 [1] CRAN (R 4.1.0)
+     tidyr       * 1.1.3   2021-03-03 [1] CRAN (R 4.1.0)
+     tidyselect    1.1.1   2021-04-30 [1] CRAN (R 4.1.0)
+     tidyverse   * 1.3.1   2021-04-15 [1] CRAN (R 4.1.0)
+     usethis     * 2.0.1   2021-02-10 [1] CRAN (R 4.1.0)
+     utf8          1.2.1   2021-03-12 [1] CRAN (R 4.1.0)
+     vctrs         0.3.8   2021-04-29 [1] CRAN (R 4.1.0)
+     withr         2.4.2   2021-04-18 [1] CRAN (R 4.1.0)
+     xfun          0.24    2021-06-15 [1] CRAN (R 4.1.0)
+     xml2          1.3.2   2020-04-23 [1] CRAN (R 4.1.0)
+     yaml          2.2.1   2020-02-01 [1] CRAN (R 4.1.0)
+
+    [1] /Library/Frameworks/R.framework/Versions/4.1/Resources/library

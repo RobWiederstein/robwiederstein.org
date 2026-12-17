@@ -1,0 +1,206 @@
+---
+title: A First Predictive Shiny App
+author: Rob Wiederstein
+date: '2021-05-06'
+description: This shiny app takes the speed in miles per hour of a car and estimates
+  the distance in feet to stop, using data from the 1920s.
+categories:
+- R
+- shiny
+image: feature.jpg
+image-alt: shiny application logo
+aliases:
+- /2021/05/06/first-predictive-shiny-app/
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+engine: markdown
+---
+
+```{=html}
+<script src="index_files/header-attrs/header-attrs.js"></script>
+```
+
+![Shiny allows interactive applications to be made in R.](feature.jpg){fig-alt="shiny application logo"}
+
+
+# Overview
+
+`shiny` applications are a great way to engage a reader. They allow a person to interact with an application by entering inputs. The applications require some organization and can range from the simple to extremely complex.
+
+# Background
+
+There are a lot of places to find help in writing a first application in shiny. (The `shiny` package must be installed first!) Two places to start are Rstudio's [tutorials](https://shiny.rstudio.com/tutorial/) and Hadley Wickham's new book, "[Mastering Shiny](https://mastering-shiny.org)." The main idea behind this exercise was to design an app that took a viewer input and predicted the outcome using a mathmatical model.
+
+# Data and model
+
+R comes loaded with some illustrative and easy datasets. For this app, the `cars` dataset was used and is among the simplest datasets to understand. From the help page, "the data give the speed of cars and the distances taken to stop. Note that the data were recorded in the 1920s." Early automobiles were powered by small engines and the top speed in the dataset is 25 miles per hour.
+
+# Results
+
+Here's the application inserted into an `<iframe>` in my blog post:
+
+<iframe height="600" width="100%" frameborder="no" src="https://rob-wiederstein.shinyapps.io/app-basic/?_ga=2.38850148.616891874.1620303445-1056172305.1620303445">
+</iframe>
+
+# Conclusion
+
+The application's simplicity is deceptive. The basic structure allows for future modeling that includes more variables and methods. Or in other words, it can be scaled to other problems that are more complex. Additionally, it allows a user to explore and see the data.
+
+# Acknowledgements
+
+There were some incredibly complex, insightful and time-intensive shiny applications that were consulted for this post. Specifically, I want to acknowledge and thank the authors of the following apps:
+
+- [NCAA Swimming Team Finder for Incoming College Athletes](https://github.com/gpilgrim2670/SwimMap)
+
+- [Radiant - A shiny app for statistics and machine learning](https://github.com/radiant-rstats)
+
+- [New Zealand Trade Intelligence Dashboard](https://gallery.shinyapps.io/nz-trade-dash/?_ga=2.65541224.755883071.1620045516-1178092619.1618606005)
+
+# References
+
+:::::::::::::::::: {#refs .references .csl-bib-body}
+::::: {#ref-R-base .csl-entry}
+::: csl-left-margin
+\[1\]
+:::
+
+::: csl-right-inline
+R Core Team, *R: A language and environment for statistical computing*. Vienna, Austria: R Foundation for Statistical Computing, 2020 \[Online\]. Available: <https://www.R-project.org/>
+:::
+:::::
+
+::::: {#ref-R-blogdown .csl-entry}
+::: csl-left-margin
+\[2\]
+:::
+
+::: csl-right-inline
+Y. Xie, C. Dervieux, and A. Presmanes Hill, *Blogdown: Create blogs and websites with r markdown*. 2021 \[Online\]. Available: <https://CRAN.R-project.org/package=blogdown>
+:::
+:::::
+
+::::: {#ref-R-bslib .csl-entry}
+::: csl-left-margin
+\[3\]
+:::
+
+::: csl-right-inline
+C. Sievert and J. Cheng, *Bslib: Custom bootstrap 'sass' themes for shiny and rmarkdown*. 2021 \[Online\]. Available: <https://CRAN.R-project.org/package=bslib>
+:::
+:::::
+
+::::: {#ref-R-shiny .csl-entry}
+::: csl-left-margin
+\[4\]
+:::
+
+::: csl-right-inline
+W. Chang *et al.*, *Shiny: Web application framework for r*. 2021 \[Online\]. Available: <https://shiny.rstudio.com/>
+:::
+:::::
+
+::::: {#ref-R-shinythemes .csl-entry}
+::: csl-left-margin
+\[5\]
+:::
+
+::: csl-right-inline
+W. Chang, *Shinythemes: Themes for shiny*. 2021 \[Online\]. Available: <https://rstudio.github.io/shinythemes/>
+:::
+:::::
+::::::::::::::::::
+
+# Disclaimer
+
+The views, analysis and conclusions presented within this paper represent the author's alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.
+
+# Reproducibility
+
+    ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+     setting  value                       
+     version  R version 3.6.3 (2020-02-29)
+     os       macOS Catalina 10.15.7      
+     system   x86_64, darwin15.6.0        
+     ui       X11                         
+     language (EN)                        
+     collate  en_US.UTF-8                 
+     ctype    en_US.UTF-8                 
+     tz       America/Chicago             
+     date     2021-05-07                  
+
+    ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+     package     * version date       lib source        
+     assertthat    0.2.1   2019-03-21 [1] CRAN (R 3.6.0)
+     blogdown    * 1.3     2021-04-14 [1] CRAN (R 3.6.2)
+     bookdown      0.21    2020-10-13 [1] CRAN (R 3.6.3)
+     bslib       * 0.2.4   2021-01-25 [1] CRAN (R 3.6.2)
+     cachem        1.0.4   2021-02-13 [1] CRAN (R 3.6.2)
+     callr         3.5.1   2020-10-13 [1] CRAN (R 3.6.2)
+     cli           2.3.1   2021-02-23 [1] CRAN (R 3.6.3)
+     colorspace    2.0-0   2020-11-11 [1] CRAN (R 3.6.2)
+     crayon        1.4.1   2021-02-08 [1] CRAN (R 3.6.2)
+     DBI           1.1.1   2021-01-15 [1] CRAN (R 3.6.2)
+     desc          1.3.0   2021-03-05 [1] CRAN (R 3.6.3)
+     devtools    * 2.3.2   2020-09-18 [1] CRAN (R 3.6.2)
+     digest        0.6.27  2020-10-24 [1] CRAN (R 3.6.2)
+     dplyr         1.0.5   2021-03-05 [1] CRAN (R 3.6.3)
+     ellipsis      0.3.1   2020-05-15 [1] CRAN (R 3.6.2)
+     evaluate      0.14    2019-05-28 [1] CRAN (R 3.6.0)
+     fansi         0.4.2   2021-01-15 [1] CRAN (R 3.6.2)
+     fastmap       1.1.0   2021-01-25 [1] CRAN (R 3.6.2)
+     fs            1.5.0   2020-07-31 [1] CRAN (R 3.6.2)
+     generics      0.1.0   2020-10-31 [1] CRAN (R 3.6.2)
+     ggplot2     * 3.3.3   2020-12-30 [1] CRAN (R 3.6.2)
+     ggthemes    * 4.2.4   2021-01-20 [1] CRAN (R 3.6.2)
+     glue          1.4.2   2020-08-27 [1] CRAN (R 3.6.2)
+     gtable        0.3.0   2019-03-25 [1] CRAN (R 3.6.0)
+     htmltools     0.5.1.1 2021-01-22 [1] CRAN (R 3.6.2)
+     httpuv        1.5.5   2021-01-13 [1] CRAN (R 3.6.2)
+     jquerylib     0.1.3   2020-12-17 [1] CRAN (R 3.6.2)
+     jsonlite      1.7.2   2020-12-09 [1] CRAN (R 3.6.2)
+     knitr         1.32    2021-04-14 [1] CRAN (R 3.6.2)
+     later         1.1.0.1 2020-06-05 [1] CRAN (R 3.6.2)
+     lifecycle     1.0.0   2021-02-15 [1] CRAN (R 3.6.2)
+     magrittr      2.0.1   2020-11-17 [1] CRAN (R 3.6.2)
+     memoise       2.0.0   2021-01-26 [1] CRAN (R 3.6.2)
+     mime          0.10    2021-02-13 [1] CRAN (R 3.6.2)
+     munsell       0.5.0   2018-06-12 [1] CRAN (R 3.6.0)
+     pillar        1.5.1   2021-03-05 [1] CRAN (R 3.6.3)
+     pkgbuild      1.2.0   2020-12-15 [1] CRAN (R 3.6.2)
+     pkgconfig     2.0.3   2019-09-22 [1] CRAN (R 3.6.0)
+     pkgload       1.2.0   2021-02-23 [1] CRAN (R 3.6.3)
+     prettyunits   1.1.1   2020-01-24 [1] CRAN (R 3.6.0)
+     processx      3.4.5   2020-11-30 [1] CRAN (R 3.6.2)
+     promises      1.2.0.1 2021-02-11 [1] CRAN (R 3.6.3)
+     ps            1.6.0   2021-02-28 [1] CRAN (R 3.6.3)
+     purrr         0.3.4   2020-04-17 [1] CRAN (R 3.6.2)
+     R6            2.5.0   2020-10-28 [1] CRAN (R 3.6.2)
+     Rcpp          1.0.6   2021-01-15 [1] CRAN (R 3.6.2)
+     remotes       2.2.0   2020-07-21 [1] CRAN (R 3.6.2)
+     rlang         0.4.10  2020-12-30 [1] CRAN (R 3.6.2)
+     rmarkdown     2.7     2021-02-19 [1] CRAN (R 3.6.3)
+     rprojroot     2.0.2   2020-11-15 [1] CRAN (R 3.6.2)
+     sass          0.3.1   2021-01-24 [1] CRAN (R 3.6.2)
+     scales        1.1.1   2020-05-11 [1] CRAN (R 3.6.2)
+     sessioninfo   1.1.1   2018-11-05 [1] CRAN (R 3.6.0)
+     shiny       * 1.6.0   2021-01-25 [1] CRAN (R 3.6.2)
+     shinythemes * 1.2.0   2021-01-25 [1] CRAN (R 3.6.2)
+     stringi       1.5.3   2020-09-09 [1] CRAN (R 3.6.2)
+     stringr       1.4.0   2019-02-10 [1] CRAN (R 3.6.0)
+     testthat      3.0.2   2021-02-14 [1] CRAN (R 3.6.2)
+     tibble        3.1.0   2021-02-25 [1] CRAN (R 3.6.3)
+     tidyselect    1.1.0   2020-05-11 [1] CRAN (R 3.6.2)
+     usethis     * 2.0.1   2021-02-10 [1] CRAN (R 3.6.2)
+     utf8          1.1.4   2018-05-24 [1] CRAN (R 3.6.0)
+     vctrs         0.3.6   2020-12-17 [1] CRAN (R 3.6.2)
+     withr         2.4.1   2021-01-26 [1] CRAN (R 3.6.2)
+     xfun          0.22    2021-03-11 [1] CRAN (R 3.6.2)
+     xtable        1.8-4   2019-04-21 [1] CRAN (R 3.6.0)
+     yaml          2.2.1   2020-02-01 [1] CRAN (R 3.6.0)
+
+    [1] /Library/Frameworks/R.framework/Versions/3.6/Resources/library
