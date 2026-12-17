@@ -1,3 +1,5 @@
+@font-face { font-family: "Roboto Slab"; src: url("/fonts/roboto-slab-700-latin.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap; }
 /* self-hosted Atkinson Hyperlegible Next (SIL Open Font License), Latin subset */
 @font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap;
   src: url("/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2"); }
@@ -42,3 +44,4 @@
   .nav-footer-center .copy, .nav-footer-center .built-with { display: block; line-height: 1.8; }
 }
 .home-profile p { text-wrap: balance; }
+.navbar-title, .listing-title { font-family: "Roboto Slab", Georgia, serif; font-weight: 700; }
