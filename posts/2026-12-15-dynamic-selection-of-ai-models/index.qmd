@@ -11,6 +11,7 @@ categories:
 - model-selection
 - openrouter
 image: thumb.webp
+lightbox: true
 open-graph:
   image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection
@@ -26,7 +27,7 @@ resources:
 engine: markdown
 ---
 
-![Part 4 of 5 in the series An opinionated AI workflow.](feature_500_800.jpg){fig-alt="Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection of AI models"}
+![Part 4 of 5 in the series An opinionated AI workflow.](feature_500_800.jpg){.nolightbox fig-alt="Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection of AI models"}
 
 
 In [my last post](/posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/), I ranked models by cost, time, and accuracy. A ranking gives you one answer, but your questions aren't all alike. Semantic routing is a much-discussed way to get cheap, effective AI: a small classifier sends each question to the right model. I tested the idea on my own prompts, and for a solo developer with one 16 GB graphics processing unit (GPU), it didn't pay off.
@@ -59,7 +60,7 @@ I use four of them, listed here by the short names I gave them in LiteLLM (see "
 These routers choose dynamically: the model can change from one request to the next. They differ in what they choose from. Auto and the Pareto Code Router pick from OpenRouter's whole pool. Switchyard picks between two models you set in advance: a cheap one and a stronger one.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-1 style="display:block;"} ![OpenRouter benchmark matrix scoring hosted routers and Switchyard model pairs on five benchmarks, with a trophy marking the top score in each column](openrouter_2026-12-12_routing_index.webp){width="100%"}
+[]{#fig:fig-1 style="display:block;"} ![OpenRouter benchmark matrix scoring hosted routers and Switchyard model pairs on five benchmarks, with a trophy marking the top score in each column](openrouter_2026-12-12_routing_index.webp){.lightbox width="100%"}
 
 Figure 1: Source: OpenRouter (openrouter.ai), Model Routing Benchmarks. Screenshot taken December 12, 2026.
 :::

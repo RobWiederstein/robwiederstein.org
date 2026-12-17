@@ -11,6 +11,7 @@ categories:
 - model-selection
 - openrouter
 image: thumb.webp
+lightbox: true
 open-graph:
   image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier
@@ -26,7 +27,7 @@ resources:
 engine: markdown
 ---
 
-![Part 3 of 5 in the series An opinionated AI workflow.](feature_500_800.jpg){fig-alt="Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier in AI model selection"}
+![Part 3 of 5 in the series An opinionated AI workflow.](feature_500_800.jpg){.nolightbox fig-alt="Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier in AI model selection"}
 
 
 The **Pareto frontier** is the set of options where you can't improve one measure without making another worse. The idea comes from the Italian economist Vilfredo Pareto's work on efficiency.
@@ -48,7 +49,7 @@ The dotted Pareto line marks the frontier, and you want a model on or near it. A
 The cost axis is logarithmic, so equal distances represent equal ratios. Many people find these scales hard to read, so I avoid them unless I need to spread out the data, as this chart does.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-1 style="display:block;"} ![Artificial Analysis chart of Intelligence Index score against cost per task on a logarithmic scale, with OpenAI models highlighted along much of the dotted Pareto line](2026-12-05_artificialanalysis_intelligence-vs-cost.webp){width="100%"}
+[]{#fig:fig-1 style="display:block;"} ![Artificial Analysis chart of Intelligence Index score against cost per task on a logarithmic scale, with OpenAI models highlighted along much of the dotted Pareto line](2026-12-05_artificialanalysis_intelligence-vs-cost.webp){.lightbox width="100%"}
 
 Figure 1: Source: Artificial Analysis (artificialanalysis.ai). Screenshot taken December 5, 2026.
 :::
@@ -68,7 +69,7 @@ My guess is that low prices are part of a strategy to win revenue. Neither artic
 OpenRouter draws a similar chart but measures cost differently: the average price per 100 requests. The vertical axis is the Intelligence Index score, and the horizontal axis is price.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-2 style="display:block;"} ![OpenRouter chart plotting Intelligence Index scores against average price per 100 requests, with a dotted line marking the Pareto frontier](openrouter_2026-12-05_pareto_frontier.webp){width="100%"}
+[]{#fig:fig-2 style="display:block;"} ![OpenRouter chart plotting Intelligence Index scores against average price per 100 requests, with a dotted line marking the Pareto frontier](openrouter_2026-12-05_pareto_frontier.webp){.lightbox width="100%"}
 
 Figure 2: Source: OpenRouter (openrouter.ai), with Artificial Analysis Intelligence Index scores. Screenshot taken December 5, 2026.
 :::
@@ -125,7 +126,7 @@ Keep these limits in mind:
 Use [my app](https://apps.robwiederstein.org/openrouter/) to explore OpenRouter benchmarks yourself.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-3 style="display:block;"} ![OpenRouter benchmarks app showing the Deep SWE chart of accuracy against cost per task, with a frontier line, beside a table of models ranked by the index](2026-12-05_openrouter-app_deep-swe-benchmarks.webp){width="100%"}
+[]{#fig:fig-3 style="display:block;"} ![OpenRouter benchmarks app showing the Deep SWE chart of accuracy against cost per task, with a frontier line, beside a table of models ranked by the index](2026-12-05_openrouter-app_deep-swe-benchmarks.webp){.lightbox width="100%"}
 
 Figure 3: The app's Deep SWE view, using data from November 30, 2026.
 :::
