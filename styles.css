@@ -34,3 +34,6 @@
 .built-with { white-space: nowrap; }
 .footer-heart { color: var(--bs-link-color); vertical-align: -0.15em; }
 @media (min-width: 576px) { .nav-footer-center { min-width: max-content; } }
+.home-profile .avatar-link img { transition: transform .2s ease; }
+.home-profile .avatar-link:hover img, .home-profile .avatar-link:focus-visible img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .home-profile .avatar-link img { transition: none; } }
