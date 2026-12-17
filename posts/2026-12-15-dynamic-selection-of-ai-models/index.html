@@ -71,6 +71,9 @@ div.csl-indent {
 <link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-16367d63917480abdc96bceb175acac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -407,7 +410,7 @@ div.csl-indent {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="feature_500_800.jpg" class="img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection of AI models"></p>
+<p><img src="feature_500_800.jpg" class="nolightbox img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection of AI models"></p>
 <figcaption>Part 4 of 5 in the series An opinionated AI workflow.</figcaption>
 </figure>
 </div>
@@ -434,7 +437,7 @@ div.csl-indent {
 <h3 data-anchor-id="how-the-routers-compare">How the routers compare</h3>
 <p>These routers choose dynamically: the model can change from one request to the next. They differ in what they choose from. Auto and the Pareto Code Router pick from OpenRouter’s whole pool. Switchyard picks between two models you set in advance: a cheap one and a stronger one.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-1" style="display:block;"></span> <img src="openrouter_2026-12-12_routing_index.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="OpenRouter benchmark matrix scoring hosted routers and Switchyard model pairs on five benchmarks, with a trophy marking the top score in each column"></p>
+<p><span id="fig:fig-1" style="display:block;"></span> <a href="openrouter_2026-12-12_routing_index.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="OpenRouter benchmark matrix scoring hosted routers and Switchyard model pairs on five benchmarks, with a trophy marking the top score in each column"><img src="openrouter_2026-12-12_routing_index.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="OpenRouter benchmark matrix scoring hosted routers and Switchyard model pairs on five benchmarks, with a trophy marking the top score in each column"></a></p>
 <p>Figure 1: Source: OpenRouter (openrouter.ai), Model Routing Benchmarks. Screenshot taken December 12, 2026.</p>
 </div>
 <p>OpenRouter’s Model Routing Index combines quality, speed, and cost into one score from 0 to 10, relative to the best results on each benchmark. I set the weights to 30 percent quality, 35 percent speed, and 35 percent cost, close to the equal weighting in my app. A trophy marks the top score in each column, and a dash means there’s no result.</p>
@@ -1016,6 +1019,38 @@ I. Ong <em>et al.</em>, “RouteLLM: Learning to route LLMs with preference data
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

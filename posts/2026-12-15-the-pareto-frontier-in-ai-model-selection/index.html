@@ -71,6 +71,9 @@ div.csl-indent {
 <link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-16367d63917480abdc96bceb175acac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -409,7 +412,7 @@ div.csl-indent {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="feature_500_800.jpg" class="img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier in AI model selection"></p>
+<p><img src="feature_500_800.jpg" class="nolightbox img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier in AI model selection"></p>
 <figcaption>Part 3 of 5 in the series An opinionated AI workflow.</figcaption>
 </figure>
 </div>
@@ -426,7 +429,7 @@ div.csl-indent {
 <p>The dotted Pareto line marks the frontier, and you want a model on or near it. Artificial Analysis calls the shaded green area the “most attractive quadrant,” where scores are higher and costs are lower.</p>
 <p>The cost axis is logarithmic, so equal distances represent equal ratios. Many people find these scales hard to read, so I avoid them unless I need to spread out the data, as this chart does.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-1" style="display:block;"></span> <img src="2026-12-05_artificialanalysis_intelligence-vs-cost.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Artificial Analysis chart of Intelligence Index score against cost per task on a logarithmic scale, with OpenAI models highlighted along much of the dotted Pareto line"></p>
+<p><span id="fig:fig-1" style="display:block;"></span> <a href="2026-12-05_artificialanalysis_intelligence-vs-cost.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Artificial Analysis chart of Intelligence Index score against cost per task on a logarithmic scale, with OpenAI models highlighted along much of the dotted Pareto line"><img src="2026-12-05_artificialanalysis_intelligence-vs-cost.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Artificial Analysis chart of Intelligence Index score against cost per task on a logarithmic scale, with OpenAI models highlighted along much of the dotted Pareto line"></a></p>
 <p>Figure 1: Source: Artificial Analysis (artificialanalysis.ai). Screenshot taken December 5, 2026.</p>
 </div>
 <p>OpenAI dominates the frontier inside the green area. At the high end, Claude Fable 5.2 (Max) has the top score, at $26.54 per task.</p>
@@ -441,7 +444,7 @@ div.csl-indent {
 <h2 data-anchor-id="a-second-view-from-openrouter">A second view from OpenRouter</h2>
 <p>OpenRouter draws a similar chart but measures cost differently: the average price per 100 requests. The vertical axis is the Intelligence Index score, and the horizontal axis is price.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-2" style="display:block;"></span> <img src="openrouter_2026-12-05_pareto_frontier.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="OpenRouter chart plotting Intelligence Index scores against average price per 100 requests, with a dotted line marking the Pareto frontier"></p>
+<p><span id="fig:fig-2" style="display:block;"></span> <a href="openrouter_2026-12-05_pareto_frontier.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="OpenRouter chart plotting Intelligence Index scores against average price per 100 requests, with a dotted line marking the Pareto frontier"><img src="openrouter_2026-12-05_pareto_frontier.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="OpenRouter chart plotting Intelligence Index scores against average price per 100 requests, with a dotted line marking the Pareto frontier"></a></p>
 <p>Figure 2: Source: OpenRouter (openrouter.ai), with Artificial Analysis Intelligence Index scores. Screenshot taken December 5, 2026.</p>
 </div>
 <p><strong>GPT-6.2 Sol (Max)</strong> sits on this frontier. It scores 57 to Claude Fable 5.2’s 65, about 88 percent as high, at roughly 12 percent of the price.</p>
@@ -548,7 +551,7 @@ div.csl-indent {
 <h3 data-anchor-id="explore-the-data">Explore the data</h3>
 <p>Use <a href="https://apps.robwiederstein.org/openrouter/">my app</a> to explore OpenRouter benchmarks yourself.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-3" style="display:block;"></span> <img src="2026-12-05_openrouter-app_deep-swe-benchmarks.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="OpenRouter benchmarks app showing the Deep SWE chart of accuracy against cost per task, with a frontier line, beside a table of models ranked by the index"></p>
+<p><span id="fig:fig-3" style="display:block;"></span> <a href="2026-12-05_openrouter-app_deep-swe-benchmarks.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="OpenRouter benchmarks app showing the Deep SWE chart of accuracy against cost per task, with a frontier line, beside a table of models ranked by the index"><img src="2026-12-05_openrouter-app_deep-swe-benchmarks.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="OpenRouter benchmarks app showing the Deep SWE chart of accuracy against cost per task, with a frontier line, beside a table of models ranked by the index"></a></p>
 <p>Figure 3: The app’s Deep SWE view, using data from November 30, 2026.</p>
 </div>
 </section>
@@ -1151,6 +1154,38 @@ I. Ong <em>et al.</em>, “RouteLLM: Learning to route LLMs with preference data
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

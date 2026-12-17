@@ -51,6 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-16367d63917480abdc96bceb175acac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -387,7 +390,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="feature_500_800.jpg" class="img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 1 of 5: An opinionated AI stack"></p>
+<p><img src="feature_500_800.jpg" class="nolightbox img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 1 of 5: An opinionated AI stack"></p>
 <figcaption>Part 1 of 5 in the series An opinionated AI workflow.</figcaption>
 </figure>
 </div>
@@ -446,7 +449,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Open-weight doesn’t necessarily mean open source.</strong> The weights let you run the trained model. The creator may not share what you’d need to fully understand or reproduce it, such as training data, code, and documentation. Licensing terms also vary, so it’s worth checking what a model’s license permits.</p>
 <p>Open-weight models are taking a growing share of demand, at least on OpenRouter. Their share of tokens processed rose from about 34 percent in early December 2025 to about 73 percent in the latest week shown.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-1" style="display:block;"></span> <img src="openrouter_2026-12-05_open_weight_share.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="OpenRouter chart showing the weekly share of tokens processed by open-weight and closed-weight models, with the open-weight share rising over the past year"></p>
+<p><span id="fig:fig-1" style="display:block;"></span> <a href="openrouter_2026-12-05_open_weight_share.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="OpenRouter chart showing the weekly share of tokens processed by open-weight and closed-weight models, with the open-weight share rising over the past year"><img src="openrouter_2026-12-05_open_weight_share.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="OpenRouter chart showing the weekly share of tokens processed by open-weight and closed-weight models, with the open-weight share rising over the past year"></a></p>
 <p>Figure 1: Source: OpenRouter (openrouter.ai). Stealth models are excluded. Screenshot taken December 5, 2026.</p>
 </div>
 </section>
@@ -477,7 +480,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-anchor-id="an-integrated-ai-stack">An integrated AI stack</h2>
 <p>Here’s how these pieces fit together. After trying Gemini, ChatGPT, and Claude, I settled on a more modular stack. It lets me choose and switch models without rebuilding my setup. Some components are open source; others have different licensing terms or are hosted services.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-2" style="display:block;"></span> <img src="ai_stack_diagram.svg" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Diagram of my AI stack: Open WebUI connects to Ollama for local models, and both Open WebUI and OpenCode reach cloud models through LiteLLM, which sends requests to OpenRouter or directly to OpenAI"></p>
+<p><span id="fig:fig-2" style="display:block;"></span> <a href="ai_stack_diagram.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Diagram of my AI stack: Open WebUI connects to Ollama for local models, and both Open WebUI and OpenCode reach cloud models through LiteLLM, which sends requests to OpenRouter or directly to OpenAI"><img src="ai_stack_diagram.svg" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Diagram of my AI stack: Open WebUI connects to Ollama for local models, and both Open WebUI and OpenCode reach cloud models through LiteLLM, which sends requests to OpenRouter or directly to OpenAI"></a></p>
 <p>Figure 2: Open WebUI and OpenCode are the interfaces. Ollama runs models on my hardware. LiteLLM sends cloud requests to OpenRouter, or directly to OpenAI for GPT models.</p>
 </div>
 <table class="caption-top table">
@@ -959,6 +962,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

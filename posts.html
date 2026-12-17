@@ -79,7 +79,7 @@ ul.task-list li input[type="checkbox"] {
       valueNames: ['listing-image','listing-date','listing-title','listing-description','listing-categories','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       page: 10,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -111,7 +111,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -335,7 +335,8 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(63)</span></div><div class="category" data-category="YWk=">ai <span class="quarto-category-count">(5)</span></div><div class="category" data-category="YmlvbG9neQ==">biology <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmxvZ2Rvd24=">blogdown <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZHBseXI=">dplyr <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RFQ=">DT <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZWR1Y2F0aW9u">education <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZXBvY2gtYWk=">epoch-ai <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmxleGRhc2hib2FyZA==">flexdashboard <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Zm9yZWNhc3Q=">forecast <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2dhbmltYXRl">gganimate <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2dwbG90Mg==">ggplot2 <span class="quarto-category-count">(5)</span></div><div class="category" data-category="Z2ltcA==">gimp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z28=">go <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Z29sZW0=">golem <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aGFyZHdhcmU=">hardware <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aGVhbHRo">health <span class="quarto-category-count">(2)</span></div><div class="category" data-category="aHRtbHdpZGdldA==">htmlwidget <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aHVnbw==">hugo <span class="quarto-category-count">(4)</span></div><div class="category" data-category="aHVnby10aGVtZQ==">hugo-theme <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aWdyYXBo">igraph <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW1taWdyYXRpb24=">immigration <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bGVhZmxldA==">leaflet <span class="quarto-category-count">(8)</span></div><div class="category" data-category="bGlzdA==">list <span class="quarto-category-count">(6)</span></div><div class="category" data-category="bGxt">llm <span class="quarto-category-count">(5)</span></div><div class="category" data-category="bWFncml0dHI=">magrittr <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFwcw==">maps <span class="quarto-category-count">(3)</span></div><div class="category" data-category="bW9kZWwtc2VsZWN0aW9u">model-selection <span class="quarto-category-count">(3)</span></div><div class="category" data-category="b2xsYW1h">ollama <span class="quarto-category-count">(1)</span></div><div class="category" data-category="b3BlbnJvdXRlcg==">openrouter <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cGxvdGx5">plotly <span class="quarto-category-count">(2)</span></div><div class="category" data-category="cHJvZHVjdGl2aXR5">productivity <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHVycnI=">purrr <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cWdpcw==">qgis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(52)</span></div><div class="category" data-category="cmVhZHhs">readxl <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmlv">rio <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cnZlc3Q=">rvest <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2Y=">sf <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c2hpbnk=">shiny <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c2lnbWFqcw==">sigmajs <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c3RyaW5ncg==">stringr <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGliYmxl">tibble <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGlkeXI=">tidyr <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dGlkeXRleHQ=">tidytext <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dHJlbGxpc2NvcGU=">trelliscope <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHM=">ts <span class="quarto-category-count">(2)</span></div><div class="category" data-category="d29yZGNsb3Vk">wordcloud <span class="quarto-category-count">(1)</span></div><div class="category" data-category="eGxtMg==">xlm2 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="eG1s">xml <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Wm90ZXJv">Zotero <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -370,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="YWklMkNsbG0lMkNwcm9kdWN0aXZpdHklMkNlcG9jaC1haQ==" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634711" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4369">
+<div class="quarto-post image-right" data-index="0" data-categories="YWklMkNsbG0lMkNwcm9kdWN0aXZpdHklMkNlcG9jaC1haQ==" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797545238367" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="22" data-listing-word-count-sort="4373">
 <div class="thumbnail"><a href="./posts/2026-12-15-good-enough-ai/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/2026-12-15-good-enough-ai/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI">
@@ -406,7 +407,7 @@ Dec 15, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24lMkNvcGVucm91dGVy" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634709" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3511">
+<div class="quarto-post image-right" data-index="1" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24lMkNvcGVucm91dGVy" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797545238367" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3513">
 <div class="thumbnail"><a href="./posts/2026-12-15-dynamic-selection-of-ai-models/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/2026-12-15-dynamic-selection-of-ai-models/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection of AI models">
@@ -442,7 +443,7 @@ Dec 15, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24lMkNvcGVucm91dGVy" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634712" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3791">
+<div class="quarto-post image-right" data-index="2" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24lMkNvcGVucm91dGVy" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797545238368" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3795">
 <div class="thumbnail"><a href="./posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier in AI model selection">
@@ -478,7 +479,7 @@ Dec 15, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24=" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634708" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3509">
+<div class="quarto-post image-right" data-index="3" data-categories="YWklMkNsbG0lMkNtb2RlbC1zZWxlY3Rpb24=" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797545297231" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3509">
 <div class="thumbnail"><a href="./posts/2026-12-15-being-thrifty-in-ai-model-selection/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/2026-12-15-being-thrifty-in-ai-model-selection/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 2 of 5: Being thrifty in AI model selection">
@@ -512,7 +513,7 @@ Dec 15, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="YWklMkNsbG0lMkNvcGVucm91dGVyJTJDb2xsYW1h" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797515634707" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3950">
+<div class="quarto-post image-right" data-index="4" data-categories="YWklMkNsbG0lMkNvcGVucm91dGVyJTJDb2xsYW1h" data-listing-date-sort="1797292800000" data-listing-file-modified-sort="1797545238365" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="20" data-listing-word-count-sort="3953">
 <div class="thumbnail"><a href="./posts/2026-12-15-an-opinionated-ai-stack/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/2026-12-15-an-opinionated-ai-stack/thumb.webp" class="thumbnail-image" style="height: 120px;" alt="Title card: An opinionated AI workflow, part 1 of 5: An opinionated AI stack">

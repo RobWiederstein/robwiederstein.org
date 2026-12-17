@@ -71,6 +71,9 @@ div.csl-indent {
 <link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-16367d63917480abdc96bceb175acac9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -408,7 +411,7 @@ div.csl-indent {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="feature_500_800.jpg" class="img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI"></p>
+<p><img src="feature_500_800.jpg" class="nolightbox img-fluid figure-img" alt="Title card: An opinionated AI workflow, part 5 of 5: Good enough AI"></p>
 <figcaption>Part 5 of 5 in the series An opinionated AI workflow.</figcaption>
 </figure>
 </div>
@@ -442,7 +445,7 @@ div.csl-indent {
 <p>Epoch AI’s <a href="https://epoch.ai/trends">trends page</a>, updated November 5, 2026, covers training compute, training costs, chip performance, context windows, and consumer hardware. Here, I’ll focus on capabilities.</p>
 <p>Epoch AI has argued that progress is speeding up. One of its charts, titled “AI capabilities progress has sped up,” shows the best models gaining 8.3 points a year on its index before 2024 and 15.5 points a year after. The index, shown on the vertical axis, combines results from many benchmarks into one score, scaled so that Claude 3.5 Sonnet scores 130 and GPT-5 scores 150. Its trends page makes the same case with two slope lines. One is fit to the best models without reasoning, which gained about 6 points a year. The other starts when reasoning models arrived in late 2024 and climbs about 14 points a year.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-1" style="display:block;"></span> <img src="epoch_eci_frontier_trend.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Epoch AI chart of the Epoch Capabilities Index from 2023 to 2027, showing the best non-reasoning models gaining about 6 points a year and the best reasoning models gaining about 14 points a year since late 2024, with other releases scattered below"></p>
+<p><span id="fig:fig-1" style="display:block;"></span> <a href="epoch_eci_frontier_trend.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Epoch AI chart of the Epoch Capabilities Index from 2023 to 2027, showing the best non-reasoning models gaining about 6 points a year and the best reasoning models gaining about 14 points a year since late 2024, with other releases scattered below"><img src="epoch_eci_frontier_trend.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Epoch AI chart of the Epoch Capabilities Index from 2023 to 2027, showing the best non-reasoning models gaining about 6 points a year and the best reasoning models gaining about 14 points a year since late 2024, with other releases scattered below"></a></p>
 <p>Figure 1: Source: Epoch AI, <a href="https://epoch.ai/trends">trends</a>, CC BY.</p>
 </div>
 </section>
@@ -451,7 +454,7 @@ div.csl-indent {
 <p>Paul Kedrosky, an investor and analyst, disagrees. He argues that the jump comes from picking only the top models and choosing where to split the line. When he uses all of Epoch’s data and controls for who built each model, he finds no statistically significant break in the trend (p = 0.615). “There is no evidence that model progress recently re-accelerated,” he writes. “The data are consistent with a continuing linear trend” <span class="citation"><a href="#ref-kedrosky_ai_2026">[4]</a></span>.</p>
 <p>The full set of models shows no upward curve. The top scores climb at a steady rate.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-2" style="display:block;"></span> <img src="epoch_eci_over_time.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Epoch AI chart of the Epoch Capabilities Index for 253 models released from early 2023 to late 2026, showing top scores rising steadily from about 120 to about 172 while the spread between the strongest and weakest models narrows"></p>
+<p><span id="fig:fig-2" style="display:block;"></span> <a href="epoch_eci_over_time.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Epoch AI chart of the Epoch Capabilities Index for 253 models released from early 2023 to late 2026, showing top scores rising steadily from about 120 to about 172 while the spread between the strongest and weakest models narrows"><img src="epoch_eci_over_time.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Epoch AI chart of the Epoch Capabilities Index for 253 models released from early 2023 to late 2026, showing top scores rising steadily from about 120 to about 172 while the spread between the strongest and weakest models narrows"></a></p>
 <p>Figure 2: Source: Epoch AI, <a href="https://epoch.ai/eci">Epoch Capabilities Index</a>, CC BY.</p>
 </div>
 </section>
@@ -495,7 +498,7 @@ div.csl-indent {
 <p><em>R² measures how closely the points follow the line, from 0 (not at all) to 1 (exactly). The “Before o1” row covers only five models over five months, so treat it as rough. Data: Epoch AI, CC BY, downloaded December 14, 2026.</em></p>
 <p>My slope since o1 is a little steeper than Epoch’s because I count only record-setting models and use newer data.</p>
 <div class="figure" style="text-align: center">
-<p><span id="fig:fig-3" style="display:block;"></span> <img src="epoch_eci_frontier_gpt4_dropped.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Chart of the Epoch Capabilities Index from 2023 to 2027 with GPT-4 excluded from the non-reasoning fit. The best non-reasoning models gain about 11 points a year and the best reasoning models about 14 points a year. A dotted line shows Epoch's original non-reasoning fit with GPT-4, at about 6 points a year"></p>
+<p><span id="fig:fig-3" style="display:block;"></span> <a href="epoch_eci_frontier_gpt4_dropped.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Chart of the Epoch Capabilities Index from 2023 to 2027 with GPT-4 excluded from the non-reasoning fit. The best non-reasoning models gain about 11 points a year and the best reasoning models about 14 points a year. A dotted line shows Epoch's original non-reasoning fit with GPT-4, at about 6 points a year"><img src="epoch_eci_frontier_gpt4_dropped.webp" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Chart of the Epoch Capabilities Index from 2023 to 2027 with GPT-4 excluded from the non-reasoning fit. The best non-reasoning models gain about 11 points a year and the best reasoning models about 14 points a year. A dotted line shows Epoch's original non-reasoning fit with GPT-4, at about 6 points a year"></a></p>
 <p>Figure 3: Source: Author’s refit of Epoch AI’s <a href="https://epoch.ai/trends">ECI frontier trend</a> data, CC BY.</p>
 </div>
 <p>Without GPT-4, non-reasoning models gained about 11 points a year, not 6. (Regression diagnostics flag GPT-4 as highly influential, with a Cook’s distance of 8.1 against a common cutoff of 1; a Theil-Sen fit, which limits any one point’s influence, gives 10.9 with GPT-4 included.)</p>
@@ -1098,6 +1101,38 @@ P. Villalobos, A. Ho, J. Sevilla, T. Besiroglu, L. Heim, and M. Hobbhahn, “Wil
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
