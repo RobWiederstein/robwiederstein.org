@@ -52,9 +52,14 @@ try:
     msgs = [m for m in json.loads(raw[raw.index("{"):])["messages"] if m["type"] == "error"]
 except (ValueError, KeyError):
     msgs = []
+# Quarto's own template markup; browsers ignore it, we can't fix it
+QUARTO = ("append-hash", "quarto-text-highlighting-styles", "quarto-bootstrap")
+quarto_msgs = [m for m in msgs if any(q in m["message"] for q in QUARTO)]
+msgs = [m for m in msgs if m not in quarto_msgs]
 pages_bad = collections.Counter(m["url"].split("/site/", 1)[-1] for m in msgs)
 kinds = collections.Counter(re.sub(r"“[^”]*”", "“…”", m["message"])[:110] for m in msgs)
 lines.append(f"- HTML errors: {len(msgs)} on {len(pages_bad)} pages {mark(not msgs)}")
+lines.append(f"    - not counted: {len(quarto_msgs)} from Quarto's own template")
 for k, n in kinds.most_common(8):
     lines.append(f"    - {n} x {k}")
 
