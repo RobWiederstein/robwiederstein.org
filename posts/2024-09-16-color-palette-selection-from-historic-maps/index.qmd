@@ -18,7 +18,7 @@ resources:
 engine: markdown
 ---
 
-![A rendering of Besancon-Planoise, France 1780](Besancon-Planoise_Cassini_map.jpg){fig-alt="Cassini map of Besancon France 1780"}
+![A rendering of Besancon-Planoise, France 1780](Besancon-Planoise_Cassini_map.webp){fig-alt="Cassini map of Besancon France 1780"}
 
 
 # Overview
@@ -60,7 +60,7 @@ As a side note, a multinational sponsored satellite was named "Cassini-Huygens" 
 My first effort at downloading the Open Street Maps was using the QGIS plugin "OSMDownloader". The download via the plugin was a large file size and created layers by geometry type. Rather than hack a column for conditional coloring, I chose to download the tiles via [bbbike](https://extract.bbbike.org/). The change in source had the benefit of having 8 layers of data: places, points, railroads, roads, waterways, building, landuse and natural. Below is a copy of the "bbbike" tiles download window.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-1 style="display:block;"} ![While difficult to see, the bounding box includes Besancon, France. The tool notifies you by email when the tiles have been downloaded. 2 to 7 minutes is a common preparation time.](bbbike_osm_downloader_besancon.png){width="100%"}
+[]{#fig:unnamed-chunk-1 style="display:block;"} ![While difficult to see, the bounding box includes Besancon, France. The tool notifies you by email when the tiles have been downloaded. 2 to 7 minutes is a common preparation time.](bbbike_osm_downloader_besancon.webp){width="100%"}
 
 Figure 1: While difficult to see, the bounding box includes Besancon, France. The tool notifies you by email when the tiles have been downloaded. 2 to 7 minutes is a common preparation time.
 :::
@@ -74,7 +74,7 @@ There are at least two ways to generate a color palette from the Cassini map of 
 The first way is to use an online tool called "Image Color Summarizer." The [Image Color Summarizer](https://mk.bcgsc.ca/color-summarizer/?) only analyzes a 200 x 200 pixel image; however, it can be downloaded and used from the command line too. The results will sample the pixels and provide the user an average color for the number of samples chosen. The results also include a percentage of the pixels from within the image. The tool will provide the representative colours of the image. You can then paste the hex code into QGIS.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-2 style="display:block;"} ![The image color summarizer displays the frequency of color in descending order. This can be useful in color selection later.](img_color_analysis.png){width="100%"}
+[]{#fig:unnamed-chunk-2 style="display:block;"} ![The image color summarizer displays the frequency of color in descending order. This can be useful in color selection later.](img_color_analysis.webp){width="100%"}
 
 Figure 2: The image color summarizer displays the frequency of color in descending order. This can be useful in color selection later.
 :::
@@ -85,7 +85,7 @@ GIMP (GNU Image Manipulation Program) is a free, open-source image editing progr
 
 - First, go to `Image > Mode > Indexed` and then hit "Convert".
 
-![](gimp_convert_img_indx_colors.png){width="50%" style="display: block; margin: auto;"}
+![](gimp_convert_img_indx_colors.webp){width="50%" style="display: block; margin: auto;"}
 
 - Second, go to `Windows > Dockable Dialogs > Colormap`. You'll see the palette generated from the image.
 
@@ -100,7 +100,7 @@ First, load the OSM tiles.
 Second, load the Cassini color palette. You'll have to set a projection and then hit pan so that you can see the palette on the map. We're going to include the palette as project colors in the "Properties" menu.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-5 style="display:block;"} ![Note that the file extension is a \'png\' and it was rotated 90 degrees to make it easier to work with.](qgis_cassini_palette_import.png){width="100%"}
+[]{#fig:unnamed-chunk-5 style="display:block;"} ![Note that the file extension is a \'png\' and it was rotated 90 degrees to make it easier to work with.](qgis_cassini_palette_import.webp){width="100%"}
 
 Figure 3: Note that the file extension is a 'png' and it was rotated 90 degrees to make it easier to work with.
 :::
@@ -108,7 +108,7 @@ Figure 3: Note that the file extension is a 'png' and it was rotated 90 degrees 
 Third, add the colors to the project properties colors. You need to understand that the colors are not added by mouse click, but by the pressing of the space bar. This was repeated 16 times. One nice feature is that the label allows you to specify what the color will be used for.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-6 style="display:block;"} ![It may take you a while to add the first couple of colors and become familiar with the workflow. The overall time took about 5 minutes.](qgis_add_proj_colors.png){width="100%"}
+[]{#fig:unnamed-chunk-6 style="display:block;"} ![It may take you a while to add the first couple of colors and become familiar with the workflow. The overall time took about 5 minutes.](qgis_add_proj_colors.webp){width="100%"}
 
 Figure 4: It may take you a while to add the first couple of colors and become familiar with the workflow. The overall time took about 5 minutes.
 :::
@@ -116,7 +116,7 @@ Figure 4: It may take you a while to add the first couple of colors and become f
 Fourth, beginning with only one layer, in the "Properties" menu, switch the symbol from "Single Symbol" to "Categorized", set the value box to "type", hit the "Classify" button and click "OK".
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-7 style="display:block;"} ![Change the layer features to be colored by the value in the type column.](qgis_classify_symbols_by_type.png){width="100%"}
+[]{#fig:unnamed-chunk-7 style="display:block;"} ![Change the layer features to be colored by the value in the type column.](qgis_classify_symbols_by_type.webp){width="100%"}
 
 Figure 5: Change the layer features to be colored by the value in the type column.
 :::
@@ -124,7 +124,7 @@ Figure 5: Change the layer features to be colored by the value in the type colum
 After inspection of the layer, double click on the layer and reopen the "Properties" menu to switch out the randomly selected colors for the Cassini palette. Double-click on the feature, doublic click on the color, select the project colors drop-down menu and choose the color that Cassini might have used. I chose a blue, but experimented quite a bit.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-8 style="display:block;"} ![Substitute colors for Cassini Palette in the project palette.](qgis_change_symbol_color.png){width="100%"}
+[]{#fig:unnamed-chunk-8 style="display:block;"} ![Substitute colors for Cassini Palette in the project palette.](qgis_change_symbol_color.webp){width="100%"}
 
 Figure 6: Substitute colors for Cassini Palette in the project palette.
 :::
@@ -133,11 +133,11 @@ Figure 6: Substitute colors for Cassini Palette in the project palette.
 
 ## Before
 
-![](Besancon-Planoise_Cassini_map.jpg){width="100%" style="display: block; margin: auto;"}
+![](Besancon-Planoise_Cassini_map.webp){width="100%" style="display: block; margin: auto;"}
 
 ## After
 
-![](besancon.png){width="100%" style="display: block; margin: auto;"}
+![](besancon.webp){width="100%" style="display: block; margin: auto;"}
 
 # Conclusion
 

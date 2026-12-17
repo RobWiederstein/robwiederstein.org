@@ -20,10 +20,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Welcome!](feature.jpg){fig-alt="Welcome to Alexandria Virginia"}
+![Welcome!](feature.webp){fig-alt="Welcome to Alexandria Virginia"}
 
 
 # Overview

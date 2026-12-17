@@ -17,6 +17,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -72,13 +73,13 @@ str(gh_repos[[1]][[1]], max.level = 1, list.len = 10)
 The Rstudio environment offers a several helpful tools. In the course of writing this, I discovered some very helpful features.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:str-screenshot style="display:block;"} ![A large list. The red arrow on the left points to the blue drop-down to see the list. The red arrow on the right shows the magnifying glass to inspect the list.](str-environment.png){width="664"}
+[]{#fig:str-screenshot style="display:block;"} ![A large list. The red arrow on the left points to the blue drop-down to see the list. The red arrow on the right shows the magnifying glass to inspect the list.](str-environment.webp){width="664"}
 
 Figure 1: A large list. The red arrow on the left points to the blue drop-down to see the list. The red arrow on the right shows the magnifying glass to inspect the list.
 :::
 
 ::: {.figure style="text-align: center"}
-[]{#fig:inspection-window style="display:block;"} ![After clicking on the magnifying glass, a viewer window will open. The red rectangle shows the blue dropdown boxes for further inspection of the lists.](list-screen.png){width="423"}
+[]{#fig:inspection-window style="display:block;"} ![After clicking on the magnifying glass, a viewer window will open. The red rectangle shows the blue dropdown boxes for further inspection of the lists.](list-screen.webp){width="423"}
 
 Figure 2: After clicking on the magnifying glass, a viewer window will open. The red rectangle shows the blue dropdown boxes for further inspection of the lists.
 :::

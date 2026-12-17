@@ -18,6 +18,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -25,7 +26,7 @@ engine: markdown
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![Shiny allows interactive applications to be made in R.](feature.jpg){fig-alt="shiny application logo"}
+![Shiny allows interactive applications to be made in R.](feature.webp){fig-alt="shiny application logo"}
 
 
 # Overview

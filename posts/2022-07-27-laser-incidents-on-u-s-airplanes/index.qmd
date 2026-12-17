@@ -18,10 +18,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Green lasers are commonly used in targeting U.S. aircraft](feature.jpg){fig-alt="green laser"}
+![Green lasers are commonly used in targeting U.S. aircraft](feature.webp){fig-alt="green laser"}
 
 
 # Overview
@@ -82,7 +83,7 @@ The absolute values or laser report count by day did not work well. Instead, the
 
 Days that are bright red are days where the daily count greatly exceeded the annual average. November 5, 2020, was the day where the most laser incidents were reported over the entire period examined. The 54 incidents occurred on the day prior to November 6, 2020. That day was an election day for the U.S. presidency. (Trump-Biden).
 
-![](index_files/figure-html/calendar-heatmap-1.svg){width="576" height="100%" style="display: block; margin: auto;"}
+![](index_files/figure-html/calendar-heatmap-1.webp){width="576" height="100%" style="display: block; margin: auto;"}
 
 ## Seasonal Plot
 
@@ -108,7 +109,7 @@ The grey bars to the right of each panel show the relative scales of the compone
 
 Five forecasting models were fit to the data. The models were naive, seasonal naive, mean, ets and arima. When ranked by the mean average error, the ets model had the best fit. The forecast for the next 12 months of laser incidents yielded the following plot:
 
-![](forecast.png){width="90%" style="display: block; margin: auto;"}
+![](forecast.webp){width="90%" style="display: block; margin: auto;"}
 
 # Conclusion
 

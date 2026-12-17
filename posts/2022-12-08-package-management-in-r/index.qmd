@@ -18,10 +18,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Manage your packages before they manage you.  Photo by CHUTTERSNAP on Unsplash.](feature.jpg){fig-alt="dozens of cardboard boxes"}
+![Manage your packages before they manage you.  Photo by CHUTTERSNAP on Unsplash.](feature.webp){fig-alt="dozens of cardboard boxes"}
 
 
 # Overview
@@ -89,7 +90,7 @@ When you create a package, you are working on its **source** code. An R package 
 
 The `renv` package is the successor to `packrat` and is available in Rstudio version RStudio 2022.07.2. When choosing to create a package, a checkbox will appear that allows for `renv` to be installed.
 
-![](renv.png){width="477" style="display: block; margin: auto;"}
+![](renv.webp){width="477" style="display: block; margin: auto;"}
 
 More information is available on the [website](https://rstudio.github.io/renv/). I'm used to just calling `library(package)` or `package::function()`. When using `renv` you have to install it first even though it's already in your local library.
 

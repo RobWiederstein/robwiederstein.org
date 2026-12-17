@@ -17,6 +17,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -24,7 +25,7 @@ engine: markdown
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![Image by Wisconsin Historical Society.  Cropped and rescaled from original.](feature.jpg){fig-alt="wisconsin shipwreck"}
+![Image by Wisconsin Historical Society.  Cropped and rescaled from original.](feature.webp){fig-alt="wisconsin shipwreck"}
 
 
 # Map {#section-map}

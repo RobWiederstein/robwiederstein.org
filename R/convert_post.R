@@ -56,7 +56,7 @@ new_fm <- list(
   image = image,
   `image-alt` = header$alt,
   # files Quarto can't see as links (widget iframes, raw HTML)
-  resources = list("*_files/**", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.svg"),
+  resources = list("*_files/**", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.svg", "*.webp"),
   engine = "markdown",
   draft = if (isTRUE(fm$draft) || identical(fm$draft, "yes")) TRUE
 )

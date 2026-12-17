@@ -18,10 +18,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Photo by Daniel Olah on Unsplash.](feature.jpg){fig-alt="swirled primary colors"}
+![Photo by Daniel Olah on Unsplash.](feature.webp){fig-alt="swirled primary colors"}
 
 
 # Overview
@@ -153,13 +154,13 @@ For additional palettes, run `hcl_palettes()`.
 
 # Sample Plots
 
-![](index_files/figure-html/sample-plots-1.svg){width="576" style="display: block; margin: auto;"}
+![](index_files/figure-html/sample-plots-1.webp){width="576" style="display: block; margin: auto;"}
 
 # Accessibility
 
 Color is helpful if the viewer can see it. However, many people have some form of color blindness with men at greater risk. Red--green color blindness affects up to 1 in 12 males (8%) and 1 in 200 females (0.5%). [Wikipedia, Color Blindness](https://en.wikipedia.org/wiki/Color_blindness).
 
-[![](color_blind_test.png){width="90%" style="display: block; margin: auto;"}](https://www.colorblindnesstest.org/ishihara-test/)
+[![](color_blind_test.webp){width="90%" style="display: block; margin: auto;"}](https://www.colorblindnesstest.org/ishihara-test/)
 
 Generating palettes can accomodate color blind viewers. A graphical user interface at <https://hclwizard.org> shows what colorblind viewers see.
 

@@ -23,6 +23,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -32,7 +33,7 @@ engine: markdown
 <link href="index_files/lightable/lightable.css" rel="stylesheet" />
 ```
 
-![Post office in Botto, Kentucky circa 1940 by Marion Wolcot, Library of Congress.  Cropped and rescaled.](feature.jpg){fig-alt="rural post office"}
+![Post office in Botto, Kentucky circa 1940 by Marion Wolcot, Library of Congress.  Cropped and rescaled.](feature.webp){fig-alt="rural post office"}
 
 
 # Introduction

@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -26,7 +27,7 @@ engine: markdown
 <script src="index.en_files/header-attrs/header-attrs.js"></script>
 ```
 
-![Hugo is the preferred static site generator for blogdown.](feature.jpg){fig-alt="hugo and blogdown logos"}
+![Hugo is the preferred static site generator for blogdown.](feature.webp){fig-alt="hugo and blogdown logos"}
 
 
 # Introduction

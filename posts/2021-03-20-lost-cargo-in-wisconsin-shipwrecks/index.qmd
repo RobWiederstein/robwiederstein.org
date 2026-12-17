@@ -21,6 +21,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -35,7 +36,7 @@ engine: markdown
 <link href="index_files/lightable/lightable.css" rel="stylesheet" />
 ```
 
-![Lumber was the word that appeared with the greatest frequency.](feature.jpg){fig-alt="wordcloud"}
+![Lumber was the word that appeared with the greatest frequency.](feature.webp){fig-alt="wordcloud"}
 
 
 :::: {.figure style="text-align: center"}

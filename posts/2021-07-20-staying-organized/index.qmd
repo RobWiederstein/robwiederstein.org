@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -26,7 +27,7 @@ engine: markdown
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![My code starts to look like this at line 40.  Photo by Rick Mason on Unsplash.](feature.jpg){fig-alt="jumbled lego blocks"}
+![My code starts to look like this at line 40.  Photo by Rick Mason on Unsplash.](feature.webp){fig-alt="jumbled lego blocks"}
 
 
 # Overview
@@ -75,7 +76,7 @@ My workflow pipeline almost always follows the outline below:
 # Workspace
 
 ::: {.figure style="text-align: center"}
-[]{#fig:workspace-screenshot} ![Notice the down arrows beside the line numbers and the button for the outline pane.](outline-view.png){width="100%"}
+[]{#fig:workspace-screenshot} ![Notice the down arrows beside the line numbers and the button for the outline pane.](outline-view.webp){width="100%"}
 
 Figure 1: Notice the down arrows beside the line numbers and the button for the outline pane.
 :::

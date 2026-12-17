@@ -17,10 +17,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Plot of Australian Production](aus_production_cum_pct.jpg){fig-alt="plot of aus_production"}
+![Plot of Australian Production](aus_production_cum_pct.webp){fig-alt="plot of aus_production"}
 
 
 # Overview

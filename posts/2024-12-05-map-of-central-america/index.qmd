@@ -19,10 +19,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Map of Central America](ca_mdfd.png){fig-alt=""}
+![Map of Central America](ca_mdfd.webp){fig-alt=""}
 
 
 # Overview

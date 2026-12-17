@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -31,7 +32,7 @@ engine: markdown
 <script src="https://gist.github.com/RobWiederstein/a85731e45d6a88cf3496c25b55cf97e4.js"></script>
 ```
 
-![The tidymodels packages](feature.jpg){fig-alt="tidymodels packages"}
+![The tidymodels packages](feature.webp){fig-alt="tidymodels packages"}
 
 
 # Overview
@@ -43,7 +44,7 @@ There's a set of five tutorials in the `tidymodel` to get you started. They're e
 They've been included as gist embeds so the text can be copied and pasted into your script. Make sure to hit the outline button in Rstudio so you can see the outline headings.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:outline-feature} ![Show document outline button in Rstudio](outline-pic.png){width="90%"}
+[]{#fig:outline-feature} ![Show document outline button in Rstudio](outline-pic.webp){width="90%"}
 
 Figure 1: Show document outline button in Rstudio
 :::

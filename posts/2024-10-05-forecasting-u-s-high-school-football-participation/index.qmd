@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -35,7 +36,7 @@ engine: markdown
 <script src="index_files/crosstalk/js/crosstalk.min.js"></script>
 ```
 
-![Traditional American football helmet to protect players against injury.](helmet_500_x_800.jpg){fig-alt="football helmet"}
+![Traditional American football helmet to protect players against injury.](helmet_500_x_800.webp){fig-alt="football helmet"}
 
 
 # Overview
@@ -53,7 +54,7 @@ Data is like water in the desert: if you waste it, you will ultimately regret it
 Below are the boxplots of the number of players per 100 students with and without outliers. Of particular concern were the numbers being reported out of Mississippi and Alabama. Not only were they outliers, but their distance from the mean was increasing over time. I was particulary interested in how the outliers impacted the final year of data because it shows an increase.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-1 style="display:block;"} ![(A) Outliers. Y-axis is in number of players per 100 students and was limited to 30. 2005 was problematic in that North Carolina contained a value of 586. (B) Outliers Identified. Y-axis is in number of deviations from the mean. Note the prevalence of Mississippi and Alabama as outliers. (C) Outliers Removed. Y-axis is reset to number of players per 100 students.](pp100_boxplots.jpg){width="100%"}
+[]{#fig:unnamed-chunk-1 style="display:block;"} ![(A) Outliers. Y-axis is in number of players per 100 students and was limited to 30. 2005 was problematic in that North Carolina contained a value of 586. (B) Outliers Identified. Y-axis is in number of deviations from the mean. Note the prevalence of Mississippi and Alabama as outliers. (C) Outliers Removed. Y-axis is reset to number of players per 100 students.](pp100_boxplots.webp){width="100%"}
 
 Figure 1: (A) Outliers. Y-axis is in number of players per 100 students and was limited to 30. 2005 was problematic in that North Carolina contained a value of 586. (B) Outliers Identified. Y-axis is in number of deviations from the mean. Note the prevalence of Mississippi and Alabama as outliers. (C) Outliers Removed. Y-axis is reset to number of players per 100 students.
 :::
@@ -61,7 +62,7 @@ Figure 1: (A) Outliers. Y-axis is in number of players per 100 students and was 
 In 2022, Alabama reported a raw participation rate of 16.97 and Mississippi a rate of 19.91 which converts to a standardized Z-score of 3.36 for Alabama and 4.33 for Mississippi. With a mean of 6.88 and a standard deviation of 3.01, the probability of observing a value greater than Alabama is one in 263 and Mississippi is one in 100,000.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-2 style="display:block;"} ![The number of players per 100 students is shown with and without outliers. The trend line where outliers are removed is shown in black and the trend line where outliers are retained are shown in blue.](trend_w_outliers.jpg){width="100%"}
+[]{#fig:unnamed-chunk-2 style="display:block;"} ![The number of players per 100 students is shown with and without outliers. The trend line where outliers are removed is shown in black and the trend line where outliers are retained are shown in blue.](trend_w_outliers.webp){width="100%"}
 
 Figure 2: The number of players per 100 students is shown with and without outliers. The trend line where outliers are removed is shown in black and the trend line where outliers are retained are shown in blue.
 :::
@@ -71,7 +72,7 @@ Figure 2: The number of players per 100 students is shown with and without outli
 Nine models were fit to the data. Some of the model choices like "Mean" were included knowing that it was an unlikely candidate for a good fit. Other more sophisticated models like ARIMA, ETS, and prophet were included too. The models forecast the final 5 years of the test data and were compared to the actual values.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-3 style="display:block;"} ![Actual Data is show in black. Models are shown in color. The ARIMA model, shown in red, was the to performing model.](forecast_models_compared.jpg){width="100%"}
+[]{#fig:unnamed-chunk-3 style="display:block;"} ![Actual Data is show in black. Models are shown in color. The ARIMA model, shown in red, was the to performing model.](forecast_models_compared.webp){width="100%"}
 
 Figure 3: Actual Data is show in black. Models are shown in color. The ARIMA model, shown in red, was the to performing model.
 :::
@@ -88,7 +89,7 @@ The prophet model was the best performing model on the different metrics. When c
 After fitting the model to the data, and then applying to the test set, the model is applied the entire dataset and forecasts the number of players per 100 students for the next five years. The forecast predicts a continuing negative trend line though perhaps at a less steep decline. The forecasted number of players per 100 students is shown below.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-5 style="display:block;"} ![The forecasted number of players per 100 students is shown for the next five years.](football_participation_forecast.jpg){width="100%"}
+[]{#fig:unnamed-chunk-5 style="display:block;"} ![The forecasted number of players per 100 students is shown for the next five years.](football_participation_forecast.webp){width="100%"}
 
 Figure 4: The forecasted number of players per 100 students is shown for the next five years.
 :::

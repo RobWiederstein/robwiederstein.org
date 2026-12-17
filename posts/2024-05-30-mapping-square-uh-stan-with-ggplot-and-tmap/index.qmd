@@ -17,6 +17,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 draft: yes
 ---
@@ -217,7 +218,7 @@ theme(panel.grid.major = element_line(
 
 Creation of the plot was straightforward and comforting as I've grown accustomed to the `ggplot2` syntax. Now on to `tmap`!
 
-![](img/square-uh-stan_ggplot.jpg){width="75%" style="display: block; margin: auto;"}
+![](img/square-uh-stan_ggplot.webp){width="75%" style="display: block; margin: auto;"}
 
 # Tmap
 
@@ -285,7 +286,7 @@ tm_shape(pm_sfc_wgs_df) +
 
 I had a lot of difficulty working with the development package and the documentation available online. Eventually, the end product came very close to what I expected. The map "title" was really far away from the plotting area so to solve it, I inserted the title within the frame. Axes labels were another difficult area and the documentation wasn't very helpful.
 
-![](img/square-uh-stan_tmap.png){width="75%" style="display: block; margin: auto;"}
+![](img/square-uh-stan_tmap.webp){width="75%" style="display: block; margin: auto;"}
 
 # Conclusion
 

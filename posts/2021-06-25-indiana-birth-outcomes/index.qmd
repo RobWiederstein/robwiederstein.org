@@ -18,6 +18,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -28,7 +29,7 @@ engine: markdown
 <script src="index_files/widgetframe-binding/widgetframe.js"></script>
 ```
 
-![Photo by Luis Arias on Unsplash. Photo cropped and rescaled from original.](feature.jpg){fig-alt="young children playing"}
+![Photo by Luis Arias on Unsplash. Photo cropped and rescaled from original.](feature.webp){fig-alt="young children playing"}
 
 
 # Overview

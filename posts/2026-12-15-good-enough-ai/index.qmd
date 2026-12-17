@@ -21,6 +21,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -70,7 +71,7 @@ Epoch AI's [trends page](https://epoch.ai/trends), updated November 5, 2026, cov
 Epoch AI has argued that progress is speeding up. One of its charts, titled "AI capabilities progress has sped up," shows the best models gaining 8.3 points a year on its index before 2024 and 15.5 points a year after. The index, shown on the vertical axis, combines results from many benchmarks into one score, scaled so that Claude 3.5 Sonnet scores 130 and GPT-5 scores 150. Its trends page makes the same case with two slope lines. One is fit to the best models without reasoning, which gained about 6 points a year. The other starts when reasoning models arrived in late 2024 and climbs about 14 points a year.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-1 style="display:block;"} ![Epoch AI chart of the Epoch Capabilities Index from 2023 to 2027, showing the best non-reasoning models gaining about 6 points a year and the best reasoning models gaining about 14 points a year since late 2024, with other releases scattered below](epoch_eci_frontier_trend.png){width="100%"}
+[]{#fig:fig-1 style="display:block;"} ![Epoch AI chart of the Epoch Capabilities Index from 2023 to 2027, showing the best non-reasoning models gaining about 6 points a year and the best reasoning models gaining about 14 points a year since late 2024, with other releases scattered below](epoch_eci_frontier_trend.webp){width="100%"}
 
 Figure 1: Source: Epoch AI, [trends](https://epoch.ai/trends), CC BY.
 :::
@@ -82,7 +83,7 @@ Paul Kedrosky, an investor and analyst, disagrees. He argues that the jump comes
 The full set of models shows no upward curve. The top scores climb at a steady rate.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-2 style="display:block;"} ![Epoch AI chart of the Epoch Capabilities Index for 253 models released from early 2023 to late 2026, showing top scores rising steadily from about 120 to about 172 while the spread between the strongest and weakest models narrows](epoch_eci_over_time.png){width="100%"}
+[]{#fig:fig-2 style="display:block;"} ![Epoch AI chart of the Epoch Capabilities Index for 253 models released from early 2023 to late 2026, showing top scores rising steadily from about 120 to about 172 while the spread between the strongest and weakest models narrows](epoch_eci_over_time.webp){width="100%"}
 
 Figure 2: Source: Epoch AI, [Epoch Capabilities Index](https://epoch.ai/eci), CC BY.
 :::
@@ -102,7 +103,7 @@ I downloaded Epoch's [model scores](https://epoch.ai/data/eci_scores.csv) and fi
 My slope since o1 is a little steeper than Epoch's because I count only record-setting models and use newer data.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-3 style="display:block;"} ![Chart of the Epoch Capabilities Index from 2023 to 2027 with GPT-4 excluded from the non-reasoning fit. The best non-reasoning models gain about 11 points a year and the best reasoning models about 14 points a year. A dotted line shows Epoch\'s original non-reasoning fit with GPT-4, at about 6 points a year](epoch_eci_frontier_gpt4_dropped.png){width="100%"}
+[]{#fig:fig-3 style="display:block;"} ![Chart of the Epoch Capabilities Index from 2023 to 2027 with GPT-4 excluded from the non-reasoning fit. The best non-reasoning models gain about 11 points a year and the best reasoning models about 14 points a year. A dotted line shows Epoch\'s original non-reasoning fit with GPT-4, at about 6 points a year](epoch_eci_frontier_gpt4_dropped.webp){width="100%"}
 
 Figure 3: Source: Author's refit of Epoch AI's [ECI frontier trend](https://epoch.ai/trends) data, CC BY.
 :::

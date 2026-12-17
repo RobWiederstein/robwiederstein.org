@@ -14,6 +14,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -75,7 +76,7 @@ This post examines Indiana Student Enrollments from 2006 through 2022.
 The National Center for Education Statistics (NCES) described national student enrollment trends. They were growing through the 1950s and 1960s as a result of the "baby boom" after World War 2, declined from 1971 through 1984, and increased once again from 1985 through 2006. Enrollments again declined between 2006 through 2011 and started growing again after 2011. The NCES predicts that enrollment changes would be relatively small through 2029.[[\[1\]](#ref-debreyDigestEducationStatistics2021){role="doc-biblioref"}]{.citation}
 
 ::: {.figure style="text-align: center"}
-[]{#fig:nces-enrollment-chart style="display:block;"} ![U.S. Department of Education, National Center for Education Statistics. (2021). Digest of Education Statistics, 2019 (NCES 2021-009), Chapter 1.](nces_enrollment.png){width="100%"}
+[]{#fig:nces-enrollment-chart style="display:block;"} ![U.S. Department of Education, National Center for Education Statistics. (2021). Digest of Education Statistics, 2019 (NCES 2021-009), Chapter 1.](nces_enrollment.webp){width="100%"}
 
 Figure 1: U.S. Department of Education, National Center for Education Statistics. (2021). Digest of Education Statistics, 2019 (NCES 2021-009), Chapter 1.
 :::
@@ -119,7 +120,7 @@ Figure 1: U.S. Department of Education, National Center for Education Statistics
 
 # Indiana Student Enrollment Dashboard
 
-[![](in_enrollment_dashboard.png)](https://robwiederstein.github.io/in_enrollments/)
+[![](in_enrollment_dashboard.webp)](https://robwiederstein.github.io/in_enrollments/)
 
 # Conclusion
 

@@ -21,6 +21,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -36,7 +37,7 @@ engine: markdown
 <script src="index_files/leaflet-binding/leaflet.js"></script>
 ```
 
-![logo for the sf package](banner.jpg){fig-alt="sf_package"}
+![logo for the sf package](banner.webp){fig-alt="sf_package"}
 
 
 # Overview

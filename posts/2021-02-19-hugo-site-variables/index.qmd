@@ -19,10 +19,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Hugo is the static web site generator paired with blogdown.](feature.jpg){fig-alt="hugo logo"}
+![Hugo is the static web site generator paired with blogdown.](feature.webp){fig-alt="hugo logo"}
 
 
 `hugo` has lots of different kinds of variables but we'll focus on just three here:  (1) "built-in" site variables, (2) defined global variables in the `config` file and (3) page variables.

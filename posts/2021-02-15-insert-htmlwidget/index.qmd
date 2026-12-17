@@ -23,6 +23,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -48,7 +49,7 @@ engine: markdown
 <script src="index_files/plotly-main/plotly-latest.min.js"></script>
 ```
 
-![An embedded leaflet map of downtown Evansville.](feature.jpg){fig-alt="leaflet map of Evansville"}
+![An embedded leaflet map of downtown Evansville.](feature.webp){fig-alt="leaflet map of Evansville"}
 
 
 # Why Blogdown?

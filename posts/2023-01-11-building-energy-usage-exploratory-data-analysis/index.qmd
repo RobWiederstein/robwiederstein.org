@@ -17,6 +17,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -25,7 +26,7 @@ engine: markdown
 <link href="index_files/lightable/lightable.css" rel="stylesheet" />
 ```
 
-![Apartments](feature.jpg){fig-alt="apartments"}
+![Apartments](feature.webp){fig-alt="apartments"}
 
 
 # Overview
@@ -71,7 +72,7 @@ The data set was simplified to reduce the file size by grouping the measurements
 
 ## Calendar Heatmap
 
-![](index_files/figure-html/calendar-heatmap-1.svg){width="100%" style="display: block; margin: auto;"}
+![](index_files/figure-html/calendar-heatmap-1.webp){width="100%" style="display: block; margin: auto;"}
 
 ## Radar Plot
 

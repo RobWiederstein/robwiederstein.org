@@ -20,6 +20,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -34,7 +35,7 @@ As a way to summarize the previous lessons, this post will take an IRS 990 and c
 
 From the Pro Publica Nonprofit Explorer page, the link for the xml source can be obtained.
 
-![](propublica-990-xml.png){width="686" style="display: block; margin: auto;"}
+![](propublica-990-xml.webp){width="686" style="display: block; margin: auto;"}
 
 ``` r
 delivering_good_990 <- glue::glue(
@@ -56,7 +57,7 @@ The return data is within two branches: the "ReturnHeader" and the "ReturnData."
 The other branch is the return data. Note that a number of the items of the list contain the word "schedule". In tax practice, schedules are often interim worksheets and the values are then carried forward to the face sheet. Here, the face sheet is the "IRS990" and the schedules are of lesser interest.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:inspect-list-990 style="display:block;"} ![The Rstudio window that allows for the inspection of a list.](list-inspect-irs-990.png){width="606"}
+[]{#fig:inspect-list-990 style="display:block;"} ![The Rstudio window that allows for the inspection of a list.](list-inspect-irs-990.webp){width="606"}
 
 Figure 1: The Rstudio window that allows for the inspection of a list.
 :::
@@ -109,7 +110,7 @@ dt <- tibble(xml_dg = xml_dg)
 
 The IRS 990 return contains 297+ pieces of data for just one section of the list. Just winnowing it down to some key pieces of information is helpful. Here, a simple tibble was built using list references from the `base` package. Again, the Rstudio interface was very helpful and I copied and pasted the table together using the green arrow.
 
-![](inspect-principal-officer.png){width="556" style="display: block; margin: auto;"}
+![](inspect-principal-officer.webp){width="556" style="display: block; margin: auto;"}
 
 ``` r
 #990 get some info

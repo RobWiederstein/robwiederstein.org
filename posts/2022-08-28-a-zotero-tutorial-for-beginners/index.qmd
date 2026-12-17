@@ -18,6 +18,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -28,86 +29,86 @@ engine: markdown
 
 Go to Zotero's [website](https://www.zotero.org) and download the lastest edition.
 
-![](zotero-home-screen.png){width="100%" style="display: block; margin: auto;"}
+![](zotero-home-screen.webp){width="100%" style="display: block; margin: auto;"}
 
 # Choose by Computer Type
 
 Choose the download for your computer. (My computer is a Mac).
 
-![](zotero-download.png){width="100%" style="display: block; margin: auto;"}
+![](zotero-download.webp){width="100%" style="display: block; margin: auto;"}
 
 # Choose Connector
 
 Choose a connector. A Zotero connector will make your life easy. The "connector" is a shortcut accessible via your browser window. Connectors are available for Safari, Chrome, Firefox and Edge. (My browser of choice is Chrome).
 
-![](zotero-connector.png){width="100%" style="display: block; margin: auto;"}
+![](zotero-connector.webp){width="100%" style="display: block; margin: auto;"}
 
 # Download Plugins
 
 Plugins are third-party extensions for Zotero. Go to the plugins [page](https://www.zotero.org/support/plugins). For LaTeX, install the Better BibTeX plugin. The [repository](https://github.com/retorquere/zotero-better-bibtex) comes with extensive [documentation](https://retorque.re/zotero-better-bibtex/).
 
-![](better-bibtex-plugin.png){width="100%" style="display: block; margin: auto;"}
+![](better-bibtex-plugin.webp){width="100%" style="display: block; margin: auto;"}
 
 For those who use Word, choose the plugin for word processors.
 
-![](word-plugin.png){width="100%" style="display: block; margin: auto;"}
+![](word-plugin.webp){width="100%" style="display: block; margin: auto;"}
 
 # Launch Zotero
 
 Launch the Zotero Application. The window should be empty with a tab for "My Library". (You won't see the "Open Workspace" tab).
 
-<iframe src="./zotero-app.png?showcase=0" width="100%" height="400px" data-external="1">
+<iframe src="./zotero-app.webp?showcase=0" width="100%" height="400px" data-external="1">
 </iframe>
 
 # Create Collection
 
 Create a collection/folder. Let's call it "00_game_theory".
 
-![](create-collection.png){width="100%" style="display: block; margin: auto;"}
+![](create-collection.webp){width="100%" style="display: block; margin: auto;"}
 
 # Retrieve PDF
 
 Go to the most [downloaded paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1968579) on SSRN (Social Science Research Network). Add it to the Zotero library collection "00_game_theory" using the Zotero Connector extension. In Chrome, I added the Zotero Connector to the extension bar because I use it often.
 
-![](add-paper.png){width="100%" style="display: block; margin: auto;"}
+![](add-paper.webp){width="100%" style="display: block; margin: auto;"}
 
 Highlight the collection of choice and click "Done".
 
-![](click-done.png){width="100%" style="display: block; margin: auto;"}
+![](click-done.webp){width="100%" style="display: block; margin: auto;"}
 
 # Sanity-Check
 
 Open the Zotero window again and see if the connector added the paper to the intended collection.
 
-![](sanity-check.png){width="100%" style="display: block; margin: auto;"}
+![](sanity-check.webp){width="100%" style="display: block; margin: auto;"}
 
 # Open PDF
 
 Double click on the PDF. Highlight a portion of the text.
 
-![](annotate-pdf.png){width="100%" style="display: block; margin: auto;"}
+![](annotate-pdf.webp){width="100%" style="display: block; margin: auto;"}
 
 # Extract Annotation
 
 The crucial step is to extract the annotation such that you create an index of significant quotes. Also, you want to be able to find and cite them in your research.
 
-![](add-annotation.png){width="100%" style="display: block; margin: auto;"}
+![](add-annotation.webp){width="100%" style="display: block; margin: auto;"}
 
 # Export Collection
 
-![](export-collection.png){width="100%" style="display: block; margin: auto;"}
+![](export-collection.webp){width="100%" style="display: block; margin: auto;"}
 
 # Export Format
 
 Export them using the better BibTeX format. That's why we retrieved the plugin to begin the tutorial.
 
-![](export-format.png){width="100%" style="display: block; margin: auto;"}
+![](export-format.webp){width="100%" style="display: block; margin: auto;"}
 
 # Check Format
 
 Check the format. Typically, the `00_game_theory.bib` file should be exported to the root directory of your working folder. Notice the annotation is included. This is an extremely powerful tool. The fields contained within the `.bib` file are accessible in many other applications. The bibliography will be formed by selecting the different fields like `author`, `title`, `date` and journal. It's always worth checking the export to make sure it's generating a reasonable output.
 
-![](bib-export.png){width="100%" style="display: block; margin: auto;"}
+![](bib-export.webp){width="100%" style="display: block; margin: auto;"}
 
 # Conclusion
 

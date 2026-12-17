@@ -22,6 +22,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -103,7 +104,7 @@ One widely publicized example is **DeepSeek**, a Chinese AI company that release
 Open-weight models are taking a growing share of demand, at least on OpenRouter. Their share of tokens processed rose from about 34 percent in early December 2025 to about 73 percent in the latest week shown.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-1 style="display:block;"} ![OpenRouter chart showing the weekly share of tokens processed by open-weight and closed-weight models, with the open-weight share rising over the past year](openrouter_2026-12-05_open_weight_share.png){width="100%"}
+[]{#fig:fig-1 style="display:block;"} ![OpenRouter chart showing the weekly share of tokens processed by open-weight and closed-weight models, with the open-weight share rising over the past year](openrouter_2026-12-05_open_weight_share.webp){width="100%"}
 
 Figure 1: Source: OpenRouter (openrouter.ai). Stealth models are excluded. Screenshot taken December 5, 2026.
 :::

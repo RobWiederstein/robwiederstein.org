@@ -20,6 +20,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 draft: yes
 ---
@@ -28,7 +29,7 @@ draft: yes
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![Photo by Brian Suh on Unsplash.](feature.jpg){fig-alt="colorful lights in the dark"}
+![Photo by Brian Suh on Unsplash.](feature.webp){fig-alt="colorful lights in the dark"}
 
 
 # Introduction

@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -28,7 +29,7 @@ engine: markdown
 <link href="index_files/lightable/lightable.css" rel="stylesheet" />
 ```
 
-![Photo by MD Duran on Unsplash. Original was cropped and rescaled.](feature.jpg){fig-alt="law student"}
+![Photo by MD Duran on Unsplash. Original was cropped and rescaled.](feature.webp){fig-alt="law student"}
 
 
 # Overview
@@ -52,7 +53,7 @@ Objects are classified through the use of an algorithm that predicts the class o
 Many approaches fall under the umbrella of "clustering techniques." "The reason for having different clustering approaches towards various techniques is due to the fact that there is no such precise definition to the notion of cluster."[[\[2\]](#ref-saxenaReviewClusteringTechniques2017){role="doc-biblioref"}]{.citation} "While many classification methods have been proposed, there is no consensus on which methods are more suitable for a given dataset." [[\[3\]](#ref-rodriguezClusteringAlgorithmsComparative2019){role="doc-biblioref"}]{.citation} The techniques fall into two broad categories: hierarchical (dendrograms) and partitional (i.e., k-means).
 
 ::: {.figure style="text-align: center"}
-[]{#fig:cluster-diagram} ![Classification of clustering techniques. \[@saxenaReviewClusteringTechniques2017\]](clustering-diagram.jpg){width="90%"}
+[]{#fig:cluster-diagram} ![Classification of clustering techniques. \[@saxenaReviewClusteringTechniques2017\]](clustering-diagram.webp){width="90%"}
 
 Figure 1: Classification of clustering techniques. [[\[2\]](#ref-saxenaReviewClusteringTechniques2017){role="doc-biblioref"}]{.citation}
 :::
@@ -141,7 +142,7 @@ Figure 3: From the method silhouette, the optimal number of clusters is 2.
 
 ## Hierarchical
 
-![](index_files/figure-html/dendogram-law-schools-1.svg){width="576" style="display: block; margin: auto;"}
+![](index_files/figure-html/dendogram-law-schools-1.webp){width="576" style="display: block; margin: auto;"}
 
 ## Clustering Tendency
 
@@ -152,7 +153,7 @@ If the value of Hopkins statistic is close to 1 (far above 0.5), then we can con
 ## Visual Assessment of Cluster Tendency
 
 ::: {.figure style="text-align: center"}
-[]{#fig:vat-assessment-both} ![Visual Assessment of law schools versus randomly generated data.](index_files/figure-html/vat-assessment-both-1.svg){width="100%"}
+[]{#fig:vat-assessment-both} ![Visual Assessment of law schools versus randomly generated data.](index_files/figure-html/vat-assessment-both-1.webp){width="100%"}
 
 Figure 4: Visual Assessment of law schools versus randomly generated data.
 :::

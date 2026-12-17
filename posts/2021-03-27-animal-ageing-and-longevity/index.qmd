@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -28,7 +29,7 @@ engine: markdown
 <link href="index_files/lightable/lightable.css" rel="stylesheet" />
 ```
 
-![Greenland shark by Hemming 1952, wikimedia commons, CC BY-SA 4.0. Image cropped and rescaled.](feature-greenland-shark.jpg){fig-alt="greenland shark"}
+![Greenland shark by Hemming 1952, wikimedia commons, CC BY-SA 4.0. Image cropped and rescaled.](feature-greenland-shark.webp){fig-alt="greenland shark"}
 
 
 # Overview

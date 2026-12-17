@@ -27,6 +27,8 @@ format:
     theme:
       light: [cosmo, theme-light.scss]
       dark: [cosmo, theme-dark.scss]
+    filters:
+      - filters/lazy-images.lua
     css: styles.css
     include-in-header: _preload.html
     respect-user-color-scheme: true

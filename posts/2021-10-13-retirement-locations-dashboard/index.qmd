@@ -18,6 +18,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -25,7 +26,7 @@ engine: markdown
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![Where will you land in retirement?  (Credit to Kyle Hinkson at Unsplash)](feature.jpg){fig-alt="retirement location dashboard"}
+![Where will you land in retirement?  (Credit to Kyle Hinkson at Unsplash)](feature.webp){fig-alt="retirement location dashboard"}
 
 
 # Overview
@@ -38,7 +39,7 @@ There's a lot to experiment with in the dashboard and I hope you enjoy it!
 
 # Dashboard
 
-#### [![](retirement-dashboard.jpg){align="center" width="600px"}](https://rob-wiederstein.shinyapps.io/retirementdash/) [Retirement Locator Dashboard](https://rob-wiederstein.shinyapps.io/retirementdash) {#retirement-locator-dashboard align="center"}
+#### [![](retirement-dashboard.webp){align="center" width="600px"}](https://rob-wiederstein.shinyapps.io/retirementdash/) [Retirement Locator Dashboard](https://rob-wiederstein.shinyapps.io/retirementdash) {#retirement-locator-dashboard align="center"}
 
 <h4>
 

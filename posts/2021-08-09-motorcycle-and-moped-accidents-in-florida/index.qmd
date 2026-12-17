@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -35,7 +36,7 @@ engine: markdown
 <script src="index_files/crosstalk/js/crosstalk.min.js"></script>
 ```
 
-![Photo from Reshot.  (That's probably not Florida in the background, but it is water!)](feature.jpg){fig-alt="moped with two riders"}
+![Photo from Reshot.  (That's probably not Florida in the background, but it is water!)](feature.webp){fig-alt="moped with two riders"}
 
 
 # Overview
@@ -70,15 +71,15 @@ Florida has an open data [portal](https://gis-fdot.opendata.arcgis.com). There, 
 
 ## Total Number of Crashes in Florida
 
-![](total-number-of-crashes.jpg){width="95%" style="display: block; margin: auto;"}
+![](total-number-of-crashes.webp){width="95%" style="display: block; margin: auto;"}
 
 ## Total Frequency of Crashes Per 100,000 Residents
 
-![](crashes-per-100k-residents.jpg){width="95%" style="display: block; margin: auto;"}
+![](crashes-per-100k-residents.webp){width="95%" style="display: block; margin: auto;"}
 
 ## Total Persons Killed
 
-![](total-fatalities.jpg){width="95%" style="display: block; margin: auto;"}
+![](total-fatalities.webp){width="95%" style="display: block; margin: auto;"}
 
 ## Top 100 Florida Cities for Motorcycle Crashes in 2019
 
@@ -96,7 +97,7 @@ Florida has an open data [portal](https://gis-fdot.opendata.arcgis.com). There, 
 
 ## Motorcycle Accident Rate by Location
 
-![](beach-accident-rate.jpg){width="95%" style="display: block; margin: auto;"}
+![](beach-accident-rate.webp){width="95%" style="display: block; margin: auto;"}
 
 # Conclusion
 

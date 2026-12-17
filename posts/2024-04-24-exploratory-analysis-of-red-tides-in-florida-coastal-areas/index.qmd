@@ -16,6 +16,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 draft: yes
 ---
@@ -93,7 +94,7 @@ WOD - World Ocean Database
 
 The National Centers for Coastal Ocean Science (NCCOS) offers a algal bloom forecast. On the website, it describes the process. "During the early bloom period (typically each fall), Karenia brevis cells---which persist in the bottom waters offshore---can be moved onshore to the Southwest Florida coast by a process known as coastal upwelling. The graphics below demonstrate this process. Once near the coast, Karenia brevis cells can quickly reach levels that create a harmful algal bloom (HAB)."
 
-![](upwelling-graphic-scaled.jpg){width="90%" style="display: block; margin: auto;"}
+![](upwelling-graphic-scaled.webp){width="90%" style="display: block; margin: auto;"}
 
 ## Health Concerns
 

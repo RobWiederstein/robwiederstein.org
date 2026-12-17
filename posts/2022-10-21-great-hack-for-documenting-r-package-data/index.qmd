@@ -19,10 +19,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Photo by Kiran K. on Unsplash](feature.jpg){fig-alt="confusing grid of white square tiles with black seams"}
+![Photo by Kiran K. on Unsplash](feature.webp){fig-alt="confusing grid of white square tiles with black seams"}
 
 
 # Overview

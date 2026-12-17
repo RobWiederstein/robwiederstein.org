@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -75,7 +76,7 @@ engine: markdown
 <script src="index_files/crosstalk/js/crosstalk.min.js"></script>
 ```
 
-![What looks like a rock could be a hidden gem. Photo by "lilartsy" on Unsplash.](feature.jpg){fig-alt="broken stone revealing jeweled interior"}
+![What looks like a rock could be a hidden gem. Photo by "lilartsy" on Unsplash.](feature.webp){fig-alt="broken stone revealing jeweled interior"}
 
 
 # Overview

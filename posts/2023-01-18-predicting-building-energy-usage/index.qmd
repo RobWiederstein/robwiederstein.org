@@ -17,6 +17,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -31,7 +32,7 @@ engine: markdown
 <script src="index_files/plotly-main/plotly-latest.min.js"></script>
 ```
 
-![Apartments](feature.jpg){fig-alt="apartments"}
+![Apartments](feature.webp){fig-alt="apartments"}
 
 
 # Overview

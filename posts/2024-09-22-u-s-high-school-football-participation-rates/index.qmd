@@ -20,6 +20,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -36,7 +37,7 @@ engine: markdown
 <script src="index_files/crosstalk/js/crosstalk.min.js"></script>
 ```
 
-![Traditional American football helmet to protect players against injury.](helmet_500_x_800.jpg){fig-alt="football helmet"}
+![Traditional American football helmet to protect players against injury.](helmet_500_x_800.webp){fig-alt="football helmet"}
 
 
 # Overview
@@ -68,7 +69,7 @@ Let's start with a summary of the participation rate for high school football gr
 Here, we're using high school enrollment data. The data clearly show that fewer high schoolers are playing football per 100 students. The trend shows a slow, meandering decline from 2005 to 2013. Then, from 2013 to 2021, the decline quickens. There are two years of data missing from HFHS: 2019 and 2020. A rebound looks to be in the offing for 2022. It'll be interesting to see what happens in 2023.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:usFootball style="display:block;"} ![(A) U.S. Public High School Football Participation Rates 2005 to 2022 for males in 11-Player Football. Y-axis is stated in number of players per 100 students. (B) Google Trends for the term \'football concussions united states\'.](concussions.jpg){width="100%"}
+[]{#fig:usFootball style="display:block;"} ![(A) U.S. Public High School Football Participation Rates 2005 to 2022 for males in 11-Player Football. Y-axis is stated in number of players per 100 students. (B) Google Trends for the term \'football concussions united states\'.](concussions.webp){width="100%"}
 
 Figure 1: (A) U.S. Public High School Football Participation Rates 2005 to 2022 for males in 11-Player Football. Y-axis is stated in number of players per 100 students. (B) Google Trends for the term 'football concussions united states'.
 :::
@@ -82,7 +83,7 @@ While the chart ends in 2022, there were two more recent spikes. The first was w
 The top five states by high school football participation by number of players per 100 students are Mississippi (19.9), Alabama (17.0), Texas (10.2), Iowa (10.1), and Louisiana (10.0). The bottom five states are Washington D.C. (1.8), Vermont (2.2), New York (3.7), Alaska (3.7), and Maine (4.2).
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-1 style="display:block;"} ![U.S. Public High School Football Participation Rates 2022.](map_us_states_fb_players_per_student.jpg){width="100%"}
+[]{#fig:unnamed-chunk-1 style="display:block;"} ![U.S. Public High School Football Participation Rates 2022.](map_us_states_fb_players_per_student.webp){width="100%"}
 
 Figure 2: U.S. Public High School Football Participation Rates 2022.
 :::
@@ -101,7 +102,7 @@ Figure 2: U.S. Public High School Football Participation Rates 2022.
 One of the more interesting features of this dataset is the degree to which Alabama and Mississippi are outliers. Note that not only are Alabama and Mississippi outliers but their distance from the mean seems to be increasing over time.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-3 style="display:block;"} ![(A) Density Plot of U.S. Public High School Football Participation Rates. (B) Histogram of U.S. Public High School Football Participation Rates.](us_states_fb_players_per_student_hist.jpg){width="100%"}
+[]{#fig:unnamed-chunk-3 style="display:block;"} ![(A) Density Plot of U.S. Public High School Football Participation Rates. (B) Histogram of U.S. Public High School Football Participation Rates.](us_states_fb_players_per_student_hist.webp){width="100%"}
 
 Figure 3: (A) Density Plot of U.S. Public High School Football Participation Rates. (B) Histogram of U.S. Public High School Football Participation Rates.
 :::
@@ -111,7 +112,7 @@ Figure 3: (A) Density Plot of U.S. Public High School Football Participation Rat
 Here are 50 states plus D.C. from 2010 to 2022. The gray band in the middle of the chart is when the pandemic / Covid-19 closed schools. The NFHS did not have data for 2019 and 2020. Each state is compared to the national average which is the green line and then ranked by the difference in that state's 2022 participation rate to the national average. Thus, Mississippi and Alabama lead the faceting and the rest are in descending order.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-4 style="display:block;"} ![All 50 states plus DC high school participation rates from 2010 to 2022.](us_states_fb_players_per_student.jpg){width="100%"}
+[]{#fig:unnamed-chunk-4 style="display:block;"} ![All 50 states plus DC high school participation rates from 2010 to 2022.](us_states_fb_players_per_student.webp){width="100%"}
 
 Figure 4: All 50 states plus DC high school participation rates from 2010 to 2022.
 :::
@@ -121,7 +122,7 @@ Figure 4: All 50 states plus DC high school participation rates from 2010 to 202
 Many fewer students choose to play football in high school when compared to 2010. One of the largest states, Texas, saw a significant decrease. Whereas 12.5 football players per 100 students were involved in football in 2010, only 10.2 were involved in 2022. This was a rate reduction of 2.3 or 18.1% over the time period.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:unnamed-chunk-5 style="display:block;"} ![Change in Football Participation Rates 2022 to 2010. Dark blue represents states where with the greatest reduction in players per 100 students.](map_us_states_fb_diff.jpg){width="100%"}
+[]{#fig:unnamed-chunk-5 style="display:block;"} ![Change in Football Participation Rates 2022 to 2010. Dark blue represents states where with the greatest reduction in players per 100 students.](map_us_states_fb_diff.webp){width="100%"}
 
 Figure 5: Change in Football Participation Rates 2022 to 2010. Dark blue represents states where with the greatest reduction in players per 100 students.
 :::

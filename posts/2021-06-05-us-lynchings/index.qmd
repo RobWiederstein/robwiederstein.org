@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -29,7 +30,7 @@ engine: markdown
 <script src="index_files/widgetframe-binding/widgetframe.js"></script>
 ```
 
-![Louisiana Senator Allen J. Ellender celebrates the defeat of the Anti-lynching bill in 1938.  Photo courtesy of PICRYL. No anti-lynching bill has passed both houses as of March, 2021.](feature.jpg){fig-alt="Senator Ellender celebrates the blocking of the anti-lynching bill in 1938"}
+![Louisiana Senator Allen J. Ellender celebrates the defeat of the Anti-lynching bill in 1938.  Photo courtesy of PICRYL. No anti-lynching bill has passed both houses as of March, 2021.](feature.webp){fig-alt="Senator Ellender celebrates the blocking of the anti-lynching bill in 1938"}
 
 
 # Overview
@@ -95,7 +96,7 @@ Several legislative efforts to federally criminalize lynchings have been made an
 
 This blog post was made possible thanks to:
 
-- [NAACP](NAACPhttps://naacp.org)
+- [NAACP](https://naacp.org)
 
 - [Tuskegee University (formerly "The Tuskegee Institute")](https://www.tuskegee.edu/)
 

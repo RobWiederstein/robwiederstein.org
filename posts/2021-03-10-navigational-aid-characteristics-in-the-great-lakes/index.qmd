@@ -17,6 +17,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -33,7 +34,7 @@ engine: markdown
 <script src="index_files/crosstalk/js/crosstalk.min.js"></script>
 ```
 
-![A sample nautical chart from the U.S. Coastguard Navigation Aid booklet.](feature.jpg){fig-alt="standard nautical chart with buoys"}
+![A sample nautical chart from the U.S. Coastguard Navigation Aid booklet.](feature.webp){fig-alt="standard nautical chart with buoys"}
 
 
 ## Overview
@@ -47,7 +48,7 @@ The full set of navigational aids from the U.S. Coast Guard's Light List for Dis
 The reference manual for the light lists describes the characteristic column as \" Light characteristic for lighted aids to navigation.\"[[\[1\]](#ref-unitedstatescoastguardWeeklyLightLists2021){role="doc-biblioref"}]{.citation} The list also includes abbreviations and definitions for the light list.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:uscg-abbreviations} ![\*\*Source\*\*: U.S. Coast Guard Light List.](light-abbrev.jpg){width="90%"}
+[]{#fig:uscg-abbreviations} ![\*\*Source\*\*: U.S. Coast Guard Light List.](light-abbrev.webp){width="90%"}
 
 Figure 1: **Source**: U.S. Coast Guard Light List.
 :::

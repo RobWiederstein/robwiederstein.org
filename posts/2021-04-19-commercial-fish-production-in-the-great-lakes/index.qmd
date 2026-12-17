@@ -20,6 +20,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -29,7 +30,7 @@ engine: markdown
 <link href="index_files/lightable/lightable.css" rel="stylesheet" />
 ```
 
-![Bloaters harvested from Lake Michigan. Photo by Katie Steiger/Meister/USFWS. Cropped from original.](lake-michigan-bloaters.jpg){fig-alt="bloaters fish"}
+![Bloaters harvested from Lake Michigan. Photo by Katie Steiger/Meister/USFWS. Cropped from original.](lake-michigan-bloaters.webp){fig-alt="bloaters fish"}
 
 
 # Overview
@@ -46,7 +47,7 @@ The Great Lakes Fishery Commission (GLFC) published data on the commercial fish 
 The Great Lakes are comprised of, moving west to east: Superior, Michigan, Huron, Saint Claire, Erie and Ontario. According to the National Oceanic and Atmospheric Administration (NOAA), the Great Lakes contain 95% of the country's surface fresh water supply, have a surface area of 94,000 square miles, and are encircled by 9,000 miles of shoreline. Also known as the "Laurentian Great Lakes," they "comprise the largest surface freshwater system in the world." [[\[2\]](#ref-taylorChangingFaceGreat2019){role="doc-biblioref"}]{.citation} Niagra Falls acted as a natural barrier separating Lake Ontario from the rest of the Great Lakes and preventing the westward migration of invasive species.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:lake-profile} ![Based on surface area, Lake Superior is the least productive in commercial fishing, while Lake Erie with its shallow bottom and southern orientation, is the most productive of the Great Lakes.](great-lakes-system-profile.png){width="100%"}
+[]{#fig:lake-profile} ![Based on surface area, Lake Superior is the least productive in commercial fishing, while Lake Erie with its shallow bottom and southern orientation, is the most productive of the Great Lakes.](great-lakes-system-profile.webp){width="100%"}
 
 Figure 1: Based on surface area, Lake Superior is the least productive in commercial fishing, while Lake Erie with its shallow bottom and southern orientation, is the most productive of the Great Lakes.
 :::
@@ -58,7 +59,7 @@ Lakes are classfied by their "trophic" state--their ability to sustain aquatic l
 Many have attempted to estimate lake productivity using different measures and there are competing viewpoints on the appropriate methods. A widely used measure is the trophic state index for lakes, first conceived and proposed by Robert M. Carlson in 1977.[[\[3\]](#ref-carlsonTrophicStateIndex1977){role="doc-biblioref"}]{.citation} The Trophic State Index (TSI) is computed from commonly accepted measures like nutrient concentrations (i.e. phosphorous), biomass concentrations (i.e. clorophyll), and water clarity (secchi disk readings). Like the Richter Score for earthquakes, the index permits the trophic condition of a lake to be easily explained to a layperson with a TSI score of 0 to 100. [[\[3\]](#ref-carlsonTrophicStateIndex1977){role="doc-biblioref"}]{.citation}
 
 ::: {.figure style="text-align: center"}
-[]{#fig:trophic-state-index-table} ![Note how phosphorous and chlorophyll concentrations increase as water clarity decreases.\[@carlsonTrophicStateIndex1977\]](trophic_state_index.png){width="90%"}
+[]{#fig:trophic-state-index-table} ![Note how phosphorous and chlorophyll concentrations increase as water clarity decreases.\[@carlsonTrophicStateIndex1977\]](trophic_state_index.webp){width="90%"}
 
 Figure 2: Note how phosphorous and chlorophyll concentrations increase as water clarity decreases.[[\[3\]](#ref-carlsonTrophicStateIndex1977){role="doc-biblioref"}]{.citation}
 :::
@@ -151,7 +152,7 @@ The dataset confirms several propositions in the academic literature; namely, th
 Several realtively new invasive species will continue to alter the historic balance of the Great Lakes fish as well. New challenges from dreissenid mussels and the round gobi will require commercial fisherman to remain vigilant and flexible in the dynamic ecology of the Great Lakes.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:img-whitefish-platter} ![At the \[Blu-moon Bistro\](https://www.blumoonbistro.com) in Ludington, Michigan, Lake Whitefish was the catch of the day. Photo taken and fish eaten by Rob Wiederstein.](white_fish_platter.jpg){width="90%"}
+[]{#fig:img-whitefish-platter} ![At the \[Blu-moon Bistro\](https://www.blumoonbistro.com) in Ludington, Michigan, Lake Whitefish was the catch of the day. Photo taken and fish eaten by Rob Wiederstein.](white_fish_platter.webp){width="90%"}
 
 Figure 4: At the [Blu-moon Bistro](https://www.blumoonbistro.com) in Ludington, Michigan, Lake Whitefish was the catch of the day. Photo taken and fish eaten by Rob Wiederstein.
 :::

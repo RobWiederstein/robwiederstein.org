@@ -20,10 +20,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![R package trelliscopejs](feature.jpg){fig-alt="a trellis for a plant"}
+![R package trelliscopejs](feature.webp){fig-alt="a trellis for a plant"}
 
 
 # Overview
@@ -57,11 +58,11 @@ file.copy(from = trell_files, to = "./docs", recursive = T)
 
 # Step 4 - Add Docs Folder to gh-pages
 
-![](one.png){width="100%" style="display: block; margin: auto;"}
+![](one.webp){width="100%" style="display: block; margin: auto;"}
 
-![](two.png){width="100%" style="display: block; margin: auto;"}
+![](two.webp){width="100%" style="display: block; margin: auto;"}
 
-![](three.png){width="100%" style="display: block; margin: auto;"}
+![](three.webp){width="100%" style="display: block; margin: auto;"}
 
 # Step 5 - Add iframe
 

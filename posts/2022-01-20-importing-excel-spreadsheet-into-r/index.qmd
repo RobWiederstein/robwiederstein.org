@@ -20,6 +20,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -69,7 +70,7 @@ engine: markdown
 <script src="index_files/highchart-binding/highchart.js"></script>
 ```
 
-![Photo by Jeswin Thomas from Pexels](feature.jpg){fig-alt="houses"}
+![Photo by Jeswin Thomas from Pexels](feature.webp){fig-alt="houses"}
 
 
 # Overview

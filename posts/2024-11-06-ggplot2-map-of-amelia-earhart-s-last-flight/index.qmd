@@ -23,10 +23,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Bismark Tribune, North Dakota, July 2, 1937. Source Library of Congress.](bismark_news.jpg){fig-alt=""}
+![Bismark Tribune, North Dakota, July 2, 1937. Source Library of Congress.](bismark_news.webp){fig-alt=""}
 
 
 # Overview
@@ -295,7 +296,7 @@ main +
 
 Ultimately, the labels were difficult to place. There were a number of packages that were attempted like `ggrepel` but the easiest was to use `ggplot::geom_sf_text` and then export as a pdf. The labels were then moved in Inkscape. The final map is shown below.
 
-![](earhart_trip.jpg){width="100%" style="display: block; margin: auto;"}
+![](earhart_trip.webp){width="100%" style="display: block; margin: auto;"}
 
 # Conclusion
 

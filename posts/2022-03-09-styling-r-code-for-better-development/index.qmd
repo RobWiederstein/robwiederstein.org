@@ -19,10 +19,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Photo by Rayson Tan on Unsplash](header.jpg){fig-alt="maze"}
+![Photo by Rayson Tan on Unsplash](header.webp){fig-alt="maze"}
 
 
 # Overview
@@ -93,7 +94,7 @@ Space indentation is two spaces for tidyverse style. Indentation is related to l
 For identation, go to Rstudio \> Preferences \> Code \> Editing.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:indentation-screenshot style="display:block;"} ![Indentation set to 6 spaces. Note that the \"insert spaces for tab\" is checked as recommended by the study above.](rstudio_indent_setting.png){width="528"}
+[]{#fig:indentation-screenshot style="display:block;"} ![Indentation set to 6 spaces. Note that the \"insert spaces for tab\" is checked as recommended by the study above.](rstudio_indent_setting.webp){width="528"}
 
 Figure 1: Indentation set to 6 spaces. Note that the "insert spaces for tab" is checked as recommended by the study above.
 :::
@@ -101,7 +102,7 @@ Figure 1: Indentation set to 6 spaces. Note that the "insert spaces for tab" is 
 For line-length settings, go to Rstudio \> Preferences \> Code \> Display.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:line-length-screenshot style="display:block;"} ![Margin setting at 80. Indentation guides can also be a helpful option.](rstudio_margin_setting.png){width="527"}
+[]{#fig:line-length-screenshot style="display:block;"} ![Margin setting at 80. Indentation guides can also be a helpful option.](rstudio_margin_setting.webp){width="527"}
 
 Figure 2: Margin setting at 80. Indentation guides can also be a helpful option.
 :::
@@ -159,7 +160,7 @@ Rstudio publishes a helpful "how-to-modify-a-keyboard-shortcut" [article](https:
 Go to Tools \> Modify Keyboard Shortcuts. Scroll to the shortcut entitled "style active file". Click on the shortcut column and enter a memorable key combination.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:rstudio-keyboard-shortcut style="display:block;"} ![Choose memorable key combination. Here, I used \"s\" to remind me of the word \"style\".](rstudio_keyboard_shortcut.png){width="645"}
+[]{#fig:rstudio-keyboard-shortcut style="display:block;"} ![Choose memorable key combination. Here, I used \"s\" to remind me of the word \"style\".](rstudio_keyboard_shortcut.webp){width="645"}
 
 Figure 3: Choose memorable key combination. Here, I used "s" to remind me of the word "style".
 :::

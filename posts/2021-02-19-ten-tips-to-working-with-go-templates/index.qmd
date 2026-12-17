@@ -18,10 +18,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Go is the templating language behind HUGO.](feature.jpg){fig-alt="go logo"}
+![Go is the templating language behind HUGO.](feature.webp){fig-alt="go logo"}
 
 
 

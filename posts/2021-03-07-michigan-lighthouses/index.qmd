@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -35,7 +36,7 @@ engine: markdown
 <script src="index_files/leaflet-binding/leaflet.js"></script>
 ```
 
-![Big Sable Point Lighthouse.  Photo by James Phelps from USA, CC BY 2.0 via Wikimedia Commons.](feature.jpg){fig-alt="black and white lighthouse in Luddington State Park"}
+![Big Sable Point Lighthouse.  Photo by James Phelps from USA, CC BY 2.0 via Wikimedia Commons.](feature.webp){fig-alt="black and white lighthouse in Luddington State Park"}
 
 
 ## Overview
@@ -79,7 +80,7 @@ Commercial vessels are required to maintain on board a current copy of the U.S. 
 The USCG Light List contains in excess of 4500 navigational aids in District 9. Much of the data is missing, particularly for aids like buoys in secondary channels. For instance, there would seem to be little need to record the height and range of a channel buoy that is sitting at sea level. Structures that contained the term "buoy" were eliminated from the data set.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:missingness-plot-full-data} ![Full USCG Light List\--Great Lakes Region.](missing-data.jpg){width="100%"}
+[]{#fig:missingness-plot-full-data} ![Full USCG Light List\--Great Lakes Region.](missing-data.webp){width="100%"}
 
 Figure 1: Full USCG Light List--Great Lakes Region.
 :::
@@ -87,7 +88,7 @@ Figure 1: Full USCG Light List--Great Lakes Region.
 The final data set was winnowed to 649 observations. The most significant variable was the range that the navigational aid could be seen while on the water. The range could be a proxy for the importance of the aid to boating traffic. Another closely related variable was the "height" variable. The higher a light was from the earth, the easier it was to be seen on the horizon. Thus, height would seem to be a predictor of range. The chart below shows the correlation between the two variables.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:plot-range-height} ![Plot showing the connection between height and range.](index_files/figure-html/plot-range-height-1.svg){width="100%"}
+[]{#fig:plot-range-height} ![Plot showing the connection between height and range.](index_files/figure-html/plot-range-height-1.webp){width="100%"}
 
 Figure 2: Plot showing the connection between height and range.
 :::

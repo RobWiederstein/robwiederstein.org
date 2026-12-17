@@ -20,6 +20,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -27,7 +28,7 @@ engine: markdown
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![Flexdashboard with footer](feature.jpg){fig-alt="dashboard with footer"}
+![Flexdashboard with footer](feature.webp){fig-alt="dashboard with footer"}
 
 
 # Overview

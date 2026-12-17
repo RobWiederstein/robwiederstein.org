@@ -19,10 +19,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![An Enigma encoding machine from WWII](feature.jpg){fig-alt="an Enigma encoding machine"}
+![An Enigma encoding machine from WWII](feature.webp){fig-alt="an Enigma encoding machine"}
 
 
 # Overview
@@ -39,7 +40,7 @@ With the `Gutenbergr` package in R, public domain texts are freely available. Th
 
 # Letter Frequency
 
-![](plot.jpg){width="90%" style="display: block; margin: auto;"}
+![](plot.webp){width="90%" style="display: block; margin: auto;"}
 
 # Code
 

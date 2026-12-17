@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -26,7 +27,7 @@ engine: markdown
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![Photo by Nick Youngson CC BY-SA 3.0 pix4free.org.  Image cropped and rescaled from original.](feature.jpg){fig-alt="immigration sign"}
+![Photo by Nick Youngson CC BY-SA 3.0 pix4free.org.  Image cropped and rescaled from original.](feature.webp){fig-alt="immigration sign"}
 
 
 # Overview

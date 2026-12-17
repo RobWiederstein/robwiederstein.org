@@ -22,6 +22,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -58,7 +59,7 @@ I use four of them, listed here by the short names I gave them in LiteLLM (see "
 These routers choose dynamically: the model can change from one request to the next. They differ in what they choose from. Auto and the Pareto Code Router pick from OpenRouter's whole pool. Switchyard picks between two models you set in advance: a cheap one and a stronger one.
 
 ::: {.figure style="text-align: center"}
-[]{#fig:fig-1 style="display:block;"} ![OpenRouter benchmark matrix scoring hosted routers and Switchyard model pairs on five benchmarks, with a trophy marking the top score in each column](openrouter_2026-12-12_routing_index.png){width="100%"}
+[]{#fig:fig-1 style="display:block;"} ![OpenRouter benchmark matrix scoring hosted routers and Switchyard model pairs on five benchmarks, with a trophy marking the top score in each column](openrouter_2026-12-12_routing_index.webp){width="100%"}
 
 Figure 1: Source: OpenRouter (openrouter.ai), Model Routing Benchmarks. Screenshot taken December 12, 2026.
 :::

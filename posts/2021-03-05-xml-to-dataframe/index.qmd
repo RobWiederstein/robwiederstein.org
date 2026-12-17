@@ -20,6 +20,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -27,7 +28,7 @@ engine: markdown
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![A dataset that was only available in pdf or xml.](feature.png){fig-alt="xml code screenshot"}
+![A dataset that was only available in pdf or xml.](feature.webp){fig-alt="xml code screenshot"}
 
 
 ## Overview
@@ -61,7 +62,7 @@ First, it's important to get some defintions first. (W3schools has a really help
 ### Example
 
 ::: {.figure style="text-align: center"}
-[]{#fig:pressure} ![See \[DOM model\](https://en.wikipedia.org/wiki/Document_Object_Model) on Wikipedia](wikipedia-dom-model.png){width="65%"}
+[]{#fig:pressure} ![See \[DOM model\](https://en.wikipedia.org/wiki/Document_Object_Model) on Wikipedia](wikipedia-dom-model.webp){width="65%"}
 
 Figure 1: See [DOM model](https://en.wikipedia.org/wiki/Document_Object_Model) on Wikipedia
 :::

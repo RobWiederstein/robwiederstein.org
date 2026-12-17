@@ -18,10 +18,11 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
-![Rmarkdown plus Zotero](feature.png){fig-alt="rmarkdown plus zotero"}
+![Rmarkdown plus Zotero](feature.webp){fig-alt="rmarkdown plus zotero"}
 
 
 # Overview
@@ -30,47 +31,47 @@ You can use Rmarkdown to generate LaTeK documents and Zotero to track your citat
 
 # Create Rmarkdown document
 
-![](create-rmarkdown.png){width="704" style="display: block; margin: auto;"}
+![](create-rmarkdown.webp){width="704" style="display: block; margin: auto;"}
 
 # Set Output
 
-![](set-output-pdf.png){width="525" style="display: block; margin: auto;"}
+![](set-output-pdf.webp){width="525" style="display: block; margin: auto;"}
 
 # Insert YAML
 
-![](insert-yaml.png){width="698" style="display: block; margin: auto;"}
+![](insert-yaml.webp){width="698" style="display: block; margin: auto;"}
 
 # Insert Markdown
 
-![](insert-markdown.png){width="700" style="display: block; margin: auto;"}
+![](insert-markdown.webp){width="700" style="display: block; margin: auto;"}
 
 # Export Zotero Collection
 
-![](export-zotero-collection.png){width="611" style="display: block; margin: auto;"}
+![](export-zotero-collection.webp){width="611" style="display: block; margin: auto;"}
 
 # Export Biblatex Format
 
-![](export-better-biblatex-format.png){width="416" style="display: block; margin: auto;"}
+![](export-better-biblatex-format.webp){width="416" style="display: block; margin: auto;"}
 
 # Download Zotero Style
 
-![](download-csl-file.png){width="689" style="display: block; margin: auto;"}
+![](download-csl-file.webp){width="689" style="display: block; margin: auto;"}
 
 # Save `.csl` and `.bib` to root
 
-![](bib-csl-in-root.png){width="609" style="display: block; margin: auto;"}
+![](bib-csl-in-root.webp){width="609" style="display: block; margin: auto;"}
 
 # Trigger citr menu
 
-![](citr-menu.png){width="616" style="display: block; margin: auto;"}
+![](citr-menu.webp){width="616" style="display: block; margin: auto;"}
 
 # Insert Citation
 
-![](citr-insert.png){width="617" style="display: block; margin: auto;"}
+![](citr-insert.webp){width="617" style="display: block; margin: auto;"}
 
 # Document
 
-![](tufte-citation.png){width="703" style="display: block; margin: auto;"}
+![](tufte-citation.webp){width="703" style="display: block; margin: auto;"}
 
 # Conclusion
 

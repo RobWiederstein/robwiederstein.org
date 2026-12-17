@@ -19,6 +19,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -28,7 +29,7 @@ engine: markdown
 <script src="index_files/widgetframe-binding/widgetframe.js"></script>
 ```
 
-![Photo by Alex Kotliarskyi on Unsplash.](feature.jpg){fig-alt="People at computers in large work space"}
+![Photo by Alex Kotliarskyi on Unsplash.](feature.webp){fig-alt="People at computers in large work space"}
 
 
 # Map

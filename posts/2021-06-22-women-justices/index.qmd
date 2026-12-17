@@ -21,6 +21,7 @@ resources:
 - '*.jpeg'
 - '*.gif'
 - '*.svg'
+- '*.webp'
 engine: markdown
 ---
 
@@ -28,7 +29,7 @@ engine: markdown
 <script src="index_files/header-attrs/header-attrs.js"></script>
 ```
 
-![Justice Sandra Day O'Connor Being Sworn in by Chief Justice Warren Burger on September 25, 1981. Photo courtesy of the National Archives.](feature.jpg){fig-alt="Justice Sandra Day O'Connor"}
+![Justice Sandra Day O'Connor Being Sworn in by Chief Justice Warren Burger on September 25, 1981. Photo courtesy of the National Archives.](feature.webp){fig-alt="Justice Sandra Day O'Connor"}
 
 
 # Overview
