@@ -1,5 +1,8 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+    - "!checks/"
   resources:
     - _redirects
     - _headers
@@ -8,7 +11,7 @@ project:
 website:
   title: "Rob Wiederstein"
   description: "A blog about coding, data and public policy"
-  site-url: https://robwiederstein.org
+  site-url: https://www.robwiederstein.org
   favicon: favicon.ico
   search: false
   open-graph: true
