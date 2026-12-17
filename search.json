@@ -1985,7 +1985,7 @@
     "href": "posts/2023-01-18-predicting-building-energy-usage/index.html#accuracy",
     "title": "Predicting Building Energy Usage",
     "section": "Accuracy",
-    "text": "Accuracy\n\n\n\n\n\nAccuracy Table\n:::\n\n\n\n\n\n\n.model_id\n\n\n.model_desc\n\n\n.type\n\n\nmae\n\n\nmape\n\n\nmase\n\n\nsmape\n\n\nrmse\n\n\nrsq\n\n\n\n\n\n\n1\n\n\nREGRESSION WITH ARIMA(2,0,1)(2,0,0)[24] ERRORS\n\n\nTest\n\n\n51.90\n\n\n64.83\n\n\n1.11\n\n\n48.86\n\n\n74.25\n\n\n0.09\n\n\n\n\n2\n\n\nARIMA(2,0,0)(2,0,0)[24] WITH NON-ZERO MEAN W/ XGBOOST ERRORS\n\n\nTest\n\n\n46.32\n\n\n53.67\n\n\n0.99\n\n\n43.68\n\n\n72.73\n\n\n0.11\n\n\n\n\n3\n\n\nETS(M,AD,M)\n\n\nTest\n\n\n44.09\n\n\n42.61\n\n\n0.94\n\n\n45.80\n\n\n74.90\n\n\n0.12\n\n\n\n\n4\n\n\nPROPHET\n\n\nTest\n\n\n39.95\n\n\n40.75\n\n\n0.85\n\n\n36.45\n\n\n67.24\n\n\n0.21\n\n\n\n\n5\n\n\nLM\n\n\nTest\n\n\n45.92\n\n\n50.35\n\n\n0.98\n\n\n43.07\n\n\n75.41\n\n\n0.01"
+    "text": "Accuracy\n\n\n\n\n\nAccuracy Table\n\n\n\n\n\n\n.model_id\n\n\n.model_desc\n\n\n.type\n\n\nmae\n\n\nmape\n\n\nmase\n\n\nsmape\n\n\nrmse\n\n\nrsq\n\n\n\n\n\n\n1\n\n\nREGRESSION WITH ARIMA(2,0,1)(2,0,0)[24] ERRORS\n\n\nTest\n\n\n51.90\n\n\n64.83\n\n\n1.11\n\n\n48.86\n\n\n74.25\n\n\n0.09\n\n\n\n\n2\n\n\nARIMA(2,0,0)(2,0,0)[24] WITH NON-ZERO MEAN W/ XGBOOST ERRORS\n\n\nTest\n\n\n46.32\n\n\n53.67\n\n\n0.99\n\n\n43.68\n\n\n72.73\n\n\n0.11\n\n\n\n\n3\n\n\nETS(M,AD,M)\n\n\nTest\n\n\n44.09\n\n\n42.61\n\n\n0.94\n\n\n45.80\n\n\n74.90\n\n\n0.12\n\n\n\n\n4\n\n\nPROPHET\n\n\nTest\n\n\n39.95\n\n\n40.75\n\n\n0.85\n\n\n36.45\n\n\n67.24\n\n\n0.21\n\n\n\n\n5\n\n\nLM\n\n\nTest\n\n\n45.92\n\n\n50.35\n\n\n0.98\n\n\n43.07\n\n\n75.41\n\n\n0.01"
   },
   {
     "objectID": "posts/2023-01-18-predicting-building-energy-usage/index.html#refit",
