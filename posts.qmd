@@ -1,10 +1,17 @@
 ---
-title: "All Posts"
+title: "Posts"
 toc: false
 description: "Every post on coding, data analysis in R, and public policy, newest first."
 listing:
   contents: posts
   sort: ["date desc", "title desc"]
-  template: archive.ejs
-  categories: true
+  type: default
+  fields: [image, date, title, description, categories, reading-time]
+  image-height: 120px
+  image-placeholder: ""
+  feed: true
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  page-size: 10
 ---
