@@ -11,3 +11,4 @@ checks/results/
 /.quarto/
 
 **/*.quarto_ipynb
+/.publish/
