@@ -18,6 +18,8 @@ website:
     right:
       - text: Posts
         href: posts.qmd
+      - text: Recipes
+        href: https://recipes.robwiederstein.org
       - about.qmd
   page-footer:
     center: "© 2021–2026 Rob Wiederstein · Built with Quarto"
