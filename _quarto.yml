@@ -14,6 +14,7 @@ website:
   site-url: https://www.robwiederstein.org
   favicon: favicon.ico
   search: false
+  draft-mode: gone
   open-graph: true
   twitter-card: true
   navbar:
