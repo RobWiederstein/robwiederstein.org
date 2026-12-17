@@ -9,8 +9,6 @@ categories:
 - hugo
 image: feature.jpg
 image-alt: go logo
-aliases:
-- /2021/02/19/primer-on-working-with-go-templates/
 resources:
 - '*_files/**'
 - '*.png'

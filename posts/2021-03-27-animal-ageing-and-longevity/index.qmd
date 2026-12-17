@@ -10,8 +10,6 @@ categories:
 - biology
 image: feature-greenland-shark.jpg
 image-alt: greenland shark
-aliases:
-- /2021/03/27/animal-ageing-and-longevity/
 resources:
 - '*_files/**'
 - '*.png'

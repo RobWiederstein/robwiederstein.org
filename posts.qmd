@@ -1,6 +1,7 @@
 ---
 title: "All Posts"
 toc: false
+description: "Every post on coding, data analysis in R, and public policy, newest first."
 listing:
   contents: posts
   sort: ["date desc", "title desc"]

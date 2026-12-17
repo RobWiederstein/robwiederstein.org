@@ -9,8 +9,6 @@ categories:
 - shiny
 image: feature.jpg
 image-alt: retirement location dashboard
-aliases:
-- /2021/10/13/retirement-locations-dashboard/
 resources:
 - '*_files/**'
 - '*.png'

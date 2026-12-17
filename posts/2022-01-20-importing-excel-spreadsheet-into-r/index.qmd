@@ -11,8 +11,6 @@ categories:
 - rio
 image: feature.jpg
 image-alt: houses
-aliases:
-- /2022/01/20/freddie-mac-mortgage-rate-data/
 resources:
 - '*_files/**'
 - '*.png'

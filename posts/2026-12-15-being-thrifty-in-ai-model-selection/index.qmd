@@ -12,8 +12,6 @@ categories:
 image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 2 of 5: Being thrifty in
   AI model selection'
-aliases:
-- /2026/12/15/being-thrifty-in-ai-model-selection/
 resources:
 - '*_files/**'
 - '*.png'
@@ -83,7 +81,7 @@ Saving computation doesn't necessarily save memory. An MoE model still needs acc
 
 ## Model cost and tradeoffs
 
-Great models are expensive; good models are not. As [An opinionated AI stack](/2026/12/15/an-opinionated-ai-stack/) explains, you'll often trade off cost, accuracy, and speed. Frontier models are highly capable but costly, and they may respond more slowly. Cheaper models are often fast and good enough, though they may be more prone to hallucinating, or inventing answers.
+Great models are expensive; good models are not. As [An opinionated AI stack](/posts/2026-12-15-an-opinionated-ai-stack/) explains, you'll often trade off cost, accuracy, and speed. Frontier models are highly capable but costly, and they may respond more slowly. Cheaper models are often fast and good enough, though they may be more prone to hallucinating, or inventing answers.
 
 Think about the cost of a wrong answer. Use cheaper models for trivial questions and stronger ones when money or reputation is on the line. Open WebUI, a self-hosted AI platform, lets you connect several models. You can pick one for each question or compare them side by side, so connect at least two.
 

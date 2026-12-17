@@ -10,8 +10,6 @@ categories:
 - education
 image: feature.jpg
 image-alt: law student
-aliases:
-- /2021/05/17/2020-law-school-attrition-rates-part-2/
 resources:
 - '*_files/**'
 - '*.png'

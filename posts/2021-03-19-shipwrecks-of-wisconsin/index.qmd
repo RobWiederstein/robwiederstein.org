@@ -8,8 +8,6 @@ categories:
 - leaflet
 image: feature.jpg
 image-alt: wisconsin shipwreck
-aliases:
-- /2021/03/19/shipwrecks-of-wisconsin/
 resources:
 - '*_files/**'
 - '*.png'

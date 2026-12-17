@@ -13,8 +13,6 @@ categories:
 image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 1 of 5: An opinionated AI
   stack'
-aliases:
-- /2026/12/15/an-opinionated-ai-stack/
 resources:
 - '*_files/**'
 - '*.png'

@@ -9,8 +9,6 @@ categories:
 - R
 image: feature.jpg
 image-alt: dozens of cardboard boxes
-aliases:
-- /2022/12/08/package-management-in-r/
 resources:
 - '*_files/**'
 - '*.png'

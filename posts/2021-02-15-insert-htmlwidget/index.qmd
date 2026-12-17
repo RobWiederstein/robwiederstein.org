@@ -14,8 +14,6 @@ categories:
 - sigmajs
 image: feature.jpg
 image-alt: leaflet map of Evansville
-aliases:
-- /2021/02/15/insert_htmlwidget/
 resources:
 - '*_files/**'
 - '*.png'

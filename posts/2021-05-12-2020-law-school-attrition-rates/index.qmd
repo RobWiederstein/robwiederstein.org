@@ -9,8 +9,6 @@ categories:
 - education
 image: feature.jpg
 image-alt: law graduate
-aliases:
-- /2021/05/12/2020-law-school-attrition-rates/
 resources:
 - '*_files/**'
 - '*.png'

@@ -10,8 +10,6 @@ categories:
 - rvest
 image: feature.jpg
 image-alt: immigration sign
-aliases:
-- /2021/04/01/us-immigration-policies-in-the-trump-administration/
 resources:
 - '*_files/**'
 - '*.png'

@@ -11,8 +11,6 @@ categories:
 - list
 image: feature.jpg
 image-alt: list of unequal lengths
-aliases:
-- /2021/04/04/convert-list-of-unequal-length-to-dataframe/
 resources:
 - '*_files/**'
 - '*.png'

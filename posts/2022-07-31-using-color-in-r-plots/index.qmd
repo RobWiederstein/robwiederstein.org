@@ -9,8 +9,6 @@ categories:
 - ggplot2
 image: feature.jpg
 image-alt: swirled primary colors
-aliases:
-- /2022/07/31/using-color-in-r-plots/
 resources:
 - '*_files/**'
 - '*.png'

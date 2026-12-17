@@ -12,8 +12,6 @@ categories:
 - epoch-ai
 image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 5 of 5: Good enough AI'
-aliases:
-- /2026/12/15/good-enough-ai/
 resources:
 - '*_files/**'
 - '*.png'

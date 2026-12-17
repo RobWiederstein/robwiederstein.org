@@ -9,8 +9,6 @@ categories:
 - shiny
 image: feature.jpg
 image-alt: shiny application logo
-aliases:
-- /2021/05/06/first-predictive-shiny-app/
 resources:
 - '*_files/**'
 - '*.png'

@@ -11,8 +11,6 @@ categories:
 - tidyr
 image: feature.png
 image-alt: irs 990s xml
-aliases:
-- /2022/04/25/rectangling-irs-990s-part-06/
 resources:
 - '*_files/**'
 - '*.png'

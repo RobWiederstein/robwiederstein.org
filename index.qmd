@@ -1,6 +1,7 @@
 ---
 title: "Rob Wiederstein"
 title-block-style: none
+description: "Rob Wiederstein writes about coding, data analysis in R, and public policy."
 toc: false
 listing:
   contents: posts

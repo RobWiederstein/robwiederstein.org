@@ -10,8 +10,6 @@ categories:
 - R
 image: header.jpg
 image-alt: maze
-aliases:
-- /2022/02/28/styling-r-code-for-better-development/
 resources:
 - '*_files/**'
 - '*.png'

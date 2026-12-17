@@ -13,8 +13,6 @@ categories:
 image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 3 of 5: The Pareto frontier
   in AI model selection'
-aliases:
-- /2026/12/15/the-pareto-frontier-in-ai-model-selection/
 resources:
 - '*_files/**'
 - '*.png'
@@ -152,7 +150,7 @@ OpenCode's menu shows nine cloud options, all reached through LiteLLM, and three
 
   `or-gpt61-terra`                    GPT-6.1 Terra                                         Led MMMU Pro Vision in my index
 
-  `or-kimi-k3-1-pro`                  Kimi K3.1 Pro                                         The strongest open-weight model in [my last post](/2026/12/15/being-thrifty-in-ai-model-selection/); second on Terminal Bench 4.0
+  `or-kimi-k3-1-pro`                  Kimi K3.1 Pro                                         The strongest open-weight model in [my last post](/posts/2026-12-15-being-thrifty-in-ai-model-selection/); second on Terminal Bench 4.0
 
   `or-deepseek-flash`                 DeepSeek V4.1 Flash                                   A popular, cheap open-weight model, at \$0.15 per million input tokens
 
@@ -172,7 +170,7 @@ The first three appear in OpenCode. I use the others outside it.
 
   Qwen 3.6 35B-A3B (IQ3_S)    My largest local model. It's sparse: "A3B" means about 3 billion parameters are active at a time
 
-  Ornith 1.5 9B (Q8_0)        The 8-bit quantized model from the naming example in [my last post](/2026/12/15/being-thrifty-in-ai-model-selection/)
+  Ornith 1.5 9B (Q8_0)        The 8-bit quantized model from the naming example in [my last post](/posts/2026-12-15-being-thrifty-in-ai-model-selection/)
 
   Gemma 4 12B, abliterated    A version of Google's Gemma 4 with its refusal training removed
 

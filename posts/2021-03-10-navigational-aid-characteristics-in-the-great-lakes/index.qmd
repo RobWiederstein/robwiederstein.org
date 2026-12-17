@@ -8,8 +8,6 @@ categories:
 - R
 image: feature.jpg
 image-alt: standard nautical chart with buoys
-aliases:
-- /2021/03/10/nav-aid-characteristics/
 resources:
 - '*_files/**'
 - '*.png'

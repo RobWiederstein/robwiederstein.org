@@ -8,8 +8,6 @@ categories:
 - R
 image: feature.png
 image-alt: list inspection
-aliases:
-- /2022/04/15/list-inspection-part-04/
 resources:
 - '*_files/**'
 - '*.png'

@@ -11,8 +11,6 @@ categories:
 - flexdashboard
 image: feature.jpg
 image-alt: dashboard with footer
-aliases:
-- /2021/07/05/footer-for-flexdashboard/
 resources:
 - '*_files/**'
 - '*.png'

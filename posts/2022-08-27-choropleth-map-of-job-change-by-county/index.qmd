@@ -10,8 +10,6 @@ categories:
 - leaflet
 image: feature.jpg
 image-alt: People at computers in large work space
-aliases:
-- /2022/08/27/choropleth-map-of-job-change-by-county/
 resources:
 - '*_files/**'
 - '*.png'

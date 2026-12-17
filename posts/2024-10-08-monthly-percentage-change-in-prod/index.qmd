@@ -8,8 +8,6 @@ categories:
 - dplyr
 image: aus_production_cum_pct.jpg
 image-alt: plot of aus_production
-aliases:
-- /2024/10/08/monthly-percentage-change-in-prod/
 resources:
 - '*_files/**'
 - '*.png'

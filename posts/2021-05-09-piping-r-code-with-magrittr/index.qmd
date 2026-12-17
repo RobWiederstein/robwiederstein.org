@@ -11,8 +11,6 @@ categories:
 - magrittr
 image: feature.png
 image-alt: piping code with magrittr
-aliases:
-- /2021/05/09/piping-r-code-with-magrittr/
 resources:
 - '*_files/**'
 - '*.png'

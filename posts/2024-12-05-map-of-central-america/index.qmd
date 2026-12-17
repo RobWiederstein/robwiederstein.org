@@ -9,8 +9,6 @@ categories:
 - sf
 - ggplot2
 image: ca_mdfd.png
-aliases:
-- /2024/12/05/map-of-central-america/
 resources:
 - '*_files/**'
 - '*.png'

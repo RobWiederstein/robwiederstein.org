@@ -11,8 +11,6 @@ categories:
 - xlm2
 image: feature.png
 image-alt: xml code screenshot
-aliases:
-- /2021/03/05/xml-to-dataframe/
 resources:
 - '*_files/**'
 - '*.png'

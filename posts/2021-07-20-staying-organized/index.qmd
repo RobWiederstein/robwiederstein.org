@@ -10,8 +10,6 @@ categories:
 - R
 image: feature.jpg
 image-alt: jumbled lego blocks
-aliases:
-- /2021/07/20/staying-organized/
 resources:
 - '*_files/**'
 - '*.png'

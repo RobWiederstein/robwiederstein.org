@@ -9,8 +9,6 @@ categories:
 - R
 image: feature.jpg
 image-alt: green laser
-aliases:
-- /2022/07/27/laser-incidents-on-u-s-airplanes/
 resources:
 - '*_files/**'
 - '*.png'

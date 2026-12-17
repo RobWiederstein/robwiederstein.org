@@ -11,8 +11,6 @@ categories:
 - maps
 image: helmet_500_x_800.jpg
 image-alt: football helmet
-aliases:
-- /2024/09/22/u-s-high-school-football-participation-rates/
 resources:
 - '*_files/**'
 - '*.png'

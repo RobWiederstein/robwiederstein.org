@@ -11,8 +11,6 @@ categories:
 - list
 image: feature.png
 image-alt: iterating over a list in R
-aliases:
-- /2022/04/12/list-iteration-part-02/
 resources:
 - '*_files/**'
 - '*.png'

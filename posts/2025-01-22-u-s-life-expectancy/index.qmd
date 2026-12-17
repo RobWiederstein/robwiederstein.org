@@ -5,8 +5,6 @@ date: '2025-01-22'
 description: A review of U.S. life expectancy by county.
 categories:
 - R
-aliases:
-- /2025/01/22/u-s-life-expectancy/
 resources:
 - '*_files/**'
 - '*.png'

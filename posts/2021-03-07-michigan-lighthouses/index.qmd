@@ -10,8 +10,6 @@ categories:
 - leaflet
 image: feature.jpg
 image-alt: black and white lighthouse in Luddington State Park
-aliases:
-- /2021/03/07/great-lakes-lighthouses/
 resources:
 - '*_files/**'
 - '*.png'

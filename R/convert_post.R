@@ -55,7 +55,6 @@ new_fm <- list(
   categories = unique(c(fm$categories, fm$tags)),
   image = image,
   `image-alt` = header$alt,
-  aliases = list(paste0("/", format(date, "%Y/%m/%d"), "/", slug, "/")),
   # files Quarto can't see as links (widget iframes, raw HTML)
   resources = list("*_files/**", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.svg"),
   engine = "markdown",

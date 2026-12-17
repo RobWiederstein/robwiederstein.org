@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - _redirects
 
 website:
   title: "Rob Wiederstein"
@@ -11,6 +13,7 @@ website:
     type: overlay
   navbar:
     logo: logo.png
+    logo-alt: "Rob Wiederstein home"
     right:
       - text: Posts
         href: posts.qmd
@@ -31,3 +34,5 @@ format:
     toc-title: Contents
     code-copy: true
     highlight-style: github
+    # no post uses math; add html-math-method: mathjax to a post that does
+    html-math-method: plain

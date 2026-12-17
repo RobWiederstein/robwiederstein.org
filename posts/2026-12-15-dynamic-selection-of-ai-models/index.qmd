@@ -13,8 +13,6 @@ categories:
 image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection
   of AI models'
-aliases:
-- /2026/12/15/dynamic-selection-of-ai-models/
 resources:
 - '*_files/**'
 - '*.png'
@@ -28,7 +26,7 @@ engine: markdown
 ![Part 4 of 5 in the series An opinionated AI workflow.](feature_500_800.jpg){fig-alt="Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection of AI models"}
 
 
-In [my last post](/2026/12/15/the-pareto-frontier-in-ai-model-selection/), I ranked models by cost, time, and accuracy. A ranking gives you one answer, but your questions aren't all alike. Semantic routing is a much-discussed way to get cheap, effective AI: a small classifier sends each question to the right model. I tested the idea on my own prompts, and for a solo developer with one 16 GB graphics processing unit (GPU), it didn't pay off.
+In [my last post](/posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/), I ranked models by cost, time, and accuracy. A ranking gives you one answer, but your questions aren't all alike. Semantic routing is a much-discussed way to get cheap, effective AI: a small classifier sends each question to the right model. I tested the idea on my own prompts, and for a solo developer with one 16 GB graphics processing unit (GPU), it didn't pay off.
 
 "You wouldn't use a machete to cut your bread or a butter knife to chop down a tree, so why would you use one model behind every task your agent completes?" --- [IBM Technology](https://www.youtube.com/watch?v=TmtNq5pELvk&t=43s)
 
@@ -36,7 +34,7 @@ The idea is sound: match the tool to the job. There are three ways to do it: sta
 
 ## Method One: static selection
 
-Pick the one model that best balances cost, speed, and accuracy, and use it for everything. This is the Pareto-frontier approach from the [previous post](/2026/12/15/the-pareto-frontier-in-ai-model-selection/). To do it, find the relevant benchmarks, score the models on them, rank them, and pick one. The choice doesn't depend on the question or its complexity; every request goes to the same model.
+Pick the one model that best balances cost, speed, and accuracy, and use it for everything. This is the Pareto-frontier approach from the [previous post](/posts/2026-12-15-the-pareto-frontier-in-ai-model-selection/). To do it, find the relevant benchmarks, score the models on them, rank them, and pick one. The choice doesn't depend on the question or its complexity; every request goes to the same model.
 
 You can automate these steps to re-rank models each month as prices and benchmarks change. Between reviews, though, every question still goes to one model. I also suspect older models get benchmarked less, since testing is expensive and benchmarkers focus on new releases.
 

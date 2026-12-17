@@ -7,8 +7,6 @@ categories:
 - R
 - list
 image: feature.png
-aliases:
-- /2022/04/11/list-basics-part-01/
 resources:
 - '*_files/**'
 - '*.png'

@@ -10,8 +10,6 @@ categories:
 - sf
 - ggplot2
 - tmap
-aliases:
-- /2024/05/30/mapping-square-uh-stan-with-ggplot-and-tmap/
 resources:
 - '*_files/**'
 - '*.png'
@@ -32,7 +30,7 @@ This is an introduction to working with vector data using the `sf` package. Afte
 
 This section will demonstrate working with maps, show how to create some simple feaures, and plot Beijing and Tokyo on a map using base graphics.
 
-## [Workng with Maps](working)
+## Working with Maps
 
 Whenever you work with maps, you're going to be working with a lot of layers in the plotting phase and, at least for me, it takes a lot of time to get things to look right. For the creation of Square-uh-stan, here are the basic steps that are undertaken when creating a map:
 

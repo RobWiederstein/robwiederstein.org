@@ -9,8 +9,6 @@ description: By default, Hugo automatically takes the first 70 words of your con
 categories:
 - os
 - proxmox
-aliases:
-- /2025/08/05/installation-of-proxmox-on-home-server/
 resources:
 - '*_files/**'
 - '*.png'

@@ -9,8 +9,6 @@ description: By default, Hugo automatically takes the first 70 words of your con
 categories:
 - R
 - biology
-aliases:
-- /2024/04/24/exploratory-analysis-of-red-tides-in-florida-coastal-areas/
 resources:
 - '*_files/**'
 - '*.png'

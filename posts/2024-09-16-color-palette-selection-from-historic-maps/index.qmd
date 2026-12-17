@@ -11,8 +11,6 @@ categories:
 - maps
 image: Besancon-Planoise_Cassini_map.jpg
 image-alt: Cassini map of Besancon France 1780
-aliases:
-- /2024/09/16/color-palette-selection-from-historic-maps/
 resources:
 - '*_files/**'
 engine: markdown

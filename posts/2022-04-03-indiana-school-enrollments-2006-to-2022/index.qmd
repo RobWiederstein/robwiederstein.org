@@ -7,8 +7,6 @@ categories:
 - R
 - leaflet
 - DT
-aliases:
-- /2022/04/03/indiana-school-enrollments-2006-to-2022/
 resources:
 - '*_files/**'
 - '*.png'

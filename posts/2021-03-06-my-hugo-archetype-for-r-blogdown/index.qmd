@@ -13,8 +13,6 @@ categories:
 - blogdown
 image: feature.jpg
 image-alt: archetype is another word for model
-aliases:
-- /2021/03/06/my-hugo-archetype-for-r-blogdown/
 resources:
 - '*_files/**'
 - '*.png'

@@ -11,8 +11,6 @@ categories:
 - R Markdown
 image: feature.jpg
 image-alt: colorful lights in the dark
-aliases:
-- /2021/02/14/try-syntax-highlighting/
 resources:
 - '*_files/**'
 - '*.png'

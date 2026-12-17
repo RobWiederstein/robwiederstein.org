@@ -11,8 +11,6 @@ categories:
 - leaflet
 image: feature.jpg
 image-alt: Welcome to Alexandria Virginia
-aliases:
-- /2022/09/04/alexandria-population-by-block/
 resources:
 - '*_files/**'
 - '*.png'

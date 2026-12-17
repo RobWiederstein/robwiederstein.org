@@ -10,8 +10,6 @@ categories:
 - R
 image: feature.jpg
 image-alt: tidymodels packages
-aliases:
-- /2021/05/30/tidymodel-tutorial-scripts/
 resources:
 - '*_files/**'
 - '*.png'

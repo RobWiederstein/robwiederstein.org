@@ -10,8 +10,6 @@ categories:
 - hugo-theme
 image: feature.jpg
 image-alt: hugo and blogdown logos
-aliases:
-- /2021/02/11/ten-tips-to-working-with-blogdown/
 resources:
 - '*_files/**'
 - '*.png'

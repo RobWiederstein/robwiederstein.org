@@ -12,8 +12,6 @@ categories:
 - leaflet
 image: banner.jpg
 image-alt: sf_package
-aliases:
-- /2022/03/28/simple-features-tutorial-in-r-number-2/
 resources:
 - '*_files/**'
 - '*.png'

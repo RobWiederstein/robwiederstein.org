@@ -9,8 +9,6 @@ description: By default, Hugo automatically takes the first 70 words of your con
 categories:
 - R
 - dplyr
-aliases:
-- /2021/08/29/merging-dataframes-with-crosswalk-in-r/
 resources:
 - '*_files/**'
 - '*.png'

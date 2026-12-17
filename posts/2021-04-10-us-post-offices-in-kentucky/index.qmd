@@ -14,8 +14,6 @@ categories:
 - ggplot2
 image: feature.jpg
 image-alt: rural post office
-aliases:
-- /2021/04/10/us-post-offices-in-kentucky/
 resources:
 - '*_files/**'
 - '*.png'

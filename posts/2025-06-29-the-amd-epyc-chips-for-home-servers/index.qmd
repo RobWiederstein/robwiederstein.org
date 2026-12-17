@@ -13,8 +13,6 @@ categories:
 - hardware
 image: feature_500_800.jpg
 image-alt: AMD 4564P CPU
-aliases:
-- /2025/06/29/the-amd-epyc-chips-for-home-servers/
 resources:
 - '*_files/**'
 - '*.png'

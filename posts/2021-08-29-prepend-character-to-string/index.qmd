@@ -11,8 +11,6 @@ categories:
 - stringr
 image: feature.png
 image-alt: odometer
-aliases:
-- /2021/08/29/prepend-character-to-string/
 resources:
 - '*_files/**'
 - '*.png'

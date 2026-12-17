@@ -10,8 +10,6 @@ categories:
 - health
 image: feature.jpg
 image-alt: moped with two riders
-aliases:
-- /2021/08/09/motorcycle-and-moped-accidents-in-florida/
 resources:
 - '*_files/**'
 - '*.png'

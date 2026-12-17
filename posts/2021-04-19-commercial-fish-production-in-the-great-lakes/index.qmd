@@ -11,8 +11,6 @@ categories:
 - plotly
 image: lake-michigan-bloaters.jpg
 image-alt: bloaters fish
-aliases:
-- /2021/04/19/commercial-fish-production-great-lakes/
 resources:
 - '*_files/**'
 - '*.png'

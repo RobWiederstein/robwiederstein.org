@@ -11,8 +11,6 @@ categories:
 - trelliscope
 image: feature.jpg
 image-alt: a trellis for a plant
-aliases:
-- /2022/10/22/embedding-a-trelliscope-widget-in-github-pages/
 resources:
 - '*_files/**'
 - '*.png'

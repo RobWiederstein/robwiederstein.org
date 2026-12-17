@@ -10,8 +10,6 @@ categories:
 - igraph
 image: feature.jpg
 image-alt: broken stone revealing jeweled interior
-aliases:
-- /2022/04/27/tidy-tuesday-hidden-gems/
 resources:
 - '*_files/**'
 - '*.png'

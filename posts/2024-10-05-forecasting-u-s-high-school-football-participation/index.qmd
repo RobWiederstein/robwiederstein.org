@@ -10,8 +10,6 @@ categories:
 - forecast
 image: helmet_500_x_800.jpg
 image-alt: football helmet
-aliases:
-- /2024/10/05/forecasting-u-s-high-school-football-participation/
 resources:
 - '*_files/**'
 - '*.png'

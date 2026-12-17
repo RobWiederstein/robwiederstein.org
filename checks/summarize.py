@@ -38,7 +38,7 @@ for f in sorted(glob.glob(f"{out}/lh-*.json")):
     summary = {i["resourceType"]: i["transferSize"] for i in a["resource-summary"]["details"]["items"]}
     non_image = (summary["total"] - summary.get("image", 0)) / 1024
     third = sum(1 for i in a["network-requests"]["details"]["items"]
-                if not i["url"].startswith("http://127.0.0.1:7790"))
+                if i["url"].startswith("http") and not i["url"].startswith("http://127.0.0.1:7790"))
     cells += [f"{lcp/1000:.1f}s {mark(lcp <= LCP_MS)}", f"{cls:.2f} {mark(cls <= CLS)}",
               f"{tbt:.0f}ms {mark(tbt <= TBT_MS)}", f"{non_image:.0f} {mark(non_image <= NON_IMAGE_KB)}",
               f"{third} {mark(third <= THIRD_PARTY)}"]

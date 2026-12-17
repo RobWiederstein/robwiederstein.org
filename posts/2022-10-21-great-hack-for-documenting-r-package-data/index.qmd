@@ -10,8 +10,6 @@ categories:
 - R
 image: feature.jpg
 image-alt: confusing grid of white square tiles with black seams
-aliases:
-- /2022/10/21/great-hack-for-documenting-r-package-data/
 resources:
 - '*_files/**'
 - '*.png'

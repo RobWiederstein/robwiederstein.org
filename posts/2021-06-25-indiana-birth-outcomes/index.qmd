@@ -9,8 +9,6 @@ categories:
 - health
 image: feature.jpg
 image-alt: young children playing
-aliases:
-- /2021/06/25/indiana-birth-outcomes/
 resources:
 - '*_files/**'
 - '*.png'

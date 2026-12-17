@@ -13,8 +13,6 @@ categories:
 - sf
 - ggplot2
 image: bismark_news.jpg
-aliases:
-- /2024/11/06/ggplot2-map-of-amelia-earhart-s-last-flight/
 resources:
 - '*_files/**'
 - '*.png'

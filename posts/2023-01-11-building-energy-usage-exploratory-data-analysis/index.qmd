@@ -8,8 +8,6 @@ categories:
 - ts
 image: feature.jpg
 image-alt: apartments
-aliases:
-- /2023/01/11/building-energy-usage-exploratory-data-analysis/
 resources:
 - '*_files/**'
 - '*.png'

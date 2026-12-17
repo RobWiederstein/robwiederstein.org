@@ -9,8 +9,6 @@ description: Zotero is a database for research. Authors use it to organize their
 categories: []
 image: feature.png
 image-alt: Zotero logo
-aliases:
-- /2022/08/28/a-zotero-tutorial-for-beginners/
 resources:
 - '*_files/**'
 - '*.png'

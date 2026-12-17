@@ -10,8 +10,6 @@ categories:
 - tidyr
 image: feature.png
 image-alt: rectangling
-aliases:
-- /2022/04/15/rectangling-part-05/
 resources:
 - '*_files/**'
 - '*.png'

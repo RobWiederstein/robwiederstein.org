@@ -10,8 +10,6 @@ categories:
 - R
 image: feature.jpg
 image-alt: Senator Ellender celebrates the blocking of the anti-lynching bill in 1938
-aliases:
-- /2021/06/05/us-lynchings/
 resources:
 - '*_files/**'
 - '*.png'

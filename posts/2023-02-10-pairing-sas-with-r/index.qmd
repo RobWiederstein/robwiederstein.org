@@ -9,8 +9,6 @@ description: By default, Hugo automatically takes the first 70 words of your con
 categories:
 - R
 - SAS
-aliases:
-- /2023/02/10/pairing-sas-with-r/
 resources:
 - '*_files/**'
 - '*.png'

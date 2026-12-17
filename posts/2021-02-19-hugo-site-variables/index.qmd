@@ -10,8 +10,6 @@ categories:
 - go
 image: feature.jpg
 image-alt: hugo logo
-aliases:
-- /2021/02/19/hugo-variables/
 resources:
 - '*_files/**'
 - '*.png'

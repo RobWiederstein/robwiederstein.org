@@ -9,8 +9,6 @@ categories:
 - Zotero
 image: feature.png
 image-alt: rmarkdown plus zotero
-aliases:
-- /2022/09/10/a-zotero-and-rmarkdown-workflow/
 resources:
 - '*_files/**'
 - '*.png'

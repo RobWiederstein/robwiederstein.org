@@ -12,8 +12,6 @@ categories:
 - wordcloud
 image: feature.jpg
 image-alt: wordcloud
-aliases:
-- /2021/03/20/lost-cargo-in-wisconsin-shipwrecks/
 resources:
 - '*_files/**'
 - '*.png'
@@ -51,7 +49,7 @@ Figure 1: A wordcloud of the most frequently used words in the cargo description
 
 ## Overview
 
-The data for this project comes from [wisconsinshipwrecks.org](wisconsinshipwrecks.org). Once put into a "tidy" format, there were twenty-nine variables.[[\[1\]](#ref-wisconsinhistoricalsocietyWisconsinShipwrecks2014){role="doc-biblioref"}]{.citation} One of the more interesting--and probably difficult to construct for the researchers--was a field entitled `cargo_description`. I was unsure what to do with it, but there were so much narrative that provides a look into shipping in the late 1800s and early 1900s.
+The data for this project comes from [wisconsinshipwrecks.org](https://www.wisconsinshipwrecks.org). Once put into a "tidy" format, there were twenty-nine variables.[[\[1\]](#ref-wisconsinhistoricalsocietyWisconsinShipwrecks2014){role="doc-biblioref"}]{.citation} One of the more interesting--and probably difficult to construct for the researchers--was a field entitled `cargo_description`. I was unsure what to do with it, but there were so much narrative that provides a look into shipping in the late 1800s and early 1900s.
 
 ## Background
 

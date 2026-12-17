@@ -13,8 +13,6 @@ categories:
 - list
 image: feature.png
 image-alt: lists into tibbles
-aliases:
-- /2022/04/13/lists-into-tibbles-part-03/
 resources:
 - '*_files/**'
 - '*.png'

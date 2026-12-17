@@ -8,8 +8,6 @@ categories:
 - ts
 image: feature.jpg
 image-alt: apartments
-aliases:
-- /2023/01/18/predicting-building-energy-usage/
 resources:
 - '*_files/**'
 - '*.png'

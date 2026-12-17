@@ -12,8 +12,6 @@ categories:
 - ggplot2
 image: feature.jpg
 image-alt: Justice Sandra Day O'Connor
-aliases:
-- /2021/06/22/women-justices/
 resources:
 - '*_files/**'
 - '*.png'
@@ -55,7 +53,7 @@ As of 2013, there were more women justices in the West, in non-OECD countries an
 
 This blog post was made possible thanks to:
 
-[Women on High Courts]((https://womenonhighcourts.com/researchers/))
+[Women on High Courts](https://womenonhighcourts.com/researchers/)
 
 # References
 

@@ -10,8 +10,6 @@ categories:
 - tidytext
 image: feature.jpg
 image-alt: an Enigma encoding machine
-aliases:
-- /2022/10/19/multilingual-letter-frequency-in-literature/
 resources:
 - '*_files/**'
 - '*.png'
