@@ -37,3 +37,8 @@
 .home-profile .avatar-link img { transition: transform .2s ease; }
 .home-profile .avatar-link:hover img, .home-profile .avatar-link:focus-visible img { transform: scale(1.05); }
 @media (prefers-reduced-motion: reduce) { .home-profile .avatar-link img { transition: none; } }
+@media (max-width: 575.98px) {
+  .nav-footer-center .sep { display: none; }
+  .nav-footer-center .copy, .nav-footer-center .built-with { display: block; line-height: 1.8; }
+}
+.home-profile p { text-wrap: balance; }
