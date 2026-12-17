@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-description: "Interactive apps and long-form analyses by Rob Wiederstein."
+description: "Interactive apps by Rob Wiederstein."
 toc: false
 listing:
   - id: apps
@@ -39,26 +39,8 @@ listing:
       - title: "St. Andrews Chat"
         description: "Resident portal"
         path: https://standrews.robwiederstein.org
-  - id: docs
-    type: grid
-    grid-columns: 2
-    fields: [title, description]
-    sort: false
-    contents:
-      - title: "Forested Analysis"
-        description: "Case study in autocorrelation"
-        path: https://docs.robwiederstein.org/forested/
-      - title: "Bank Fraud"
-        description: "Bank fraud analysis"
-        path: https://docs.robwiederstein.org/bank-fraud/
+
 ---
 
-## Applications
-
 ::: {#apps}
-:::
-
-## Documents
-
-::: {#docs}
 :::

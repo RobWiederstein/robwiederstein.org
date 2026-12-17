@@ -20,6 +20,8 @@ website:
         href: posts.qmd
       - text: Projects
         href: projects.qmd
+      - text: Talks
+        href: talks.qmd
       - text: Recipes
         href: https://recipes.robwiederstein.org
       - about.qmd
