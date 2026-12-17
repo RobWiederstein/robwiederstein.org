@@ -6,20 +6,20 @@ project:
   resources:
     - _redirects
     - _headers
+    - favicon.ico
+    - apple-touch-icon.png
     - fonts/
 
 website:
   title: "Rob Wiederstein"
   description: "A blog about coding, data and public policy"
   site-url: https://www.robwiederstein.org
-  favicon: favicon.ico
+  favicon: favicon.svg
   search: false
   draft-mode: gone
   open-graph: true
   twitter-card: true
   navbar:
-    logo: logo.png
-    logo-alt: "Rob Wiederstein home"
     right:
       - text: Posts
         href: posts.qmd
