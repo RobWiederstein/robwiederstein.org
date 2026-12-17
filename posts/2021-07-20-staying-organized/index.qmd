@@ -8,7 +8,9 @@ description: When code starts to run into the dozens of lines, it can begin to l
   strategy for writing code in Rstudio.
 categories:
 - R
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: jumbled lego blocks
 resources:
 - '*_files/**'

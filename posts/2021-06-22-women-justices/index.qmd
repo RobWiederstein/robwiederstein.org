@@ -10,7 +10,9 @@ description: Women serving on their country's highest courts are a relatively ne
 categories:
 - R
 - ggplot2
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: Justice Sandra Day O'Connor
 resources:
 - '*_files/**'

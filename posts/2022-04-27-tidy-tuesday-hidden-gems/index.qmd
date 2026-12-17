@@ -8,7 +8,9 @@ categories:
 - R
 - tidytext
 - igraph
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: broken stone revealing jeweled interior
 resources:
 - '*_files/**'

@@ -8,7 +8,9 @@ description: The annual employment data from the Bureau of Labor Statistics (BLS
 categories:
 - R
 - leaflet
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: People at computers in large work space
 resources:
 - '*_files/**'

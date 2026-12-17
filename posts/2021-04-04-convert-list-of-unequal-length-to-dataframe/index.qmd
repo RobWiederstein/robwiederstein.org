@@ -9,7 +9,9 @@ description: Lists as a data type can be confusing but also useful.  They can ho
 categories:
 - R
 - list
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: list of unequal lengths
 resources:
 - '*_files/**'

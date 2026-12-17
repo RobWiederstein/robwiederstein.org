@@ -1,12 +1,14 @@
 /*-- scss:defaults --*/
-$web-font-path: false; // no Google Fonts; use system fonts
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$web-font-path: false; // no Google Fonts request; the font is self-hosted (styles.css)
+$font-family-sans-serif: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+// Okabe-Ito colorblind-safe palette. Only shades that pass WCAG AA (4.5:1) are used for text.
 $body-bg: #292a2d;
-$body-color: #a9a9b3;
-$link-color: #eeeeee;
-$link-hover-color: #2d96bd;
+$body-color: #c8c8d0;
+$link-color: #56B4E9;        // Okabe-Ito sky blue
+$link-hover-color: #F0E442;  // Okabe-Ito yellow
 $navbar-bg: #252627;
-$navbar-fg: #a9a9b3;
-$navbar-hl: #ffffff;
+$navbar-fg: #c8c8d0;
+$navbar-hl: #56B4E9;
 $footer-bg: #292a2d;
-$headings-color: #dddddd;
+$headings-color: #e6e6e6;

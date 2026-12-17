@@ -7,7 +7,9 @@ description: This shiny app takes the speed in miles per hour of a car and estim
 categories:
 - R
 - shiny
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: shiny application logo
 resources:
 - '*_files/**'

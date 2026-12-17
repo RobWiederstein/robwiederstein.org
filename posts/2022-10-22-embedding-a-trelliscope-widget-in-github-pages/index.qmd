@@ -9,7 +9,9 @@ description: By default, Hugo automatically takes the first 70 words of your con
 categories:
 - R
 - trelliscope
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: a trellis for a plant
 resources:
 - '*_files/**'

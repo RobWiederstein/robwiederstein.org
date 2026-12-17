@@ -6,7 +6,9 @@ description: This post demonstrates how to calculate the monthly percentage chan
   in production, or other indicator, using `dplyr`.
 categories:
 - dplyr
-image: aus_production_cum_pct.jpg
+image: thumb.webp
+open-graph:
+  image: aus_production_cum_pct.jpg
 image-alt: plot of aus_production
 resources:
 - '*_files/**'

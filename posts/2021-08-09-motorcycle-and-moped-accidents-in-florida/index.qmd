@@ -8,7 +8,9 @@ description: Florida is the destination for many vacationers.  Different transpo
 categories:
 - R
 - health
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: moped with two riders
 resources:
 - '*_files/**'

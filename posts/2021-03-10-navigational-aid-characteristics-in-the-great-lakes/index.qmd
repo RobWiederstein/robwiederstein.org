@@ -6,7 +6,9 @@ description: There is a wide variety of navigational aids and they are classifie
   according to an international system.
 categories:
 - R
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: standard nautical chart with buoys
 resources:
 - '*_files/**'

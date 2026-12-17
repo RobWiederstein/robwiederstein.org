@@ -6,7 +6,9 @@ description: Exploratory data analysis of building energy usage.
 categories:
 - R
 - ts
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: apartments
 resources:
 - '*_files/**'

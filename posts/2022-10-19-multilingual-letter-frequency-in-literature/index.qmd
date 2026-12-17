@@ -8,7 +8,9 @@ description: This post is about letter frequency from four works of literature. 
 categories:
 - R
 - tidytext
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: an Enigma encoding machine
 resources:
 - '*_files/**'

@@ -8,7 +8,9 @@ description: 4134 people were killed outside of the judicial process in the Unit
   not unique to the South and occurred in other places as well.
 categories:
 - R
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: Senator Ellender celebrates the blocking of the anti-lynching bill in 1938
 resources:
 - '*_files/**'

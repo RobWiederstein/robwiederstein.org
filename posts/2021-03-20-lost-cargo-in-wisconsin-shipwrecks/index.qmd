@@ -10,7 +10,9 @@ description: The Wisconsin Historical Society created a database of shipwrecks i
 categories:
 - R
 - wordcloud
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: wordcloud
 resources:
 - '*_files/**'

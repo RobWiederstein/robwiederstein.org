@@ -11,7 +11,9 @@ categories:
 - R
 - tibble
 - list
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: lists into tibbles
 resources:
 - '*_files/**'

@@ -10,7 +10,9 @@ categories:
 - R
 - sf
 - leaflet
-image: banner.jpg
+image: thumb.webp
+open-graph:
+  image: banner.jpg
 image-alt: sf_package
 resources:
 - '*_files/**'

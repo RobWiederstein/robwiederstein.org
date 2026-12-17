@@ -9,7 +9,9 @@ description: I've been piping code with dplyr for several years now.  But becaus
 categories:
 - R
 - magrittr
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: piping code with magrittr
 resources:
 - '*_files/**'

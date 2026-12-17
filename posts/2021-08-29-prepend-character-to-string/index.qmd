@@ -9,7 +9,9 @@ description: With the ubiquitous "FIPS" codes, there is no consistency in how th
 categories:
 - R
 - stringr
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: odometer
 resources:
 - '*_files/**'

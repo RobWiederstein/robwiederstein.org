@@ -8,7 +8,9 @@ description: U.S. High School football participation rates have been in decline 
 categories:
 - R
 - forecast
-image: helmet_500_x_800.jpg
+image: thumb.webp
+open-graph:
+  image: helmet_500_x_800.jpg
 image-alt: football helmet
 resources:
 - '*_files/**'

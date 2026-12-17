@@ -8,7 +8,9 @@ description: When creating a package, documenting your data is a crucial step.  
   and document data.
 categories:
 - R
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: confusing grid of white square tiles with black seams
 resources:
 - '*_files/**'

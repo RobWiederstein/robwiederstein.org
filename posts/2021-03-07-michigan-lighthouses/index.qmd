@@ -8,7 +8,9 @@ description: This post uses the United States Coast Guard data to plot navigatio
 categories:
 - R
 - leaflet
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: black and white lighthouse in Luddington State Park
 resources:
 - '*_files/**'

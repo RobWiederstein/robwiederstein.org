@@ -9,7 +9,9 @@ description: Concerns over injuries and specifically concussions have caused man
 categories:
 - R
 - maps
-image: helmet_500_x_800.jpg
+image: thumb.webp
+open-graph:
+  image: helmet_500_x_800.jpg
 image-alt: football helmet
 resources:
 - '*_files/**'

@@ -11,7 +11,9 @@ categories:
 - R
 - hugo
 - blogdown
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: archetype is another word for model
 resources:
 - '*_files/**'

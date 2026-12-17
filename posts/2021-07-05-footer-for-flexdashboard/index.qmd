@@ -9,7 +9,9 @@ description: You can create a data dashboard in `R` using the `flexdashboard` pa
 categories:
 - R
 - flexdashboard
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: dashboard with footer
 resources:
 - '*_files/**'

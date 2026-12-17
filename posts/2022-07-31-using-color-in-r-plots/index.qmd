@@ -7,7 +7,9 @@ description: Using color effectively is key for informative and accurate plots. 
 categories:
 - R
 - ggplot2
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: swirled primary colors
 resources:
 - '*_files/**'

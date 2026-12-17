@@ -8,7 +8,9 @@ categories:
 - hugo
 - blogdown
 - hugo-theme
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: hugo and blogdown logos
 resources:
 - '*_files/**'

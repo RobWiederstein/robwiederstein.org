@@ -7,7 +7,9 @@ description: Managing dependencies is required when building packages. This post
   description or namespaces.
 categories:
 - R
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: dozens of cardboard boxes
 resources:
 - '*_files/**'

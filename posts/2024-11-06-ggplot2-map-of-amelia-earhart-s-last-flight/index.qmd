@@ -12,7 +12,10 @@ categories:
 - R
 - sf
 - ggplot2
-image: bismark_news.jpg
+image: thumb.webp
+image-alt: "Front page of the Bismarck Tribune, July 2, 1937"
+open-graph:
+  image: bismark_news.jpg
 resources:
 - '*_files/**'
 - '*.png'

@@ -9,7 +9,9 @@ description: Everytime I run into a file with an `.xml` extension, I cringe.  Th
 categories:
 - R
 - xlm2
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: xml code screenshot
 resources:
 - '*_files/**'

@@ -8,7 +8,9 @@ categories:
 - list
 - purrr
 - tidyr
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: rectangling
 resources:
 - '*_files/**'

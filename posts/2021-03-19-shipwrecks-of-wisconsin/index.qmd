@@ -6,7 +6,9 @@ description: hello
 categories:
 - R
 - leaflet
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: wisconsin shipwreck
 resources:
 - '*_files/**'

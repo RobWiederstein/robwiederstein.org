@@ -7,7 +7,9 @@ description: Indiana's birth outcomes are examined using data from the Annie E. 
 categories:
 - R
 - health
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: young children playing
 resources:
 - '*_files/**'

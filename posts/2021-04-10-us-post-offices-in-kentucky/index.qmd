@@ -12,7 +12,9 @@ categories:
 - leaflet
 - gganimate
 - ggplot2
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: rural post office
 resources:
 - '*_files/**'

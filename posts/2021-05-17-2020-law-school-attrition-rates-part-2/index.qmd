@@ -8,7 +8,9 @@ description: This post is part 2 of the law student attrition numbers at ABA-acc
 categories:
 - R
 - education
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: law student
 resources:
 - '*_files/**'

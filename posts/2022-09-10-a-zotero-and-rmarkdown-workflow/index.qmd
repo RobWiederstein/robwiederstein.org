@@ -7,7 +7,9 @@ description: You can use Rmarkdown to generate LaTeK documents and Zotero to tra
 categories:
 - R
 - Zotero
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: rmarkdown plus zotero
 resources:
 - '*_files/**'

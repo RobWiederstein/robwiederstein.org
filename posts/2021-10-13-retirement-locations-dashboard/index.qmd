@@ -7,7 +7,9 @@ categories:
 - R
 - golem
 - shiny
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: retirement location dashboard
 resources:
 - '*_files/**'

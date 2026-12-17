@@ -2,15 +2,16 @@ project:
   type: website
   resources:
     - _redirects
+    - fonts/
 
 website:
   title: "Rob Wiederstein"
   description: "A blog about coding, data and public policy"
   site-url: https://robwiederstein.org
   favicon: favicon.ico
-  search:
-    location: navbar
-    type: overlay
+  search: false
+  open-graph: true
+  twitter-card: true
   navbar:
     logo: logo.png
     logo-alt: "Rob Wiederstein home"
@@ -18,8 +19,6 @@ website:
       - text: Posts
         href: posts.qmd
       - about.qmd
-      - icon: github
-        href: https://github.com/RobWiederstein
   page-footer:
     center: "© 2021–2026 Rob Wiederstein · Built with Quarto"
 
@@ -29,10 +28,17 @@ format:
       light: [cosmo, theme-light.scss]
       dark: [cosmo, theme-dark.scss]
     css: styles.css
+    include-in-header: _preload.html
+    respect-user-color-scheme: true
     toc: true
     toc-location: right
     toc-title: Contents
     code-copy: true
-    highlight-style: github
+    highlight-style: a11y   # accessible code colors, light and dark
+    # skip unneeded scripts: hover pop-ups (tippy, popper) and heading anchors
+    citations-hover: false
+    footnotes-hover: false
+    crossrefs-hover: false
+    anchor-sections: false
     # no post uses math; add html-math-method: mathjax to a post that does
     html-math-method: plain

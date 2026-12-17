@@ -8,7 +8,9 @@ description: Inspecting a hugo website will reveal templates dependent on variab
 categories:
 - hugo
 - go
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: hugo logo
 resources:
 - '*_files/**'

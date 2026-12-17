@@ -7,7 +7,9 @@ description: U.S. pilots have reported an increasing number of laser incidents i
   and publishes them in a database.
 categories:
 - R
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: green laser
 resources:
 - '*_files/**'

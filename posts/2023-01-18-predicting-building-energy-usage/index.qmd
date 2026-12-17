@@ -6,7 +6,9 @@ description: This post predicts appliance energy usage.
 categories:
 - R
 - ts
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: apartments
 resources:
 - '*_files/**'

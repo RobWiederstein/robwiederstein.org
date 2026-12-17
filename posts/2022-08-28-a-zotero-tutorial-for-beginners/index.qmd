@@ -7,7 +7,9 @@ description: Zotero is a database for research. Authors use it to organize their
   discoverability and reproducibility. This post explains the first steps in using
   Zotero for a research paper in LaTeX.
 categories: []
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: Zotero logo
 resources:
 - '*_files/**'

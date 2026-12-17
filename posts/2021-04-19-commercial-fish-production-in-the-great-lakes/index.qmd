@@ -9,7 +9,9 @@ description: The Great Lakes Fishery Commission (GLFC) published data on the com
 categories:
 - R
 - plotly
-image: lake-michigan-bloaters.jpg
+image: thumb.webp
+open-graph:
+  image: lake-michigan-bloaters.jpg
 image-alt: bloaters fish
 resources:
 - '*_files/**'

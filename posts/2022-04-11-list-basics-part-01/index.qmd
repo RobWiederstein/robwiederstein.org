@@ -6,7 +6,10 @@ description: This post deals with list basics.
 categories:
 - R
 - list
-image: feature.png
+image: thumb.webp
+image-alt: "Title card: Lists, part 01 (basics)"
+open-graph:
+  image: feature.png
 resources:
 - '*_files/**'
 - '*.png'

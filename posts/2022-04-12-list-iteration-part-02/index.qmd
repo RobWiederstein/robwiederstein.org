@@ -9,7 +9,9 @@ categories:
 - R
 - purrr
 - list
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: iterating over a list in R
 resources:
 - '*_files/**'

@@ -8,7 +8,9 @@ description: This post uses a data set on animal ageing and longevity. It is com
 categories:
 - R
 - biology
-image: feature-greenland-shark.jpg
+image: thumb.webp
+open-graph:
+  image: feature-greenland-shark.jpg
 image-alt: greenland shark
 resources:
 - '*_files/**'

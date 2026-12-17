@@ -9,7 +9,9 @@ description: Code highlighting, when done well, is subtle.  It allows for reader
 categories:
 - R
 - R Markdown
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: colorful lights in the dark
 resources:
 - '*_files/**'

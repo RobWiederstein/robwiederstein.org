@@ -8,7 +8,9 @@ description: As a script grows in both length and complexity, it can become a ma
   offers some tips.
 categories:
 - R
-image: header.jpg
+image: thumb.webp
+open-graph:
+  image: header.jpg
 image-alt: maze
 resources:
 - '*_files/**'

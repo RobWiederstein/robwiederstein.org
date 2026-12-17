@@ -6,7 +6,9 @@ description: List inspection is key to the effective manipulation and transforma
   of the data.
 categories:
 - R
-image: feature.png
+image: thumb.webp
+open-graph:
+  image: feature.png
 image-alt: list inspection
 resources:
 - '*_files/**'

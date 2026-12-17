@@ -12,7 +12,9 @@ categories:
 - leaflet
 - plotly
 - sigmajs
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: leaflet map of Evansville
 resources:
 - '*_files/**'

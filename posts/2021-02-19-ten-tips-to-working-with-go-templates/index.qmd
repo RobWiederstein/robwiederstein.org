@@ -7,7 +7,9 @@ description: Knowing a little bit about the go templating language will help you
 categories:
 - go
 - hugo
-image: feature.jpg
+image: thumb.webp
+open-graph:
+  image: feature.jpg
 image-alt: go logo
 resources:
 - '*_files/**'

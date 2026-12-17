@@ -8,7 +8,10 @@ categories:
 - R
 - sf
 - ggplot2
-image: ca_mdfd.png
+image: thumb.webp
+image-alt: "Map of Central America"
+open-graph:
+  image: ca_mdfd.png
 resources:
 - '*_files/**'
 - '*.png'

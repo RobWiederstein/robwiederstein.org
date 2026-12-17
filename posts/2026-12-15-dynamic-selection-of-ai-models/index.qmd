@@ -10,7 +10,9 @@ categories:
 - llm
 - model-selection
 - openrouter
-image: feature_500_800.jpg
+image: thumb.webp
+open-graph:
+  image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 4 of 5: Dynamic selection
   of AI models'
 resources:
