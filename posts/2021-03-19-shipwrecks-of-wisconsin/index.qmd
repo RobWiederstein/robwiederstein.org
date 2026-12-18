@@ -30,5 +30,5 @@ engine: markdown
 
 # Map {#section-map}
 
-<iframe height="800" width="100%" frameborder="no" src="https://rob-wiederstein.shinyapps.io/shipwrecks_wisconsin/">
+<iframe height="800" width="100%" frameborder="no" src="https://apps.robwiederstein.org/shipwrecks/">
 </iframe>

@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-description: "Interactive apps by Rob Wiederstein."
+description: "Interactive apps and dashboards."
 toc: false
 listing:
   - id: apps
