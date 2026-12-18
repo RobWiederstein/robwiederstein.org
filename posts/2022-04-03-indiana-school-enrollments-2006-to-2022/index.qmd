@@ -7,6 +7,10 @@ categories:
 - R
 - leaflet
 - DT
+image: thumb.webp
+open-graph:
+  image: feature.jpg
+image-alt: Indiana student enrollments dashboard with a map and table
 resources:
 - '*_files/**'
 - '*.png'

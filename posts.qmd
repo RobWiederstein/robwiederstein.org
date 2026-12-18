@@ -7,7 +7,6 @@ listing:
   sort: ["date desc", "title desc"]
   type: default
   fields: [image, date, title, description, categories, reading-time]
-  image-height: 120px
   image-placeholder: ""
   feed: true
   categories: numbered
