@@ -45,3 +45,7 @@
 }
 .home-profile p { text-wrap: balance; }
 .navbar-title, .listing-title { font-family: "Roboto Slab", Georgia, serif; font-weight: 700; }
+@media (max-width: 575.98px) {
+  .nav-footer-left, .nav-footer-right { display: none; }
+  .home-profile { min-height: calc(100vh - 18rem); min-height: calc(100dvh - 18rem); }
+}
