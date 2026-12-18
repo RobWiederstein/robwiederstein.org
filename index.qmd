@@ -7,7 +7,7 @@ toc: false
 ::: {.home-profile}
 <a class="avatar-link" href="posts.html"><img src="avatar.svg" alt="Rob Wiederstein. Go to all posts" width="140" height="140"></a>
 
-[A blog about coding, data and public policy]{.subtitle}
+[Blogging about code, data, and public policy.]{.subtitle}
 
 ```{=html}
 <p class="links">
