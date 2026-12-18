@@ -39,7 +39,7 @@ There's a lot to experiment with in the dashboard and I hope you enjoy it!
 
 # Dashboard
 
-#### [![](retirement-dashboard.webp){align="center" width="600px"}](https://rob-wiederstein.shinyapps.io/retirementdash/) [Retirement Locator Dashboard](https://rob-wiederstein.shinyapps.io/retirementdash) {#retirement-locator-dashboard align="center"}
+#### [![](retirement-dashboard.webp){align="center" width="600px"}](https://apps.robwiederstein.org/retirement/) [Retirement Locator Dashboard](https://apps.robwiederstein.org/retirement/) {#retirement-locator-dashboard align="center"}
 
 <h4>
 

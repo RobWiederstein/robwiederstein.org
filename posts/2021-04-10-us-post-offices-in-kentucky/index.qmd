@@ -51,7 +51,7 @@ After reading in the full dataset, it contained 166140 observations and 29 varia
 
 ::: {.figure style="text-align: center"}
 []{#fig:post-office-gif}
-<iframe src="https://rob-wiederstein.shinyapps.io/postoffice-app/?showcase=0" width="100%" height="400px">
+<iframe src="https://apps.robwiederstein.org/postOffices/" width="100%" height="400px">
 </iframe>
 
 Figure 1: Kentucky post offices in continuous operation.

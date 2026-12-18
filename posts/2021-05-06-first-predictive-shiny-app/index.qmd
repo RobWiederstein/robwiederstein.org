@@ -45,7 +45,7 @@ R comes loaded with some illustrative and easy datasets. For this app, the `cars
 
 Here's the application inserted into an `<iframe>` in my blog post:
 
-<iframe height="600" width="100%" frameborder="no" src="https://rob-wiederstein.shinyapps.io/app-basic/?_ga=2.38850148.616891874.1620303445-1056172305.1620303445">
+<iframe height="600" width="100%" frameborder="no" src="https://apps.robwiederstein.org/predictCars/">
 </iframe>
 
 # Conclusion
