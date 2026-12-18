@@ -19,6 +19,8 @@
 
 /* home summaries, separated by rules */
 .quarto-post { border-bottom: 1px solid rgba(128,128,128,.2); padding-bottom: 1.5rem; }
+.quarto-post .thumbnail { flex-basis: 38%; }
+.quarto-post .thumbnail img { height: auto !important; aspect-ratio: 3 / 2; }
 
 
 /* inline SVG icons instead of the Bootstrap icon font */
