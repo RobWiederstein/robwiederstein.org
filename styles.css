@@ -12,7 +12,7 @@
 .navbar-brand .navbar-title { font-weight: 600; }
 
 /* home profile */
-.home-profile { text-align: center; min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.home-profile { text-align: center; min-height: calc(100vh - 16rem); min-height: calc(100dvh - 16rem); display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .home-profile img { width: 140px; border-radius: 50%; border: 3px solid rgba(128,128,128,.25); }
 .home-profile .subtitle { font-size: 1.15rem; margin-top: 1rem; }
 .home-profile .links a { margin: 0 .4rem; font-size: 1.4rem; }
