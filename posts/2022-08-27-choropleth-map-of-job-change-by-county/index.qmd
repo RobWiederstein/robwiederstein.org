@@ -2,9 +2,7 @@
 title: Choropleth Map of Job Change by County
 author: Rob Wiederstein
 date: '2022-08-27'
-description: The annual employment data from the Bureau of Labor Statistics (BLS)
-  was downloaded for the years 1990 through 2021.  The average annual growth rate
-  was computed by county and plotted as a choropleth map.
+description: "A county map of average annual job growth from 1990 to 2021, using BLS data."
 categories:
 - R
 - leaflet

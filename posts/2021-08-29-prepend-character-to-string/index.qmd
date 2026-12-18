@@ -2,10 +2,7 @@
 title: Prepend or Pad Character to String
 author: Rob Wiederstein
 date: '2021-08-29'
-description: With the ubiquitous "FIPS" codes, there is no consistency in how they
-  are formatted.  It seems like on every project, the merge is dependent upon the
-  format matching in the datasets and then I've usually got a mess on my hands.  A
-  missing "0" is often the problem.
+description: "Padding codes like FIPS with leading zeros so datasets merge cleanly."
 categories:
 - R
 - stringr

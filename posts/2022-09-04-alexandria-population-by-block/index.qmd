@@ -2,9 +2,7 @@
 title: Alexandria Population by Block
 author: Rob Wiederstein
 date: '2022-09-04'
-description: This post is a choropleth map of Alexandria, Virginia.  The project required
-  a geographic file at the block level and a demographic file for population.  Both
-  were downloaded from the US Census Bureau.
+description: "A block-level population map of Alexandria, Virginia, from Census Bureau data."
 categories:
 - R
 - sf

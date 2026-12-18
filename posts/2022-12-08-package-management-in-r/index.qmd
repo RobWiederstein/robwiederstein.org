@@ -2,9 +2,7 @@
 title: Package Management in R
 author: Rob Wiederstein
 date: '2022-12-08'
-description: Managing dependencies is required when building packages. This post reviews
-  some common functions and strategies. It doesn't discuss including packages in the
-  description or namespaces.
+description: "Common functions and strategies for managing dependencies when building R packages."
 categories:
 - R
 image: thumb.webp

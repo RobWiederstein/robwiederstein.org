@@ -2,10 +2,7 @@
 title: Styling R Code for Better Development
 author: Rob Wiederstein
 date: '2022-02-28'
-description: As a script grows in both length and complexity, it can become a maze
-  unless there are well-marked paths to aid understanding. Consistent styling is crucial
-  to being able to debug problematic code and can help one find the way.  This post
-  offers some tips.
+description: "Tips for styling R code so long scripts stay easy to read and debug."
 categories:
 - R
 image: thumb.webp

@@ -2,10 +2,7 @@
 title: U.S. High School Football Participation Rates
 author: Rob Wiederstein
 date: '2024-09-22'
-description: Concerns over injuries and specifically concussions have caused many
-  parents to reconsider whether their children should participate in traditional 11-player
-  contact football.  This post looks at a twelve year window 2010-2022 and finds that
-  high school footbal participation rates have declined at the state level.
+description: "How high school football participation fell in each state from 2010 to 2022."
 categories:
 - R
 - maps

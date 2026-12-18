@@ -2,11 +2,7 @@
 title: My Hugo Archetype for R Blogdown
 author: Rob Wiederstein
 date: '2021-03-06'
-description: An archetype is a model to follow in drafting a post.  A number of other
-  synomyms also come to mind like form, template, outline, scaffold or layout.  An
-  archetype is a model kept within the archetypes folder in hugo.  It's a smart way
-  to bring consistency to your posts. Below is the archetype I use in rending an `R`
-  analysis.
+description: "The Hugo archetype I use as a consistent template for R analysis posts."
 categories:
 - R
 - hugo

@@ -2,10 +2,7 @@
 title: Staying Organized in R
 author: Rob Wiederstein
 date: '2021-07-20'
-description: When code starts to run into the dozens of lines, it can begin to look
-  like a jumbled box of legos.  The parts all go together, but you can easily forget
-  the order and the ultimate goal of the project.  Here's a post to offer an organizational
-  strategy for writing code in Rstudio.
+description: "A strategy for keeping long R scripts organized in RStudio."
 categories:
 - R
 image: thumb.webp

@@ -2,7 +2,7 @@
 title: Ten Tips to Working with Blogdown
 author: Rob Wiederstein
 date: '2021-02-11'
-description: hello
+description: "Ten hard-won tips for building a blog with blogdown and Hugo."
 categories:
 - R
 - hugo

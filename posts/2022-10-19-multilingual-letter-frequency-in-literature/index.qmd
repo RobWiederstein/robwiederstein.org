@@ -2,9 +2,7 @@
 title: Multilingual Letter Frequency in Literature
 author: Rob Wiederstein
 date: '2022-10-19'
-description: This post is about letter frequency from four works of literature.  Each
-  one is in a different language.  Letter frequency analysis is how simple substitution
-  ciphers are cracked in cryptography.
+description: "Comparing letter frequencies in four works of literature, each in a different language."
 categories:
 - R
 - tidytext

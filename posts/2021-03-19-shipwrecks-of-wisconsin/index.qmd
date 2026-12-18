@@ -2,7 +2,7 @@
 title: Shipwrecks of Wisconsin
 author: Rob Wiederstein
 date: '2021-03-19'
-description: hello
+description: "An interactive map of Wisconsin shipwrecks from the Wisconsin Historical Society database."
 categories:
 - R
 - leaflet

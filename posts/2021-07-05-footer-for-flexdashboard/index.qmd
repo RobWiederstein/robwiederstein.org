@@ -2,10 +2,7 @@
 title: Footer for Flexdashboard
 author: Rob Wiederstein
 date: '2021-07-05'
-description: You can create a data dashboard in `R` using the `flexdashboard` package.
-  In the background, there are a handful of other packages like bootstrap, bootswatch
-  and fontawesome. The generated website did not have a footer though.  Here is a
-  mashup of some html and css. The code was posted in a codepen repo.
+description: "Adding a footer to a flexdashboard with a little HTML and CSS."
 categories:
 - R
 - flexdashboard

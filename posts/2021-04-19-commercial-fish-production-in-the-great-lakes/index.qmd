@@ -2,10 +2,7 @@
 title: Commercial Fish Production in the Great Lakes
 author: Rob Wiederstein
 date: '2021-04-19'
-description: The Great Lakes Fishery Commission (GLFC) published data on the commercial
-  fish catch in the Great Lakes from 1867 to 2015. Each lake is unique and its features
-  impact what fish are present, their composition over time and the overall volume
-  of commercial fish catch.
+description: "Commercial fish catch in each of the Great Lakes from 1867 to 2015."
 categories:
 - R
 - plotly

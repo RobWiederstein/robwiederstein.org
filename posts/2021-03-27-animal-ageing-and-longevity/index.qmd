@@ -2,9 +2,7 @@
 title: Animal Ageing and Longevity
 author: Rob Wiederstein
 date: '2021-03-27'
-description: This post uses a data set on animal ageing and longevity. It is compiled
-  and maintained by the Human Ageing and Genomics Resources ("HAGR") and is located
-  at the  [senescence.info website](https://www.senescence.info) website.
+description: "Exploring animal lifespans with the AnAge database from the Human Ageing Genomic Resources."
 categories:
 - R
 - biology

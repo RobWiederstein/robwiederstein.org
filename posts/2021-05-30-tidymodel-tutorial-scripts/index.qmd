@@ -2,10 +2,7 @@
 title: Tidymodel Tutorials As Scripts
 author: Rob Wiederstein
 date: '2021-05-30'
-description: This post is a distillation of the tidymodels tutorials on machine learning.  Formatting
-  from the original was shortened and converted to a script with comments. Original
-  tutorials are [here](https://www.tidymodels.org). This post is basically my notes
-  from the those tutorials.
+description: "My notes on the tidymodels machine learning tutorials, condensed into commented scripts."
 categories:
 - R
 image: thumb.webp

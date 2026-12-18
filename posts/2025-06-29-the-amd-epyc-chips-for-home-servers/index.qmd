@@ -2,13 +2,7 @@
 title: The AMD EPYC Chips for Home Servers
 author: Rob Wiederstein
 date: '2025-06-29'
-description: Creating websites and apps is an exciting, creative endeavor. However,
-  managing services across Netlify (websites), shinyapps.io (R apps), GitHub (static
-  sites), and Digital Ocean (websites) has led to "service sprawl," becoming both
-  expensive and confusing. A home server offers a streamlined solution. This post
-  will explore Intel and AMD's entry-level CPU lineups to help determine the best
-  processor for this purpose. The AMD EPYC series 4004 4564P offers outstanding power
-  at a bargain price for a home server.
+description: "Why the AMD EPYC 4564P is a bargain CPU for a home server."
 categories:
 - hardware
 image: thumb.webp

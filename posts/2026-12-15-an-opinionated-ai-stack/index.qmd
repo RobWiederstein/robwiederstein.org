@@ -2,9 +2,7 @@
 title: 'Part 1: An opinionated AI stack'
 author: Rob Wiederstein
 date: '2026-12-15'
-description: Using AI can be as easy as opening a chatbot, but behind that screen
-  are a model, software to interact with it, and sometimes tools that let it act.
-  This post explains each part and recommends a customizable AI stack.
+description: "The parts behind an AI chatbot, and the customizable stack I recommend."
 categories:
 - ai
 - llm

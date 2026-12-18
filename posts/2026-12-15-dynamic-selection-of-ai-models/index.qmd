@@ -2,9 +2,7 @@
 title: 'Part 4: Dynamic selection of AI models'
 author: Rob Wiederstein
 date: '2026-12-15'
-description: Semantic routing promises cheap, effective AI by sending each question
-  to the right model. I tested the idea on my own prompts, and for a solo developer
-  with one 16 GB GPU, it didn't pay off.
+description: "I tested semantic routing on my own prompts, and for one 16 GB GPU it didn't pay off."
 categories:
 - ai
 - llm

@@ -2,10 +2,7 @@
 title: Simple Features Tutorial in R
 author: Rob Wiederstein
 date: '2022-03-28'
-description: This post is an introduction to working with the `sf` package.  "sf"
-  is short for "simple features" and is an open source standard to interact with vector
-  geometries. Downloads of the `sf` package now exceed other R packages dealing with
-  spatial data.
+description: "An introduction to working with vector geometries in R using the sf package."
 categories:
 - R
 - sf

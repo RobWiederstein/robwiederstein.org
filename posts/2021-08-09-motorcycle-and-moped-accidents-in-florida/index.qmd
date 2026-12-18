@@ -2,9 +2,7 @@
 title: Motorcycle and Moped Accidents in Florida
 author: Rob Wiederstein
 date: '2021-08-09'
-description: Florida is the destination for many vacationers.  Different transportation
-  modes are available like cars, motorcycles, scooters, mopeds and golf carts.  This
-  post explores the accident rate of motorcyles and mopeds at the city level.
+description: "Motorcycle and moped accident rates in Florida, city by city."
 categories:
 - R
 - health

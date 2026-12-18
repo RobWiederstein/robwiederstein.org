@@ -2,10 +2,7 @@
 title: How to Convert XML to Dataframe Using Xlm2
 author: Rob Wiederstein
 date: '2021-03-05'
-description: Everytime I run into a file with an `.xml` extension, I cringe.  Though,
-  admittedly, it's a file format that you have to be familiar with when it comes to
-  sending and receiving data over the web. `R` has a package `xlm2` to assist in the
-  conversion of nested data to tabular data.
+description: "Converting nested XML files to tidy data frames in R with the xml2 package."
 categories:
 - R
 - xlm2

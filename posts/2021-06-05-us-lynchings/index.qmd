@@ -2,10 +2,7 @@
 title: US Lynchings
 author: Rob Wiederstein
 date: '2021-06-05'
-description: 4134 people were killed outside of the judicial process in the United
-  States between 1882 and 1936.  Most of the victims were black males living in former
-  slave states of the deep South and were killed by lynching. However, lynchings were
-  not unique to the South and occurred in other places as well.
+description: "Mapping the 4,134 lynchings in the United States between 1882 and 1936."
 categories:
 - R
 image: thumb.webp

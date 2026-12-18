@@ -2,11 +2,7 @@
 title: List into Tibble-Part-03
 author: Rob Wiederstein
 date: '2022-04-13'
-description: Function returns and data are often in list form.  Some, like myself,
-  prefer to convert them to a table or data frame to perform computations.  Lists
-  of equal lengths are easy to convert to a table, but lists of unequal lengths can
-  be problematic.  The tibble package allows for lists to be stored in the column
-  of a data frame.
+description: "Storing lists of unequal length in tibble list-columns."
 categories:
 - R
 - tibble

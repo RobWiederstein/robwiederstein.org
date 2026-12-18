@@ -2,10 +2,7 @@
 title: Piping R Code with Magrittr
 author: Rob Wiederstein
 date: '2021-05-09'
-description: I've been piping code with dplyr for several years now.  But because
-  I use it so often, I thought it was time for a refresher and some renewed investigation.  Sometimes,
-  revisiting a topic can help break me out of a programming funk.  And sure enough,
-  some new methods were discovered.
+description: "A refresher on magrittr pipes, with a few methods I had overlooked."
 categories:
 - R
 - magrittr

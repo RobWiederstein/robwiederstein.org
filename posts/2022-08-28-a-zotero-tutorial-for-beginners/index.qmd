@@ -2,10 +2,7 @@
 title: A Zotero Tutorial for Beginners
 author: Rob Wiederstein
 date: '2022-08-28'
-description: Zotero is a database for research. Authors use it to organize their citations
-  and notes. Regardless of project size, Zotero facilitates recall, summarization,
-  discoverability and reproducibility. This post explains the first steps in using
-  Zotero for a research paper in LaTeX.
+description: "First steps with Zotero for managing citations in a LaTeX research paper."
 categories: []
 image: thumb.webp
 open-graph:

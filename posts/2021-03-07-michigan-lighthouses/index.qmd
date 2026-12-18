@@ -2,9 +2,7 @@
 title: Lighthouses of the Great Lakes
 author: Rob Wiederstein
 date: '2021-03-07'
-description: This post uses the United States Coast Guard data to plot navigation
-  aides.  Many observations were dropped for incomplete data, but those with a dwelling
-  were colored differently.  Buoys were omitted too.
+description: "A map of Great Lakes lighthouses and navigation aids from U.S. Coast Guard data."
 categories:
 - R
 - leaflet

@@ -2,10 +2,7 @@
 title: Convert List of Unequal Length to Dataframe
 author: Rob Wiederstein
 date: '2021-04-04'
-description: Lists as a data type can be confusing but also useful.  They can hold
-  data of different types and lengths, making them very versatile.  Lists can be named
-  or nested and have the same or different lengths. This post deals with converting
-  a list to a dataframe when it has unequal lengths.
+description: "How to convert a list whose elements have unequal lengths into a data frame."
 categories:
 - R
 - list

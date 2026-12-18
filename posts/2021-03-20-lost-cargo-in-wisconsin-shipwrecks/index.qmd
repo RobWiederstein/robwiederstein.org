@@ -2,11 +2,7 @@
 title: Lost Cargo in Wisconsin Shipwrecks
 author: Rob Wiederstein
 date: '2021-03-20'
-description: The Wisconsin Historical Society created a database of shipwrecks in
-  its waters.  The shipwrecks occurred between the years 1679 and 1981.  The total
-  number of observations with location data was 615.  A text field was included describing
-  the cargo of the ships.  A wordcloud of the most frequently used words is created
-  from the text field.
+description: "A word cloud of the cargo carried by 615 Wisconsin shipwrecks from 1679 to 1981."
 categories:
 - R
 - wordcloud

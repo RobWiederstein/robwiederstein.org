@@ -2,9 +2,7 @@
 title: Insert HTML Widgets in Blogdown
 author: Rob Wiederstein
 date: '2021-02-15'
-description: Blogdown & Hugo allow for the insertion of html widgets like leaflet.
-  This is a huge time saver because one doesn't need to learn java and can instead
-  stay within the `R` environment.
+description: "How to add HTML widgets like leaflet to a blogdown site without leaving R."
 categories:
 - R
 - htmlwidget

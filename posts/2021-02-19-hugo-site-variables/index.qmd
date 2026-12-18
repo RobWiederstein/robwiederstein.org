@@ -2,9 +2,7 @@
 title: HUGO Variables
 author: Rob Wiederstein
 date: '2021-02-19'
-description: Inspecting a hugo website will reveal templates dependent on variables.  You
-  have to have an understanding of what variables are available and under what circumstances.  Careful
-  reading of hugo documentation is helpful, but here are a few tips.
+description: "Tips for finding which Hugo variables are available to your templates, and when."
 categories:
 - hugo
 - go

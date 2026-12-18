@@ -2,9 +2,7 @@
 title: List Iteration-Part-02
 author: Rob Wiederstein
 date: '2022-04-12'
-description: This post is about how to iterate over and extract from a list.  It begins
-  with the function lapply() since many people are familiar with it and then expounds
-  on functions in the purrr package.
+description: "Iterating over and extracting from lists, from lapply() to purrr."
 categories:
 - R
 - purrr

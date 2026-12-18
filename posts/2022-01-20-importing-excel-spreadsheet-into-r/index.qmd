@@ -2,9 +2,7 @@
 title: Freddie Mac Mortgage Rates in R
 author: Rob Wiederstein
 date: '2022-01-20'
-description: Data is sometimes stored as an Excel spreadsheet.  To work with it in
-  `R`, it must be imported using a package. This project imports an excel spreadsheet
-  of Freddie Mac mortgage rates using the `rio` and `readxl` packages.
+description: "Importing Freddie Mac mortgage rates from Excel into R with rio and readxl."
 categories:
 - R
 - readxl

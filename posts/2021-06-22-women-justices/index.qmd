@@ -2,11 +2,7 @@
 title: Women Justices - An International Comparison
 author: Rob Wiederstein
 date: '2021-06-22'
-description: Women serving on their country's highest courts are a relatively new
-  phenomena.  The trend accelerated beginning in the 1990s and now includes countries
-  all over the world of differing economic levels. Women impact both the process and
-  outcome of court decisions when appointed.  Additionally, women bolster court legitmacy
-  among marginalized and unrepresented constituencies.
+description: "How the share of women on the world's highest courts has grown since the 1990s."
 categories:
 - R
 - ggplot2

@@ -2,9 +2,7 @@
 title: 'Part 3: The Pareto frontier in AI model selection'
 author: Rob Wiederstein
 date: '2026-12-15'
-description: The Pareto frontier is the set of options where you can't improve one
-  measure without making another worse. This post uses it to compare AI models on
-  cost, time, and accuracy, and ranks them with a three-factor index.
+description: "Using the Pareto frontier to compare AI models on cost, time, and accuracy."
 categories:
 - ai
 - llm

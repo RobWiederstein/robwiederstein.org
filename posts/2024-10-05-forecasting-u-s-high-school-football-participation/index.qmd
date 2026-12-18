@@ -2,9 +2,7 @@
 title: 'Forecasting U.S. High School Football Participation '
 author: Rob Wiederstein
 date: '2024-10-05'
-description: U.S. High School football participation rates have been in decline since
-  2003.  This blog post uses a time series model to forecast participation rates for
-  the next five years.
+description: "A time series forecast of high school football participation for the next five years."
 categories:
 - R
 - forecast

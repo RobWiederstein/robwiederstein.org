@@ -2,9 +2,7 @@
 title: 'Part 5: Good enough AI'
 author: Rob Wiederstein
 date: '2026-12-15'
-description: For everyday work, I no longer need the best AI models. This post looks
-  at who tracks AI progress, how fast models are improving, how much economists expect
-  AI to raise productivity, and why falling prices haven't cut spending.
+description: "Why everyday work no longer needs the best AI models, and what that means for spending."
 categories:
 - ai
 - llm

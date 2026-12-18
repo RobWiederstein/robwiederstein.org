@@ -2,9 +2,7 @@
 title: 'Part 2: Being thrifty in AI model selection'
 author: Rob Wiederstein
 date: '2026-12-15'
-description: If an AI system were a race car, the model would be its engine and the
-  agent its driver. This post shows how to read model names, estimate memory needs,
-  and weigh cost against accuracy when choosing a model.
+description: "How to read model names, estimate memory needs, and weigh cost against accuracy."
 categories:
 - ai
 - llm

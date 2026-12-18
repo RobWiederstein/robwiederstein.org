@@ -2,12 +2,7 @@
 title: ggplot2 Map of Amelia Earhart's Last Flight
 author: Rob Wiederstein
 date: '2024-11-06'
-description: Amelia Earhart's attempt to circumnavigate the world by airplane ended
-  in tragedy. This post uses `ggplot2` to map her last flight. There were 33 stops
-  in the journey with the most dangerous being the three spanning the Pacific Ocean.  From
-  Lae, New Guinea, she and her navigator Fred Noonan departed and were to land at
-  Howland Island.  They never arrived. A map was generated with `ggplot2` and shows
-  the trip.
+description: "Mapping the 33 stops of Amelia Earhart's last flight with ggplot2."
 categories:
 - R
 - sf

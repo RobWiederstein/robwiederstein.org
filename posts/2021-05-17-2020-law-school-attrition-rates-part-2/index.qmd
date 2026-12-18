@@ -2,9 +2,7 @@
 title: 2020 Law School Attrition Rates Part 2
 author: Rob Wiederstein
 date: '2021-05-17'
-description: This post is part 2 of the law student attrition numbers at ABA-accredited
-  law schools.  It attempts to separate the law schools into clusters using principal
-  component analysis, k-means, pam, and hierarchical algorithms.
+description: "Clustering ABA-accredited law schools by attrition with PCA, k-means, PAM, and hierarchical methods."
 categories:
 - R
 - education

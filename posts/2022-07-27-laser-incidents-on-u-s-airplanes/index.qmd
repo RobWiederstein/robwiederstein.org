@@ -2,9 +2,7 @@
 title: Laser Incidents on U.S. Aircraft
 author: Rob Wiederstein
 date: '2022-07-27'
-description: U.S. pilots have reported an increasing number of laser incidents in
-  the last few years. The Federal Aviation Administration (FAA) collects the reports
-  and publishes them in a database.
+description: "The rise in laser strikes reported by U.S. pilots, from FAA data."
 categories:
 - R
 image: thumb.webp
