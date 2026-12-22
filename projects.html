@@ -76,9 +76,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-kind','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-title","listing-description"],
+      searchColumns: ["listing-title","listing-description","listing-image","listing-image-alt","listing-kind"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -100,10 +100,14 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Projects – Rob Wiederstein">
 <meta property="og:description" content="Interactive apps and dashboards.">
+<meta property="og:image" content="https://www.robwiederstein.org/projects/veniceProp.webp">
 <meta property="og:site_name" content="Rob Wiederstein">
+<meta property="og:image:alt" content="Map of Venice, Florida homes colored by price per square foot">
 <meta name="twitter:title" content="Projects – Rob Wiederstein">
 <meta name="twitter:description" content="Interactive apps and dashboards.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.robwiederstein.org/projects/veniceProp.webp">
+<meta name="twitter:image:alt" content="Map of Venice, Florida homes colored by price per square foot">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -359,137 +363,343 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div id="listing-apps" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0">
-<a href="https://apps.robwiederstein.org/veniceProp/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Venice Properties
-</h5>
-<div class="card-text listing-description">
-<p>Sarasota County real estate</p>
+<div id="listing-apps" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/veniceProp/" class="no-external-icon">
+
+<img loading="lazy" src="projects/veniceProp.webp" class="thumbnail-image" alt="Map of Venice, Florida homes colored by price per square foot">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/veniceProp/" class="no-external-icon">Venice Properties</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/veniceProp/" class="no-external-icon">
+<p>Homes for sale near Venice, Florida, mapped and priced by the square foot, refreshed weekly.</p>
+</a>
 </div>
 </div>
-</div></a>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/veniceProp/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Shiny
 </div>
-<div class="g-col-1" data-index="1">
-<a href="https://apps.robwiederstein.org/geyser/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Old Faithful Geyser
-</h5>
-<div class="card-text listing-description">
-<p>Eruption data</p>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2">
-<a href="https://apps.robwiederstein.org/stAndrews/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-St.&nbsp;Andrews
-</h5>
-<div class="card-text listing-description">
-<p>A neighborhood app</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="3">
-<a href="https://apps.robwiederstein.org/binning/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Life Expectancy Binning
-</h5>
-<div class="card-text listing-description">
-<p>Choropleth binning and palettes</p>
+<div class="quarto-post image-right" data-index="1">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/geyser/" class="no-external-icon">
+
+<img loading="lazy" src="projects/geyser.webp" class="thumbnail-image" alt="Histogram of waiting times between eruptions">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/geyser/" class="no-external-icon">Old Faithful Geyser</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/geyser/" class="no-external-icon">
+<p>The classic Shiny demo: a histogram of waiting times between Old Faithful eruptions.</p>
+</a>
 </div>
 </div>
-</div></a>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/geyser/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Shiny
 </div>
-<div class="g-col-1" data-index="4">
-<a href="https://apps.robwiederstein.org/worldProj/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-World Projections
-</h5>
-<div class="card-text listing-description">
-<p>Comparing map projections</p>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5">
-<a href="https://apps.robwiederstein.org/shipwrecks/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Wisconsin &amp; Michigan Shipwrecks
-</h5>
-<div class="card-text listing-description">
-<p>Great Lakes shipwrecks and lighthouses, 1679–1996</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="6">
-<a href="https://apps.robwiederstein.org/openrouter/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-OpenRouter Benchmarks
-</h5>
-<div class="card-text listing-description">
-<p>AI model and router rankings</p>
+<div class="quarto-post image-right" data-index="2">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/stAndrews/" class="no-external-icon">
+
+<img loading="lazy" src="projects/stAndrews.webp" class="thumbnail-image" alt="St. Andrews Park entrance sign">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/stAndrews/" class="no-external-icon">St.&nbsp;Andrews</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/stAndrews/" class="no-external-icon">
+<p>Owners, listings, and sales for the 388 properties in St.&nbsp;Andrews Park, Venice, Florida.</p>
+</a>
 </div>
 </div>
-</div></a>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/stAndrews/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Shiny
 </div>
-<div class="g-col-1" data-index="7">
-<a href="https://apps.robwiederstein.org/hs_sports/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-High School Sports
-</h5>
-<div class="card-text listing-description">
-<p>Participation by state, sport and gender, 2002–26</p>
+</a>
 </div>
 </div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="8">
-<a href="https://apps.robwiederstein.org/econdash/" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-U.S. Economic Indicators
-</h5>
-<div class="card-text listing-description">
-<p>66 FRED series, rebuilt nightly</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="9">
-<a href="https://standrews.robwiederstein.org" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-St.&nbsp;Andrews Chat
-</h5>
-<div class="card-text listing-description">
-<p>Resident portal</p>
+<div class="quarto-post image-right" data-index="3">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/binning/" class="no-external-icon">
+
+<img loading="lazy" src="projects/binning.webp" class="thumbnail-image" alt="County map and histogram of change in life expectancy">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/binning/" class="no-external-icon">Life Expectancy Binning</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/binning/" class="no-external-icon">
+<p>How the choice of bins and palettes changes a county map of U.S. life expectancy.</p>
+</a>
 </div>
 </div>
-</div></a>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/binning/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Quarto + Shiny
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/worldProj/" class="no-external-icon">
+
+<img loading="lazy" src="projects/worldProj.webp" class="thumbnail-image" alt="World map of countries in a selected projection">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/worldProj/" class="no-external-icon">World Projections</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/worldProj/" class="no-external-icon">
+<p>Compare map projections and simplify world boundaries to see the trade-offs.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/worldProj/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Quarto + Shiny
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/shipwrecks/" class="no-external-icon">
+
+<img loading="lazy" src="projects/shipwrecks.webp" class="thumbnail-image" alt="Map of shipwrecks and lighthouses around Lake Michigan">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/shipwrecks/" class="no-external-icon">Wisconsin &amp; Michigan Shipwrecks</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/shipwrecks/" class="no-external-icon">
+<p>958 Great Lakes shipwrecks and the region’s lighthouses, mapped by year sunk.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/shipwrecks/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Quarto + Shiny
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/openrouter/" class="no-external-icon">
+
+<img loading="lazy" src="projects/openrouter.webp" class="thumbnail-image" alt="Scatter plot of AI model accuracy against cost with a Pareto frontier">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/openrouter/" class="no-external-icon">OpenRouter Benchmarks</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/openrouter/" class="no-external-icon">
+<p>AI models and routers ranked by accuracy, cost, and speed on my own benchmark.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/openrouter/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Shiny
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="7">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/hs_sports/" class="no-external-icon">
+
+<img loading="lazy" src="projects/hs_sports.webp" class="thumbnail-image" alt="Participation trend chart and top ten sports table">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/hs_sports/" class="no-external-icon">High School Sports</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/hs_sports/" class="no-external-icon">
+<p>High school sports participation by state, sport, and gender, 2002–26.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/hs_sports/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Quarto + Shiny
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="8">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/econdash/" class="no-external-icon">
+
+<img loading="lazy" src="projects/econdash.webp" class="thumbnail-image" alt="Summary table of economic indicators by timing and group">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/econdash/" class="no-external-icon">U.S. Economic Indicators</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/econdash/" class="no-external-icon">
+<p>67 FRED economic series, each flagged from good to alert, refreshed nightly.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/econdash/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Static
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="9">
+<div class="thumbnail"><a href="https://standrews.robwiederstein.org" class="no-external-icon">
+
+<img loading="lazy" src="projects/chat.webp" class="thumbnail-image" alt="Sign-in page for the St. Andrews chat assistant">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://standrews.robwiederstein.org" class="no-external-icon">St.&nbsp;Andrews Chat</a>
+</h3>
+<div class="listing-description">
+<a href="https://standrews.robwiederstein.org" class="no-external-icon">
+<p>A private AI assistant for St.&nbsp;Andrews Park residents; sign-in required.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://standrews.robwiederstein.org" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Chat app
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="10">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/fish/" class="no-external-icon">
+
+<img loading="lazy" src="projects/fish.webp" class="thumbnail-image" alt="Line chart of Lake Erie walleye and yellow perch catch">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/fish/" class="no-external-icon">Great Lakes Fish Catch</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/fish/" class="no-external-icon">
+<p>Commercial fish catch in each of the Great Lakes by species, 1867 to 2015.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/fish/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Shiny
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="11">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/postOffices/" class="no-external-icon">
+
+<img loading="lazy" src="projects/postOffices.webp" class="thumbnail-image" alt="Map of Kentucky covered in post office locations">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/postOffices/" class="no-external-icon">Kentucky Post Offices</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/postOffices/" class="no-external-icon">
+<p>Watch post offices spread across Kentucky from 1792 to 1962.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/postOffices/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Shiny
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="12">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/predictCars/" class="no-external-icon">
+
+<img loading="lazy" src="projects/predictCars.webp" class="thumbnail-image" alt="Scatter plot of car stopping distance by speed">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/predictCars/" class="no-external-icon">Predict Cars</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/predictCars/" class="no-external-icon">
+<p>My first predictive Shiny app: stopping distance from speed, using 1920s data.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/predictCars/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Shiny
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="13">
+<div class="thumbnail"><a href="https://apps.robwiederstein.org/retirement/" class="no-external-icon">
+
+<img loading="lazy" src="projects/retirement.webp" class="thumbnail-image" alt="U.S. map of counties as colored circles">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="https://apps.robwiederstein.org/retirement/" class="no-external-icon">Retirement Locator</a>
+</h3>
+<div class="listing-description">
+<a href="https://apps.robwiederstein.org/retirement/" class="no-external-icon">
+<p>Filter 3,146 U.S. counties by 17 criteria to find a place to retire.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="https://apps.robwiederstein.org/retirement/" class="no-external-icon">
+<div class="metadata-value listing-kind">
+Shiny
+</div>
+</a>
+</div>
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
