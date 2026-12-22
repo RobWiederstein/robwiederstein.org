@@ -4,41 +4,94 @@ description: "Interactive apps and dashboards."
 toc: false
 listing:
   - id: apps
-    type: grid
-    grid-columns: 2
-    fields: [title, description]
+    type: default
+    fields: [image, kind, title, description]
     sort: false
     contents:
       - title: "Venice Properties"
-        description: "Sarasota County real estate"
+        description: "Homes for sale near Venice, Florida, mapped and priced by the square foot, refreshed weekly."
+        image: projects/veniceProp.webp
+        image-alt: "Map of Venice, Florida homes colored by price per square foot"
+        kind: "Shiny"
         path: https://apps.robwiederstein.org/veniceProp/
       - title: "Old Faithful Geyser"
-        description: "Eruption data"
+        description: "The classic Shiny demo: a histogram of waiting times between Old Faithful eruptions."
+        image: projects/geyser.webp
+        image-alt: "Histogram of waiting times between eruptions"
+        kind: "Shiny"
         path: https://apps.robwiederstein.org/geyser/
       - title: "St. Andrews"
-        description: "A neighborhood app"
+        description: "Owners, listings, and sales for the 388 properties in St. Andrews Park, Venice, Florida."
+        image: projects/stAndrews.webp
+        image-alt: "St. Andrews Park entrance sign"
+        kind: "Shiny"
         path: https://apps.robwiederstein.org/stAndrews/
       - title: "Life Expectancy Binning"
-        description: "Choropleth binning and palettes"
+        description: "How the choice of bins and palettes changes a county map of U.S. life expectancy."
+        image: projects/binning.webp
+        image-alt: "County map and histogram of change in life expectancy"
+        kind: "Quarto + Shiny"
         path: https://apps.robwiederstein.org/binning/
       - title: "World Projections"
-        description: "Comparing map projections"
+        description: "Compare map projections and simplify world boundaries to see the trade-offs."
+        image: projects/worldProj.webp
+        image-alt: "World map of countries in a selected projection"
+        kind: "Quarto + Shiny"
         path: https://apps.robwiederstein.org/worldProj/
       - title: "Wisconsin & Michigan Shipwrecks"
-        description: "Great Lakes shipwrecks and lighthouses, 1679–1996"
+        description: "958 Great Lakes shipwrecks and the region's lighthouses, mapped by year sunk."
+        image: projects/shipwrecks.webp
+        image-alt: "Map of shipwrecks and lighthouses around Lake Michigan"
+        kind: "Quarto + Shiny"
         path: https://apps.robwiederstein.org/shipwrecks/
       - title: "OpenRouter Benchmarks"
-        description: "AI model and router rankings"
+        description: "AI models and routers ranked by accuracy, cost, and speed on my own benchmark."
+        image: projects/openrouter.webp
+        image-alt: "Scatter plot of AI model accuracy against cost with a Pareto frontier"
+        kind: "Shiny"
         path: https://apps.robwiederstein.org/openrouter/
       - title: "High School Sports"
-        description: "Participation by state, sport and gender, 2002–26"
+        description: "High school sports participation by state, sport, and gender, 2002–26."
+        image: projects/hs_sports.webp
+        image-alt: "Participation trend chart and top ten sports table"
+        kind: "Quarto + Shiny"
         path: https://apps.robwiederstein.org/hs_sports/
       - title: "U.S. Economic Indicators"
-        description: "66 FRED series, rebuilt nightly"
+        description: "67 FRED economic series, each flagged from good to alert, refreshed nightly."
+        image: projects/econdash.webp
+        image-alt: "Summary table of economic indicators by timing and group"
+        kind: "Static"
         path: https://apps.robwiederstein.org/econdash/
       - title: "St. Andrews Chat"
-        description: "Resident portal"
+        description: "A private AI assistant for St. Andrews Park residents; sign-in required."
+        image: projects/chat.webp
+        image-alt: "Sign-in page for the St. Andrews chat assistant"
+        kind: "Chat app"
         path: https://standrews.robwiederstein.org
+      - title: "Great Lakes Fish Catch"
+        description: "Commercial fish catch in each of the Great Lakes by species, 1867 to 2015."
+        image: projects/fish.webp
+        image-alt: "Line chart of Lake Erie walleye and yellow perch catch"
+        kind: "Shiny"
+        path: https://apps.robwiederstein.org/fish/
+      - title: "Kentucky Post Offices"
+        description: "Watch post offices spread across Kentucky from 1792 to 1962."
+        image: projects/postOffices.webp
+        image-alt: "Map of Kentucky covered in post office locations"
+        kind: "Shiny"
+        path: https://apps.robwiederstein.org/postOffices/
+      - title: "Predict Cars"
+        description: "My first predictive Shiny app: stopping distance from speed, using 1920s data."
+        image: projects/predictCars.webp
+        image-alt: "Scatter plot of car stopping distance by speed"
+        kind: "Shiny"
+        path: https://apps.robwiederstein.org/predictCars/
+      - title: "Retirement Locator"
+        description: "Filter 3,146 U.S. counties by 17 criteria to find a place to retire."
+        image: projects/retirement.webp
+        image-alt: "U.S. map of counties as colored circles"
+        kind: "Shiny"
+        path: https://apps.robwiederstein.org/retirement/
 
 ---
 
