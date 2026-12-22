@@ -74,6 +74,12 @@ listing:
         image-alt: "Line chart of Lake Erie walleye and yellow perch catch"
         kind: "Shiny"
         path: https://apps.robwiederstein.org/fish/
+      - title: "Florida Fishing Catch"
+        description: "Commercial and recreational fish catch in Florida, by county, region, and species."
+        image: projects/flfish.webp
+        image-alt: "Map of Florida counties colored by NOAA fishing region"
+        kind: "Quarto + Shiny"
+        path: https://apps.robwiederstein.org/flfish/
       - title: "Kentucky Post Offices"
         description: "Watch post offices spread across Kentucky from 1792 to 1962."
         image: projects/postOffices.webp
