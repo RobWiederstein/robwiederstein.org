@@ -98,6 +98,12 @@ listing:
         image-alt: "U.S. map of counties as colored circles"
         kind: "Shiny"
         path: https://apps.robwiederstein.org/retirement/
+      - title: "Maps with R"
+        description: "A tutorial site on making maps in R, from ggplot2 and tmap to interactive Leaflet and Mapbox."
+        image: projects/mapswR.webp
+        image-alt: "World map with countries in five pastel colors"
+        kind: "Quarto"
+        path: https://robwiederstein.github.io/mapswR/
 
 ---
 
