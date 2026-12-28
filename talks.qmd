@@ -9,7 +9,7 @@ listing:
     fields: [title, description]
     sort: false
     contents:
-      - title: "Ten Global Shipping Chokepoints (draft)"
+      - title: "10 Global Shipping Chokepoints (draft)"
         description: "Maps, satellite radar and ship counts for ten narrow passages"
         path: https://docs.robwiederstein.org/chokepoints/
       - title: "Forested Analysis"
