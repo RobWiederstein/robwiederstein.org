@@ -1,3 +1,4 @@
+/index.xml  /posts.xml  301
 # Old Hugo post URLs -> Quarto posts (Netlify, permanent)
 /2021/02/11/ten-tips-to-working-with-blogdown/  /posts/2021-02-11-ten-things-to-remember-with-blogdown/  301
 /2021/02/14/try-syntax-highlighting/  /posts/2021-02-14-try-syntax-highlighting/  301
