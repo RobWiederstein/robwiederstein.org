@@ -10,7 +10,310 @@
 <atom:link href="https://www.robwiederstein.org/posts.xml" rel="self" type="application/rss+xml"/>
 <description>Every post on coding, data analysis in R, and public policy, newest first.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Unreliability of beacon signals in conflict areas: Black Sea and Persian Gulf</title>
+  <dc:creator>Rob Wiederstein</dc:creator>
+  <link>https://www.robwiederstein.org/posts/2026-12-30-dark-ships/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><a href="share_1200_630.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/share_1200_630.jpg" class="img-fluid" alt="Two maps of the Persian Gulf. In February 2026, 32 percent of ships had no beacon. In November 2026, 58 percent had none."></a></p>
+<section id="introduction" class="level2">
+<h2 data-anchor-id="introduction">Introduction</h2>
+<p>Large ships carry a radio beacon that announces who and where they are. Public ship-tracking maps are built on those signals. Ships can be tracked at popular sites like MarineTraffic and VesselFinder. However, a captain can turn off the ship’s beacon to avoid disclosing the ship’s location. Ship detection can be helpful when facing a sea hazard, but detrimental when the ship is operating in a war zone or violating the law.</p>
+<p>This post asks how many ships have no beacon signal when sailing in or around war zones. It uses data from Global Fishing Watch or “GFW”. GFW attempts to make fishing visible, so that illegal fishing and overfishing are harder to hide. They cross-check ships on radar against ships’ beacon signals from the same time and place. A ship that is on radar, but absent from the beacon, is marked as having no matching beacon. The same approach can be used to determine how many ships are within a war zone with the beacons silenced. The post looks at two seas, the Persian Gulf and the Black Sea, before and after hostilities began.</p>
+<p>In comparing radar to beacon signals over time, beacon signals have declined in both the Black Sea and the Persian Gulf since the beginning of hostilities. This post discusses the two seas, radar and beacon technology; details previous research; describes the methodology used; and makes findings on the percentage of all ships that have no beacon signal.</p>
+<section id="location" class="level3">
+<h3 data-anchor-id="location">Location</h3>
+<p>Why the Persian Gulf and the Black Sea? Both are nearly closed seas with one narrow way out: the Strait of Hormuz for the Gulf, and the Turkish Straits for the Black Sea. Ships in these two bodies of water can’t find alternate routes. And in both, recent fighting has targeted shipping leaving captains good reason to fear for the safety of their ship and crew.</p>
+<p><strong>Persian Gulf.</strong> The war between the United States and Israel on one side and Iran on the other is less than a year old.</p>
+<ul>
+<li><strong>February 28, 2026:</strong> The United States and Israel <a href="https://en.wikipedia.org/wiki/2026_Iran_war">began air strikes on Iran</a>. Iran answered with missiles and drones, and blocked the Strait of Hormuz.</li>
+<li><strong>April 8 to 13:</strong> A temporary ceasefire began, but talks failed. The United States then <a href="https://en.wikipedia.org/wiki/2026_United_States_naval_blockade_of_Iran">started its own blockade</a> of ships going to and from Iranian ports.</li>
+<li><strong>June 17 and 18:</strong> The two countries signed a memorandum to end the war, and the US blockade was lifted.</li>
+<li><strong>July 8 to 14:</strong> The truce collapsed after Iran struck ships in the strait, and the US blockade returned.</li>
+<li><strong>By December 2:</strong> The International Maritime Organization (IMO), the United Nations agency for shipping, had confirmed <a href="https://www.aljazeera.com/news/2026/12/4/mapping-150-ship-attacks-in-strait-of-hormuz-and-beyond-amid-iran-us-war">150 incidents involving commercial ships</a>. At least 26 seafarers had been killed.</li>
+</ul>
+<p><strong>Black Sea.</strong> The war between Russia and Ukraine is much older, but its most dangerous months for shipping were in 2026.</p>
+<ul>
+<li><strong>February 24, 2022:</strong> Russia invaded Ukraine. It <a href="https://en.wikipedia.org/wiki/Naval_warfare_in_the_Russian_invasion_of_Ukraine">halted shipping in the Sea of Azov</a> and warned ships away from the northwestern Black Sea.</li>
+<li><strong>July 22, 2022:</strong> Under a <a href="https://en.wikipedia.org/wiki/Black_Sea_Grain_Initiative">grain deal</a> brokered by Turkey and the United Nations, ships could again carry food from Ukrainian ports.</li>
+<li><strong>July and August 2023:</strong> Russia left the deal. Ukraine <a href="https://maritime-executive.com/article/shipping-suspended-on-ukraine-s-black-sea-corridor-due-to-increased-attacks">opened its own route</a>, hugging the coasts of Romania and Bulgaria.</li>
+<li><strong>July 2026:</strong> Ukraine <a href="https://www.osw.waw.pl/en/publikacje/osw-commentary/2026-11-27/rocking-boat-russias-expanding-campaign-against-black-sea">began large-scale drone attacks</a> on shipping bound for Russian ports, and Russia stepped up its attacks on ships bound for Ukrainian ones. By July 22, traffic to the ports around Odesa had almost stopped.</li>
+<li><strong>By December 3:</strong> The IMO counted <a href="https://www.aljazeera.com/news/2026/12/20/russia-ukraine-war-spillover-why-ship-attacks-are-surging-in-the-black-sea">more than 170 attacks</a> on commercial ships in the Black Sea and the Sea of Azov since July. At least 53 seafarers had been killed.</li>
+</ul>
+</section>
+<section id="beacons" class="level3">
+<h3 data-anchor-id="beacons">Beacons</h3>
+<p>The beacon is called the automatic identification system, or AIS. It is a radio transmitter that announces a ship’s name, position, course, and speed to anyone in range. It also sends details the crew types in, such as the destination and how deep the ship is sitting in the water. A moving ship reports <a href="https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/AIS/Resolution%20A.1106(29).pdf">every 2 to 10 seconds</a>, and one at anchor every 3 minutes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="beacon_messages.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Beacon data after decoding, from Finland’s open feed on December 31, 2026. Source: Fintraffic / digitraffic.fi, license CC BY 4.0."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/beacon_messages.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="Top: one beacon message with eight fields, including the ship's ID number, position, speed, and course, and what each means. Bottom: a table of the same data for eight cargo ships and tankers in the Baltic Sea."></a></p>
+<figcaption>Beacon data after decoding, from Finland’s open feed on December 31, 2026. Source: <a href="https://www.digitraffic.fi/en/marine-traffic/">Fintraffic / digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+</figure>
+</div>
+<p>AIS is approximately 25 years old. The IMO <a href="https://www.imo.org/en/OurWork/Safety/Pages/AIS.aspx">adopted the requirement in 2000</a>, and it covered all the required ships by the end of 2004. Those are ships of 300 gross tons or more on international voyages, cargo ships of 500 gross tons or more at home, and all passenger ships. Warships are exempt. Recreational boaters generally don’t have to carry it, though some buy a simpler version, called Class B, by choice. In the United States, the rule reaches <a href="https://www.law.cornell.edu/cfr/text/33/164.46">commercial vessels of 65 feet or more</a>.</p>
+<p>AIS was originally built for safety. Two ships closing in fog can see each other’s names and headings, ports can manage traffic, and rescuers can find who is nearby. A signal carries about 20 to 30 nautical miles at sea, but satellites can hear it from above, so it now covers the open ocean too. Sites such as <a href="https://www.marinetraffic.com">MarineTraffic</a>, <a href="https://www.vesselfinder.com">VesselFinder</a>, and <a href="https://globalfishingwatch.org">Global Fishing Watch</a> put the signals on a map for anyone to see.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="vesselfinder.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Beacon signals on a public map: the waters around Bandar Abbas and Qeshm Island, Iran. Each marker is a ship whose beacon was picked up. Ships with no beacon signal do not appear. Source: VesselFinder. Screenshot taken December 31, 2026."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/vesselfinder.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="A VesselFinder map of the Iranian coast at Bandar Abbas and Qeshm Island. About twenty colored circles sit off Bandar Abbas and near Hormuz and Larak islands, and four arrows mark ships south of Qeshm Island."></a></p>
+<figcaption>Beacon signals on a public map: the waters around Bandar Abbas and Qeshm Island, Iran. Each marker is a ship whose beacon was picked up. Ships with no beacon signal do not appear. Source: <a href="https://www.vesselfinder.com/">VesselFinder</a>. Screenshot taken December 31, 2026.</figcaption>
+</figure>
+</div>
+<p>The IMO objected to that early on. In December 2004, the same month the requirement took full effect, its safety committee <a href="https://www.imo.org/en/OurWork/Safety/Pages/AIS.aspx">condemned the “regrettable publication”</a> of AIS data on the web as a danger to ships. A beacon that helps a friendly ship avoid you also helps an unfriendly one find you.</p>
+<p>That is why a captain might turn it off. The rules say AIS must stay on, but the IMO’s guidelines let the captain <a href="https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/AIS/Resolution%20A.1106(29).pdf">switch it off</a> if it might put the ship in danger, record the reason in the log, and turn it back on once the danger has passed. Others go silent for worse reasons, such as hiding illegal fishing or oil under sanctions. And a beacon can fail with no help from the captain: the signal can be jammed or faked, or there may be no receiver to hear it.</p>
+</section>
+<section id="radar" class="level3">
+<h3 data-anchor-id="radar">Radar</h3>
+<p>Radar sends out radio waves and listens for the echo. It is everywhere now, in air traffic control, weather forecasts, and speed traps, but one of its first jobs was finding ships. In 1904, the German inventor Christian Hülsmeyer <a href="https://en.wikipedia.org/wiki/History_of_radar">showed a device</a> that could detect a ship up to 3 kilometers away, to prevent collisions in fog. The naval authorities weren’t interested.</p>
+<p>Today the radar can be in orbit. The European Union’s <a href="https://sentiwiki.copernicus.eu/web/s1-mission">Sentinel-1</a> satellites image the sea by day or night and through cloud. A steel ship sends back a strong echo and shows up as a bright dot on dark water. The pictures are free to everyone. The ship doesn’t have to cooperate, and it can’t opt out.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="radar_picture.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="What the satellite sees: the anchorage off Bandar Abbas, Iran, on May 5, 2026. The bright streaks on dark water are ships. Radar shows that they are there, but not their names or whether they are broadcasting. Contains modified Copernicus Sentinel data 2026."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/radar_picture.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="Two black-and-white radar pictures. The wide view shows the coast at Bandar Abbas, Qeshm Island, and Hormuz Island, with dozens of bright dots on the dark water between them. The close-up shows eleven ships as short white streaks."></a></p>
+<figcaption>What the satellite sees: the anchorage off Bandar Abbas, Iran, on May 5, 2026. The bright streaks on dark water are ships. Radar shows that they are there, but not their names or whether they are broadcasting. Contains modified Copernicus Sentinel data 2026.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="comparisons" class="level2">
+<h2 data-anchor-id="comparisons">Comparisons</h2>
+<p>Each one (radar vs.&nbsp;beacons) has what the other lacks.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Beacon (AIS)</th>
+<th>Satellite radar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Who is in control</td>
+<td>The ship</td>
+<td>The satellite</td>
+</tr>
+<tr class="even">
+<td>Tells you which ship</td>
+<td>Yes</td>
+<td>No, only that a ship is there</td>
+</tr>
+<tr class="odd">
+<td>How often</td>
+<td>Every few seconds</td>
+<td>Only when a satellite passes, often days apart</td>
+</tr>
+<tr class="even">
+<td>Can the crew switch it off</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Misses</td>
+<td>Ships that are silent or out of range</td>
+<td>Most boats under 15 meters, and water close to shore</td>
+</tr>
+</tbody>
+</table>
+<p>When radar and AIS are combined, you can count what’s missing. Global Fishing Watch does this: it finds the ships in each Sentinel-1 picture, then looks for a beacon signal from the same place at the same time. In this post, its data sort ships into two groups:</p>
+<ul>
+<li><strong>Beacon:</strong> radar saw a ship, and a beacon signal matched it.</li>
+<li><strong>No beacon:</strong> radar saw a ship, but no beacon signal matched it. The beacon may be off, jammed, faked, or missing, or no receiver picked it up.</li>
+</ul>
+<p>Some ships have no beacon even in peacetime, so the number to watch is not the share itself but how it changes.</p>
+</section>
+<section id="previous-research" class="level2">
+<h2 data-anchor-id="previous-research">Previous Research</h2>
+<p>The gap between radar images and AIS beacons has been the subject of numerous articles. These five bear most directly on the two seas in this post.</p>
+<p><strong>The world’s oceans.</strong> Paolo and others <span class="citation" data-cites="paolo_satellite_2024">[1]</span> compared satellite images with AIS signals across the world’s coastal waters from 2017 to 2021. They found that 72 to 76 percent of industrial fishing vessels were not publicly tracked, and that 21 to 30 percent of transport and energy vessel activity was missing. They caution that some of those ships may have been broadcasting where reception is poor. Their work is the basis for the Global Fishing Watch data used here.</p>
+<p><strong>The Strait of Hormuz.</strong> Cao and others <span class="citation" data-cites="cao_satellite_2026">[2]</span> compared the week before the Iran war with the week after it began. Radar and AIS agreed: traffic in the strait fell by about 97 percent, while ships gathered near ports. That is a useful caution for this post. Some ships disappeared from tracking maps because they went silent, but others really did stop sailing.</p>
+<p><strong>Four conflicts at sea.</strong> Köseoğlu <span class="citation" data-cites="koseoglu_gnss_2026">[3]</span> compared the Black Sea, the eastern Mediterranean, the Red Sea, and Hormuz. The study separates a beacon that lies from one that isn’t heard. In Hormuz, every false signal that could be checked was deliberate, not a side effect of jamming. It also cites a report by the tracking company Windward that 146 of 167 large vessels near Hormuz were dark on May 5, 2026.</p>
+<p><strong>Where Black Sea traffic went.</strong> Budileanu and Constantinescu <span class="citation" data-cites="budileanu_blockade_2026">[4]</span> followed AIS signals from 2012 to 2025. After the invasion, Ukraine’s share of ship traffic fell from 32.6 to 9.3 percent, while Romania’s rose from 9.3 to 21.5 percent. Because they relied on AIS alone, ships without a beacon don’t appear in their totals.</p>
+<p><strong>Russian ports.</strong> Jung <span class="citation" data-cites="jung_watching_2026">[5]</span>, in a working paper, used radar to count ships in port whether or not they were broadcasting. The paper estimates that AIS missed about 59 million tonnes of tanker trade at Russian ports in 2024. It suggests tankers going dark, but notes that a missing signal doesn’t prove it.</p>
+</section>
+<section id="persian-gulf" class="level2">
+<h2 data-anchor-id="persian-gulf">Persian Gulf</h2>
+<p>The Iran war began on February 28, 2026. That month, before the war, 32 percent of the ships on this map had no beacon.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="gulf_1_before.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Before: February 2026. Each hexagon is 20 km across. Blue means most ships had a beacon, and orange means most did not. Grey water had fewer than five sightings."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/gulf_1_before.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="Hexagon map of the Persian Gulf in February 2026. Most of the Arab side is blue. Orange clusters sit near Kharg Island, Asaluyeh, and Bandar Abbas in Iran."></a></p>
+<figcaption>Before: February 2026. Each hexagon is 20 km across. Blue means most ships had a beacon, and orange means most did not. Grey water had fewer than five sightings.</figcaption>
+</figure>
+</div>
+<p>Most of the Arab side is blue. The orange spots near Kharg Island and Asaluyeh are Iranian oil and gas terminals, and they were orange before the war. That fits ships avoiding sanctions, though the data can’t prove it.</p>
+<p>By November, the share on the same map was 58 percent, and the orange had spread across most of the Gulf.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="gulf_2_after.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="After: November 2026, on the same scale."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/gulf_2_after.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="Hexagon map of the Persian Gulf in November 2026. Most of the Gulf is orange. Blue remains near the UAE coast, Ras Laffan, and the Safaniya oil fields."></a></p>
+<figcaption>After: November 2026, on the same scale.</figcaption>
+</figure>
+</div>
+<p>The change came almost at once. Off the coast of the United Arab Emirates (UAE), the share went from 18 percent in February to 78 percent in March. It fell, rose again, and by November no part of the Gulf was back to its February level.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="gulf_3_by_month.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Ships with no beacon by month, in four parts of the Persian Gulf."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/gulf_3_by_month.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="Line chart from January 2025 to November 2026. All four areas are fairly steady until the war begins on February 28, 2026. The UAE coast then jumps from 18 to 78 percent, and all four areas end higher than they began."></a></p>
+<figcaption>Ships with no beacon by month, in four parts of the Persian Gulf.</figcaption>
+</figure>
+</div>
+<p>The chart starts in 2025, and the longer record matters. Off the UAE, the share averaged about 50 percent in 2019 and fell every year to 22 percent in 2025. Public tracking had been getting better for years. The war undid much of that in a month.</p>
+</section>
+<section id="black-sea" class="level2">
+<h2 data-anchor-id="black-sea">Black Sea</h2>
+<p>The Black Sea took longer. Russia invaded Ukraine on February 24, 2022. This map shows the first half of 2021, before the invasion.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="black_sea_1_before.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Before: January to June 2021. Each hexagon is 25 km across. Grey water had fewer than ten sightings."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/black_sea_1_before.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="Hexagon map of the Black Sea in early 2021. Water near Odesa, Kerch, Novorossiysk, and Constanta is blue. The open sea in the middle is pale orange."></a></p>
+<figcaption>Before: January to June 2021. Each hexagon is 25 km across. Grey water had fewer than ten sightings.</figcaption>
+</figure>
+</div>
+<p>Near the main ports, most ships had a beacon. The open sea was already patchy, for reasons that aren’t clear.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="black_sea_2_after.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="After: January to June 2026, on the same scale."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/black_sea_2_after.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="Hexagon map of the Black Sea in early 2026. The Sea of Azov, the Kerch Strait, and the Russian coast are orange. The Romanian, Bulgarian, and western Turkish coasts are blue."></a></p>
+<figcaption>After: January to June 2026, on the same scale.</figcaption>
+</figure>
+</div>
+<p>This map stops in June, before the attacks on ships surged in July. Even so, five years on, the Sea of Azov and the Russian coast had turned orange, while the waters off Romania and Bulgaria stayed mostly blue. The small orange block west of Crimea shouldn’t be given much weight. It rests on few sightings, and some could be false radar hits.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="black_sea_3_by_year.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Ships with no beacon by year, in four parts of the Black Sea. For Azov and Kerch, 2026 leaves out the months after July, when too few ships were seen."><img src="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/black_sea_3_by_year.webp" class="img-fluid figure-img" loading="lazy" decoding="async" alt="Line chart from 2019 to 2026. Azov and Kerch, and Crimea and the Russian coast, rise from about 20 percent in 2021 to 84 percent in 2026. The south and northwest stay below 50 percent."></a></p>
+<figcaption>Ships with no beacon by year, in four parts of the Black Sea. For Azov and Kerch, 2026 leaves out the months after July, when too few ships were seen.</figcaption>
+</figure>
+</div>
+<p>The invasion itself barely shows around Crimea and the Russian coast. The share there was 21 percent in 2021 and 18 percent in 2022. Then it climbed, to 55 percent in 2024 and 84 percent in 2026.</p>
+<p>Part of that may be lost receivers, not silent ships. Global Fishing Watch and SkyTruth <a href="https://globalfishingwatch.org/article/tankers-falsify-ais-tracking-positions-to-hide-entry-into-russian-black-sea-ports/">report</a> that a shore antenna at the Kerch Strait stopped working in late March 2023. The same report describes four tankers that broadcast false positions.</p>
+<p>Others see the same pattern. Jung <span class="citation" data-cites="jung_watching_2026">[5]</span>, who uses Global Fishing Watch’s data as a cross-check, finds that at the Russian port of Novorossiysk the share of ships with no match went from 1 percent in 2019 to 2021 to 66 percent in 2024.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>Why a signal is missing.</strong> Jamming, faking, switching off, and lost receivers all look the same here.</li>
+<li><strong>Every ship.</strong> Radar misses most boats under 15 meters and everything within 1 kilometer of shore, and it sees only the moment a satellite passes.</li>
+<li><strong>How many different ships.</strong> A ship seen on several passes is counted each time.</li>
+<li><strong>Ship totals over time.</strong> The satellites changed in July 2026, so compare percentages, not counts.</li>
+</ul>
+</section>
+<section id="conclusion" class="level2">
+<h2 data-anchor-id="conclusion">Conclusion</h2>
+<p>This post compares radar and beacon signals over time in the Black Sea and Persian Gulf. It shows that many ships have no beacon signal in hostile waters. Captains switching off their beacons is a likely reason, but jamming, faked positions, and lost receivers also play a part, and the data can’t separate them.</p>
+<p>At the height of each conflict so far, most ships near the fighting had no beacon signal:</p>
+<ul>
+<li><strong>Persian Gulf:</strong> 78 percent off the UAE coast in March 2026, up from 18 percent the month before. Around Hormuz and Bandar Abbas, 81 percent in November 2026, up from 61 percent in February.</li>
+<li><strong>Black Sea:</strong> 97 percent around Crimea and the Russian coast in September 2026, compared with an average of 21 percent in 2021, the year before the invasion.</li>
+</ul>
+<p>The findings are consistent with earlier research. Köseoğlu <span class="citation" data-cites="koseoglu_gnss_2026">[3]</span> cites a report of large vessels going dark near Hormuz, and Jung <span class="citation" data-cites="jung_watching_2026">[5]</span> found a similar climb at a Russian port, using some of the same data. What this post adds is a side-by-side view: the Gulf changed within weeks, while the Black Sea took years.</p>
+<p>One avenue for future research is whether beacon signals can help predict the course of a conflict. Does a return of signals come before a drop in hostilities, or only follow it? And does a loss of signals warn of attacks to come? There are hints both ways. Off the UAE, the share of ships with no beacon fell from 78 percent in March to 41 percent in April, the month of the ceasefire, then rose to 70 percent in May. Around Crimea and the Russian coast, it rose from 72 percent in April to 90 percent in June, just before the attacks on shipping surged in July. Two examples prove nothing, and monthly figures are too coarse to show which came first. A proper test would compare daily or weekly signals with dated records of attacks, across several conflicts.</p>
+<p>A better beacon is on the way. From 2028, ships may carry <a href="https://www.imo.org/en/mediacentre/meetingsummaries/pages/temporary-msc-111.aspx">a newer system</a> that can check whether a signal is genuine. That should help against faked beacons, but not silent ones. When a tracking map shows empty water near a war, the ships may still be there. To know, someone has to look.</p>
+</section>
+<section id="data-and-credit" class="level2">
+<h2 data-anchor-id="data-and-credit">Data and credit</h2>
+<p><a href="https://globalfishingwatch.org">Powered by Global Fishing Watch.</a> Ship detections are from its Sentinel-1 radar dataset, used under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Port locations are from <a href="https://portwatch.imf.org">IMF PortWatch</a>, and coastlines are from GSHHG. The percentages, maps, and charts were made for this post.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0">
+<div id="ref-paolo_satellite_2024" class="csl-entry">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">F. S. Paolo <em>et al.</em>, <span>“Satellite mapping reveals extensive industrial activity at sea,”</span> <em>Nature</em>, vol. 625, no. 7993, pp. 85–91, Jan. 2024, doi: <a href="https://doi.org/10.1038/s41586-023-06825-8">10.1038/s41586-023-06825-8</a>.</div>
+</div>
+<div id="ref-cao_satellite_2026" class="csl-entry">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Y. Cao <em>et al.</em>, <span>“Satellite radar and <span>AIS</span> reveal a 97% decline in shipping traffic through the <span>Strait</span> of <span>Hormuz</span>,”</span> <em>The Innovation</em>, vol. 7, no. 6, p. 101367, Jun. 2026, doi: <a href="https://doi.org/10.1016/j.xinn.2026.101367">10.1016/j.xinn.2026.101367</a>.</div>
+</div>
+<div id="ref-koseoglu_gnss_2026" class="csl-entry">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">B. Köseoğlu, <span>“<span>GNSS</span>, <span>AIS</span> and distress communications under armed conflict at sea: <span>An</span> evidence-governed comparison of the <span>Black</span> <span>Sea</span>, <span>Eastern</span> <span>Mediterranean</span>, <span>Red</span> <span>Sea</span> and <span>Strait</span> of <span>Hormuz</span>,”</span> <em>Turkish Journal of Maritime and Marine Sciences</em>, Dec. 2026, doi: <a href="https://doi.org/10.52998/trjmms.2085202">10.52998/trjmms.2085202</a>.</div>
+</div>
+<div id="ref-budileanu_blockade_2026" class="csl-entry">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">M. Budileanu and S. Constantinescu, <span>“From blockade to basin reconfiguration: Conflict-associated maritime redistribution and vessel-pressure transfer in the <span>Black</span> <span>Sea</span>,”</span> <em>Environmental Research Letters</em>, vol. 21, no. 24, p. 244004, Dec. 2026, doi: <a href="https://doi.org/10.1088/1748-9326/aeccfb">10.1088/1748-9326/aeccfb</a>.</div>
+</div>
+<div id="ref-jung_watching_2026" class="csl-entry">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Y. Jung, <span>“Watching <span>Trade</span> from <span>Space</span>: <span>Satellite</span> <span>Radar</span>, <span>Ship</span> <span>Tracking</span>, and <span>Russia</span>’s <span>Maritime</span> <span>Trade</span> under <span>Sanctions</span>.”</span> arXiv, Dec. 2026. doi: <a href="https://doi.org/10.48550/arXiv.2604.15444">10.48550/arXiv.2604.15444</a>.</div>
+</div>
+</div>
+</section>
+<section id="reproducibility" class="level2">
+<h2 data-anchor-id="reproducibility">Reproducibility</h2>
+<pre><code>## ─ Session info ───────────────────────────────────────────────────────────────────────────────────
+##  setting  value
+##  version  R version 4.4.3 (2025-02-28)
+##  os       Ubuntu 24.04.3 LTS
+##  system   x86_64, linux-gnu
+##  ui       X11
+##  language (EN)
+##  collate  en_US.UTF-8
+##  ctype    en_US.UTF-8
+##  tz       America/New_York
+##  date     2026-12-31
+##  pandoc   3.8.2.1 @ /usr/bin/pandoc
+##  quarto   1.5.57 @ /usr/local/bin/quarto
+##
+## ─ Packages ───────────────────────────────────────────────────────────────────────────────────────
+##  package      * version date (UTC) lib source
+##  class          7.3-23  2025-01-01 [3] CRAN (R 4.4.3)
+##  classInt       0.4-11  2025-01-08 [1] RSPM (R 4.4.0)
+##  cli            3.6.6   2026-04-09 [1] RSPM (R 4.4.0)
+##  codetools      0.2-20  2024-03-31 [3] CRAN (R 4.4.3)
+##  cowplot        1.2.0   2025-07-07 [1] RSPM (R 4.4.0)
+##  DBI            1.2.3   2024-06-02 [2] RSPM (R 4.4.0)
+##  dplyr          1.1.4   2023-11-17 [2] RSPM (R 4.4.0)
+##  e1071          1.7-17  2025-12-18 [1] RSPM (R 4.4.0)
+##  farver         2.1.2   2024-05-13 [1] RSPM
+##  generics       0.1.3   2022-07-05 [2] RSPM (R 4.4.0)
+##  ggplot2      * 4.0.3   2026-04-22 [1] RSPM
+##  ggrepel        0.9.8   2026-03-17 [1] CRAN (R 4.4.3)
+##  glue           1.8.1   2026-04-17 [1] RSPM
+##  gtable         0.3.6   2024-10-25 [1] RSPM
+##  httr2        * 1.1.2   2025-03-26 [2] RSPM (R 4.4.0)
+##  jsonlite       2.0.0   2025-03-27 [1] RSPM
+##  KernSmooth     2.23-26 2025-01-01 [3] CRAN (R 4.4.3)
+##  lifecycle      1.0.5   2026-01-08 [1] RSPM
+##  magrittr       2.0.5   2026-04-04 [1] RSPM
+##  pillar         1.10.2  2025-04-05 [2] RSPM (R 4.4.0)
+##  pkgconfig      2.0.3   2019-09-22 [2] RSPM (R 4.4.0)
+##  proxy          0.4-29  2025-12-29 [1] RSPM (R 4.4.0)
+##  R6             2.6.1   2025-02-15 [1] RSPM
+##  rappdirs       0.3.3   2021-01-31 [2] RSPM (R 4.4.0)
+##  RColorBrewer   1.1-3   2022-04-03 [1] RSPM
+##  Rcpp           1.0.14  2025-01-12 [2] RSPM (R 4.4.0)
+##  rlang          1.3.0   2026-07-05 [1] RSPM (R 4.4.0)
+##  S7             0.2.2   2026-04-22 [1] RSPM
+##  scales         1.4.0   2025-04-24 [1] RSPM
+##  sessioninfo    1.2.3   2025-02-05 [2] RSPM (R 4.4.0)
+##  sf           * 1.1-4   2026-12-03 [1] RSPM (R 4.4.0)
+##  systemfonts    1.2.2   2025-04-04 [2] RSPM (R 4.4.0)
+##  terra        * 1.9-62  2026-12-15 [1] RSPM (R 4.4.0)
+##  tibble         3.2.1   2023-03-20 [2] RSPM (R 4.4.0)
+##  tidyselect     1.2.1   2024-03-11 [2] RSPM (R 4.4.0)
+##  units          1.1-0   2026-12-14 [1] RSPM (R 4.4.0)
+##  vctrs          0.7.3   2026-04-11 [1] RSPM
+##  withr          3.0.3   2026-06-19 [1] RSPM
+##
+##  [1] /home/rstudio/R/x86_64-pc-linux-gnu-library/4.4
+##  [2] /usr/local/lib/R/site-library
+##  [3] /usr/local/lib/R/library
+##  * ── Packages attached to the search path.
+##
+## ──────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
+
+
+</section>
+
+ ]]></description>
+  <category>maps</category>
+  <category>R</category>
+  <category>sf</category>
+  <category>ggplot2</category>
+  <category>shipping</category>
+  <guid>https://www.robwiederstein.org/posts/2026-12-30-dark-ships/</guid>
+  <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://www.robwiederstein.org/posts/2026-12-30-dark-ships/thumb.webp" medium="image" type="image/webp"/>
+</item>
 <item>
   <title>Part 5: Good enough AI</title>
   <dc:creator>Rob Wiederstein</dc:creator>
@@ -8787,191 +9090,6 @@ J. Allaire <em>et al.</em>, <em>Rmarkdown: Dynamic documents for r</em>. 2022 [O
   <guid>https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/</guid>
   <pubDate>Sat, 10 Sep 2022 00:00:00 GMT</pubDate>
   <media:content url="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/thumb.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-  <title>Alexandria Population by Block</title>
-  <dc:creator>Rob Wiederstein</dc:creator>
-  <link>https://www.robwiederstein.org/posts/2022-09-04-alexandria-population-by-block/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.robwiederstein.org/posts/2022-09-04-alexandria-population-by-block/feature.webp" class="img-fluid figure-img" alt="Welcome to Alexandria Virginia"></p>
-<figcaption>Welcome!</figcaption>
-</figure>
-</div>
-<section id="overview" class="level1">
-<h1>Overview</h1>
-<p>This post is a choropleth map of Alexandria, Virginia. The project required a geographic file at the block level and a demographic file for population. Both were downloaded from the US Census Bureau.</p>
-</section>
-<section id="plot" class="level1">
-<h1>Plot</h1>
-<iframe src="alx_pop_map.html" scrolling="no" seamless="seamless" frameborder="0" height="400px" width="600px">
-</iframe>
-</section>
-<section id="acknowledgements" class="level1">
-<h1>Acknowledgements</h1>
-<p>This blog post was made possible thanks to:</p>
-<ul>
-<li><p><a href="https://www.census.gov">U.S. Census Bureau</a></p></li>
-<li><p><a href="https://rconsortium.github.io/censusguide/">A Guide to Working with US Census Data in R</a></p></li>
-</ul>
-</section>
-<section id="references" class="level1">
-<h1>References</h1>
-<div id="refs" class="references csl-bib-body">
-<div id="ref-R-base" class="csl-entry">
-<div class="csl-left-margin">
-[1]
-</div>
-<div class="csl-right-inline">
-R Core Team, <em>R: A language and environment for statistical computing</em>. Vienna, Austria: R Foundation for Statistical Computing, 2022 [Online]. Available: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>
-</div>
-</div>
-<div id="ref-R-blogdown" class="csl-entry">
-<div class="csl-left-margin">
-[2]
-</div>
-<div class="csl-right-inline">
-Y. Xie, C. Dervieux, and A. Presmanes Hill, <em>Blogdown: Create blogs and websites with r markdown</em>. 2022 [Online]. Available: <a href="https://CRAN.R-project.org/package=blogdown" class="uri">https://CRAN.R-project.org/package=blogdown</a>
-</div>
-</div>
-<div id="ref-R-leaflet" class="csl-entry">
-<div class="csl-left-margin">
-[3]
-</div>
-<div class="csl-right-inline">
-J. Cheng, B. Karambelkar, and Y. Xie, <em>Leaflet: Create interactive web maps with the JavaScript leaflet library</em>. 2022 [Online]. Available: <a href="https://rstudio.github.io/leaflet/" class="uri">https://rstudio.github.io/leaflet/</a>
-</div>
-</div>
-<div id="ref-R-sf" class="csl-entry">
-<div class="csl-left-margin">
-[4]
-</div>
-<div class="csl-right-inline">
-E. Pebesma, <em>Sf: Simple features for r</em>. 2022 [Online]. Available: <a href="https://CRAN.R-project.org/package=sf" class="uri">https://CRAN.R-project.org/package=sf</a>
-</div>
-</div>
-</div>
-</section>
-<section id="disclaimer" class="level1">
-<h1>Disclaimer</h1>
-<p>The views, analysis and conclusions presented within this paper represent the author’s alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.</p>
-</section>
-<section id="reproducibility" class="level1">
-<h1>Reproducibility</h1>
-<pre><code>─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
- setting  value
- version  R version 4.1.3 (2022-03-10)
- os       macOS Big Sur/Monterey 10.16
- system   x86_64, darwin17.0
- ui       X11
- language (EN)
- collate  en_US.UTF-8
- ctype    en_US.UTF-8
- tz       America/New_York
- date     2022-09-04
- pandoc   2.18 @ /Applications/RStudio.app/Contents/MacOS/quarto/bin/tools/ (via rmarkdown)
-
-─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
- package     * version    date (UTC) lib source
- assertthat    0.2.1      2019-03-21 [1] CRAN (R 4.1.0)
- blogdown    * 1.11       2022-08-09 [1] CRAN (R 4.1.2)
- bookdown      0.28       2022-08-09 [1] CRAN (R 4.1.2)
- bslib         0.4.0.9000 2022-08-26 [1] Github (rstudio/bslib@fa2e03c)
- cachem        1.0.6      2021-08-19 [1] CRAN (R 4.1.0)
- callr         3.7.2      2022-08-22 [1] CRAN (R 4.1.2)
- class         7.3-20     2022-01-16 [1] CRAN (R 4.1.3)
- classInt      0.4-7      2022-06-10 [1] CRAN (R 4.1.2)
- cli           3.3.0      2022-04-25 [1] CRAN (R 4.1.2)
- codetools     0.2-18     2020-11-04 [1] CRAN (R 4.1.3)
- colorspace    2.0-3      2022-02-21 [1] CRAN (R 4.1.2)
- crayon        1.5.1      2022-03-26 [1] CRAN (R 4.1.0)
- crosstalk     1.2.0      2021-11-04 [1] CRAN (R 4.1.0)
- DBI           1.1.3      2022-06-18 [1] CRAN (R 4.1.2)
- devtools    * 2.4.4      2022-07-20 [1] CRAN (R 4.1.2)
- digest        0.6.29     2021-12-01 [1] CRAN (R 4.1.0)
- dplyr         1.0.9      2022-04-28 [1] CRAN (R 4.1.2)
- e1071         1.7-11     2022-06-07 [1] CRAN (R 4.1.2)
- ellipsis      0.3.2      2021-04-29 [1] CRAN (R 4.1.0)
- evaluate      0.16       2022-08-09 [1] CRAN (R 4.1.2)
- fansi         1.0.3      2022-03-24 [1] CRAN (R 4.1.2)
- fastmap       1.1.0      2021-01-25 [1] CRAN (R 4.1.0)
- fs            1.5.2      2021-12-08 [1] CRAN (R 4.1.0)
- generics      0.1.3      2022-07-05 [1] CRAN (R 4.1.2)
- ggplot2     * 3.3.6      2022-05-03 [1] CRAN (R 4.1.2)
- ggthemes    * 4.2.4      2021-01-20 [1] CRAN (R 4.1.0)
- glue          1.6.2      2022-02-24 [1] CRAN (R 4.1.2)
- gtable        0.3.0      2019-03-25 [1] CRAN (R 4.1.0)
- htmltools     0.5.3      2022-07-18 [1] CRAN (R 4.1.2)
- htmlwidgets   1.5.4      2021-09-08 [1] CRAN (R 4.1.0)
- httpuv        1.6.5      2022-01-05 [1] CRAN (R 4.1.2)
- jquerylib     0.1.4      2021-04-26 [1] CRAN (R 4.1.0)
- jsonlite      1.8.0      2022-02-22 [1] CRAN (R 4.1.2)
- KernSmooth    2.23-20    2021-05-03 [1] CRAN (R 4.1.3)
- knitr         1.40       2022-08-24 [1] CRAN (R 4.1.3)
- later         1.3.0      2021-08-18 [1] CRAN (R 4.1.0)
- leaflet     * 2.1.1      2022-03-23 [1] CRAN (R 4.1.2)
- lifecycle     1.0.1      2021-09-24 [1] CRAN (R 4.1.0)
- magrittr      2.0.3      2022-03-30 [1] CRAN (R 4.1.2)
- memoise       2.0.1      2021-11-26 [1] CRAN (R 4.1.0)
- mime          0.12       2021-09-28 [1] CRAN (R 4.1.0)
- miniUI        0.1.1.1    2018-05-18 [1] CRAN (R 4.1.0)
- munsell       0.5.0      2018-06-12 [1] CRAN (R 4.1.0)
- pillar        1.8.1      2022-08-19 [1] CRAN (R 4.1.2)
- pkgbuild      1.3.1      2021-12-20 [1] CRAN (R 4.1.0)
- pkgconfig     2.0.3      2019-09-22 [1] CRAN (R 4.1.0)
- pkgload       1.3.0      2022-06-27 [1] CRAN (R 4.1.2)
- prettyunits   1.1.1      2020-01-24 [1] CRAN (R 4.1.0)
- processx      3.7.0      2022-07-07 [1] CRAN (R 4.1.2)
- profvis       0.3.7      2020-11-02 [1] CRAN (R 4.1.0)
- promises      1.2.0.1    2021-02-11 [1] CRAN (R 4.1.0)
- proxy         0.4-27     2022-06-09 [1] CRAN (R 4.1.2)
- ps            1.7.1      2022-06-18 [1] CRAN (R 4.1.2)
- purrr         0.3.4      2020-04-17 [1] CRAN (R 4.1.0)
- R6            2.5.1      2021-08-19 [1] CRAN (R 4.1.0)
- Rcpp          1.0.9      2022-07-08 [1] CRAN (R 4.1.2)
- remotes       2.4.2      2021-11-30 [1] CRAN (R 4.1.0)
- rlang         1.0.4      2022-07-12 [1] CRAN (R 4.1.2)
- rmarkdown     2.16       2022-08-24 [1] CRAN (R 4.1.3)
- rstudioapi    0.14       2022-08-22 [1] CRAN (R 4.1.2)
- sass          0.4.2      2022-07-16 [1] CRAN (R 4.1.2)
- scales        1.2.1      2022-08-20 [1] CRAN (R 4.1.2)
- sessioninfo   1.2.2      2021-12-06 [1] CRAN (R 4.1.0)
- sf          * 1.0-8      2022-07-14 [1] CRAN (R 4.1.2)
- shiny         1.7.2      2022-07-19 [1] CRAN (R 4.1.2)
- stringi       1.7.8      2022-07-11 [1] CRAN (R 4.1.2)
- stringr       1.4.1      2022-08-20 [1] CRAN (R 4.1.2)
- tibble      * 3.1.8      2022-07-22 [1] CRAN (R 4.1.2)
- tidyselect    1.1.2      2022-02-21 [1] CRAN (R 4.1.2)
- units         0.8-0      2022-02-05 [1] CRAN (R 4.1.2)
- urlchecker    1.0.1      2021-11-30 [1] CRAN (R 4.1.0)
- usethis     * 2.1.6      2022-05-25 [1] CRAN (R 4.1.2)
- utf8          1.2.2      2021-07-24 [1] CRAN (R 4.1.0)
- vctrs         0.4.1      2022-04-13 [1] CRAN (R 4.1.2)
- withr         2.5.0      2022-03-03 [1] CRAN (R 4.1.0)
- xfun          0.32       2022-08-10 [1] CRAN (R 4.1.2)
- xtable        1.8-4      2019-04-21 [1] CRAN (R 4.1.0)
- yaml          2.3.5      2022-02-21 [1] CRAN (R 4.1.2)
-
- [1] /Library/Frameworks/R.framework/Versions/4.1/Resources/library
-
-──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>sf</category>
-  <category>leaflet</category>
-  <guid>https://www.robwiederstein.org/posts/2022-09-04-alexandria-population-by-block/</guid>
-  <pubDate>Sun, 04 Sep 2022 00:00:00 GMT</pubDate>
-  <media:content url="https://www.robwiederstein.org/posts/2022-09-04-alexandria-population-by-block/thumb.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
