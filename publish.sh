@@ -9,12 +9,14 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 
 rm -rf _site .quarto
+# remove the last .publish, or the render copies its fonts and icons into the site
+[ ! -d .publish ] || git worktree remove --force .publish
 ./render.sh
 git push -q origin main
 src=$(git rev-parse --short HEAD)
 
 git fetch -q origin publish
-[ -d .publish ] || git worktree add -q -B publish .publish origin/publish
+git worktree add -q -B publish .publish origin/publish
 cd .publish
 git reset -q --hard origin/publish
 find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
