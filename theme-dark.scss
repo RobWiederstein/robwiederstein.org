@@ -8,6 +8,9 @@ $headings-font-weight: 700;
 $body-bg: #292a2d;
 $body-color: #c8c8d0;
 $pre-color: $body-color;   // plain text blocks; the base theme uses black
+$code-block-bg: #1f2023;       // code blocks; the base theme uses light grey
+$code-bg: #3a3b40;             // code inside a sentence
+$code-color: #e6e6e6;
 $link-color: #56B4E9;        // Okabe-Ito sky blue
 $link-hover-color: #F0E442;  // Okabe-Ito yellow
 $navbar-bg: #252627;
