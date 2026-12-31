@@ -10,6 +10,8 @@ categories:
 image: thumb.webp
 open-graph:
   image: feature_500_800.jpg
+twitter-card:
+  image: feature_500_800.jpg
 image-alt: 'Title card: An opinionated AI workflow, part 2 of 5: Being thrifty in
   AI model selection'
 resources:
