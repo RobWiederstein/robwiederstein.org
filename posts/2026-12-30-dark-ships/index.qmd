@@ -1,0 +1,246 @@
+---
+title: 'Unreliability of beacon signals in conflict areas: Black Sea and Persian Gulf'
+author: Rob Wiederstein
+date: '2026-12-30'
+description: "Ships broadcast where they are. Near two wars, radar satellites show how many no longer appear."
+categories:
+- maps
+- R
+- sf
+- ggplot2
+- shipping
+image: thumb.webp
+image-alt: 'Map of the Persian Gulf in November 2026, mostly orange, meaning most ships had no beacon'
+lightbox: true
+open-graph:
+  image: share_1200_630.jpg
+  image-alt: "Two maps of the Persian Gulf. In February 2026, 32 percent of ships had no beacon. In November 2026, 58 percent had none."
+twitter-card:
+  image: share_1200_630.jpg
+  image-alt: "Two maps of the Persian Gulf. In February 2026, 32 percent of ships had no beacon. In November 2026, 58 percent had none."
+engine: markdown
+bibliography: references.bib
+csl: ieee.csl
+link-citations: true
+---
+
+![](share_1200_630.jpg){.lightbox fig-alt="Two maps of the Persian Gulf. In February 2026, 32 percent of ships had no beacon. In November 2026, 58 percent had none."}
+
+## Introduction
+
+Large ships carry a radio beacon that announces who and where they are. Public ship-tracking maps are built on those signals. Ships can be tracked at popular sites like MarineTraffic and VesselFinder. However, a captain can turn off the ship's beacon to avoid disclosing the ship's location. Ship detection can be helpful when facing a sea hazard, but detrimental when the ship is operating in a war zone or violating the law. 
+
+This post asks how many ships have no beacon signal when sailing in or around war zones. It uses data from Global Fishing Watch or "GFW". GFW attempts to make fishing visible, so that illegal fishing and overfishing are harder to hide. They cross-check ships on radar against ships' beacon signals from the same time and place. A ship that is on radar, but absent from the beacon, is marked as having no matching beacon. The same approach can be used to determine how many ships are within a war zone with the beacons silenced. The post looks at two seas, the Persian Gulf and the Black Sea, before and after hostilities began.
+
+In comparing radar to beacon signals over time, beacon signals have declined in both the Black Sea and the Persian Gulf since the beginning of hostilities. This post discusses the two seas, radar and beacon technology; details previous research; describes the methodology used; and makes findings on the percentage of all ships that have no beacon signal. 
+
+
+### Location
+
+Why the Persian Gulf and the Black Sea? Both are nearly closed seas with one narrow way out: the Strait of Hormuz for the Gulf, and the Turkish Straits for the Black Sea. Ships in these two bodies of water can't find alternate routes. And in both, recent fighting has targeted shipping leaving captains good reason to fear for the safety of their ship and crew.
+
+**Persian Gulf.** The war between the United States and Israel on one side and Iran on the other is less than a year old.
+
+- **February 28, 2026:** The United States and Israel [began air strikes on Iran](https://en.wikipedia.org/wiki/2026_Iran_war). Iran answered with missiles and drones, and blocked the Strait of Hormuz.
+- **April 8 to 13:** A temporary ceasefire began, but talks failed. The United States then [started its own blockade](https://en.wikipedia.org/wiki/2026_United_States_naval_blockade_of_Iran) of ships going to and from Iranian ports.
+- **June 17 and 18:** The two countries signed a memorandum to end the war, and the US blockade was lifted.
+- **July 8 to 14:** The truce collapsed after Iran struck ships in the strait, and the US blockade returned.
+- **By December 2:** The International Maritime Organization (IMO), the United Nations agency for shipping, had confirmed [150 incidents involving commercial ships](https://www.aljazeera.com/news/2026/12/4/mapping-150-ship-attacks-in-strait-of-hormuz-and-beyond-amid-iran-us-war). At least 26 seafarers had been killed.
+
+**Black Sea.** The war between Russia and Ukraine is much older, but its most dangerous months for shipping were in 2026.
+
+- **February 24, 2022:** Russia invaded Ukraine. It [halted shipping in the Sea of Azov](https://en.wikipedia.org/wiki/Naval_warfare_in_the_Russian_invasion_of_Ukraine) and warned ships away from the northwestern Black Sea.
+- **July 22, 2022:** Under a [grain deal](https://en.wikipedia.org/wiki/Black_Sea_Grain_Initiative) brokered by Turkey and the United Nations, ships could again carry food from Ukrainian ports.
+- **July and August 2023:** Russia left the deal. Ukraine [opened its own route](https://maritime-executive.com/article/shipping-suspended-on-ukraine-s-black-sea-corridor-due-to-increased-attacks), hugging the coasts of Romania and Bulgaria.
+- **July 2026:** Ukraine [began large-scale drone attacks](https://www.osw.waw.pl/en/publikacje/osw-commentary/2026-11-27/rocking-boat-russias-expanding-campaign-against-black-sea) on shipping bound for Russian ports, and Russia stepped up its attacks on ships bound for Ukrainian ones. By July 22, traffic to the ports around Odesa had almost stopped.
+- **By December 3:** The IMO counted [more than 170 attacks](https://www.aljazeera.com/news/2026/12/20/russia-ukraine-war-spillover-why-ship-attacks-are-surging-in-the-black-sea) on commercial ships in the Black Sea and the Sea of Azov since July. At least 53 seafarers had been killed.
+
+### Beacons
+
+The beacon is called the automatic identification system, or AIS. It is a radio transmitter that announces a ship's name, position, course, and speed to anyone in range. It also sends details the crew types in, such as the destination and how deep the ship is sitting in the water. A moving ship reports [every 2 to 10 seconds](https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/AIS/Resolution%20A.1106(29).pdf), and one at anchor every 3 minutes.
+
+![Beacon data after decoding, from Finland's open feed on December 31, 2026. Source: [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/marine-traffic/), license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).](beacon_messages.webp){.lightbox fig-alt="Top: one beacon message with eight fields, including the ship's ID number, position, speed, and course, and what each means. Bottom: a table of the same data for eight cargo ships and tankers in the Baltic Sea."}
+
+AIS is approximately 25 years old. The IMO [adopted the requirement in 2000](https://www.imo.org/en/OurWork/Safety/Pages/AIS.aspx), and it covered all the required ships by the end of 2004. Those are ships of 300 gross tons or more on international voyages, cargo ships of 500 gross tons or more at home, and all passenger ships. Warships are exempt. Recreational boaters generally don't have to carry it, though some buy a simpler version, called Class B, by choice. In the United States, the rule reaches [commercial vessels of 65 feet or more](https://www.law.cornell.edu/cfr/text/33/164.46).
+
+AIS was originally built for safety. Two ships closing in fog can see each other's names and headings, ports can manage traffic, and rescuers can find who is nearby. A signal carries about 20 to 30 nautical miles at sea, but satellites can hear it from above, so it now covers the open ocean too. Sites such as [MarineTraffic](https://www.marinetraffic.com), [VesselFinder](https://www.vesselfinder.com), and [Global Fishing Watch](https://globalfishingwatch.org) put the signals on a map for anyone to see.
+
+![Beacon signals on a public map: the waters around Bandar Abbas and Qeshm Island, Iran. Each marker is a ship whose beacon was picked up. Ships with no beacon signal do not appear. Source: [VesselFinder](https://www.vesselfinder.com/). Screenshot taken December 31, 2026.](vesselfinder.webp){.lightbox fig-alt="A VesselFinder map of the Iranian coast at Bandar Abbas and Qeshm Island. About twenty colored circles sit off Bandar Abbas and near Hormuz and Larak islands, and four arrows mark ships south of Qeshm Island."}
+
+The IMO objected to that early on. In December 2004, the same month the requirement took full effect, its safety committee [condemned the "regrettable publication"](https://www.imo.org/en/OurWork/Safety/Pages/AIS.aspx) of AIS data on the web as a danger to ships. A beacon that helps a friendly ship avoid you also helps an unfriendly one find you.
+
+That is why a captain might turn it off. The rules say AIS must stay on, but the IMO's guidelines let the captain [switch it off](https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/AIS/Resolution%20A.1106(29).pdf) if it might put the ship in danger, record the reason in the log, and turn it back on once the danger has passed. Others go silent for worse reasons, such as hiding illegal fishing or oil under sanctions. And a beacon can fail with no help from the captain: the signal can be jammed or faked, or there may be no receiver to hear it.
+
+### Radar
+
+Radar sends out radio waves and listens for the echo. It is everywhere now, in air traffic control, weather forecasts, and speed traps, but one of its first jobs was finding ships. In 1904, the German inventor Christian Hülsmeyer [showed a device](https://en.wikipedia.org/wiki/History_of_radar) that could detect a ship up to 3 kilometers away, to prevent collisions in fog. The naval authorities weren't interested.
+
+Today the radar can be in orbit. The European Union's [Sentinel-1](https://sentiwiki.copernicus.eu/web/s1-mission) satellites image the sea by day or night and through cloud. A steel ship sends back a strong echo and shows up as a bright dot on dark water. The pictures are free to everyone. The ship doesn't have to cooperate, and it can't opt out.
+
+![What the satellite sees: the anchorage off Bandar Abbas, Iran, on May 5, 2026. The bright streaks on dark water are ships. Radar shows that they are there, but not their names or whether they are broadcasting. Contains modified Copernicus Sentinel data 2026.](radar_picture.webp){.lightbox fig-alt="Two black-and-white radar pictures. The wide view shows the coast at Bandar Abbas, Qeshm Island, and Hormuz Island, with dozens of bright dots on the dark water between them. The close-up shows eleven ships as short white streaks."}
+
+## Comparisons
+
+Each one (radar vs. beacons) has what the other lacks.
+
+| | Beacon (AIS) | Satellite radar |
+|---|---|---|
+| Who is in control | The ship | The satellite |
+| Tells you which ship | Yes | No, only that a ship is there |
+| How often | Every few seconds | Only when a satellite passes, often days apart |
+| Can the crew switch it off | Yes | No |
+| Misses | Ships that are silent or out of range | Most boats under 15 meters, and water close to shore |
+
+When radar and AIS are combined, you can count what's missing. Global Fishing Watch does this: it finds the ships in each Sentinel-1 picture, then looks for a beacon signal from the same place at the same time. In this post, its data sort ships into two groups:
+
+- **Beacon:** radar saw a ship, and a beacon signal matched it.
+- **No beacon:** radar saw a ship, but no beacon signal matched it. The beacon may be off, jammed, faked, or missing, or no receiver picked it up.
+
+Some ships have no beacon even in peacetime, so the number to watch is not the share itself but how it changes.
+
+## Previous Research
+
+The gap between radar images and AIS beacons has been the subject of numerous articles. These five bear most directly on the two seas in this post.
+
+**The world's oceans.** Paolo and others [@paolo_satellite_2024] compared satellite images with AIS signals across the world's coastal waters from 2017 to 2021. They found that 72 to 76 percent of industrial fishing vessels were not publicly tracked, and that 21 to 30 percent of transport and energy vessel activity was missing. They caution that some of those ships may have been broadcasting where reception is poor. Their work is the basis for the Global Fishing Watch data used here.
+
+**The Strait of Hormuz.** Cao and others [@cao_satellite_2026] compared the week before the Iran war with the week after it began. Radar and AIS agreed: traffic in the strait fell by about 97 percent, while ships gathered near ports. That is a useful caution for this post. Some ships disappeared from tracking maps because they went silent, but others really did stop sailing.
+
+**Four conflicts at sea.** Köseoğlu [@koseoglu_gnss_2026] compared the Black Sea, the eastern Mediterranean, the Red Sea, and Hormuz. The study separates a beacon that lies from one that isn't heard. In Hormuz, every false signal that could be checked was deliberate, not a side effect of jamming. It also cites a report by the tracking company Windward that 146 of 167 large vessels near Hormuz were dark on May 5, 2026.
+
+**Where Black Sea traffic went.** Budileanu and Constantinescu [@budileanu_blockade_2026] followed AIS signals from 2012 to 2025. After the invasion, Ukraine's share of ship traffic fell from 32.6 to 9.3 percent, while Romania's rose from 9.3 to 21.5 percent. Because they relied on AIS alone, ships without a beacon don't appear in their totals.
+
+**Russian ports.** Jung [@jung_watching_2026], in a working paper, used radar to count ships in port whether or not they were broadcasting. The paper estimates that AIS missed about 59 million tonnes of tanker trade at Russian ports in 2024. It suggests tankers going dark, but notes that a missing signal doesn't prove it.
+
+## Persian Gulf
+
+The Iran war began on February 28, 2026. That month, before the war, 32 percent of the ships on this map had no beacon.
+
+![Before: February 2026. Each hexagon is 20 km across. Blue means most ships had a beacon, and orange means most did not. Grey water had fewer than five sightings.](gulf_1_before.webp){.lightbox fig-alt="Hexagon map of the Persian Gulf in February 2026. Most of the Arab side is blue. Orange clusters sit near Kharg Island, Asaluyeh, and Bandar Abbas in Iran."}
+
+Most of the Arab side is blue. The orange spots near Kharg Island and Asaluyeh are Iranian oil and gas terminals, and they were orange before the war. That fits ships avoiding sanctions, though the data can't prove it.
+
+By November, the share on the same map was 58 percent, and the orange had spread across most of the Gulf.
+
+![After: November 2026, on the same scale.](gulf_2_after.webp){.lightbox fig-alt="Hexagon map of the Persian Gulf in November 2026. Most of the Gulf is orange. Blue remains near the UAE coast, Ras Laffan, and the Safaniya oil fields."}
+
+The change came almost at once. Off the coast of the United Arab Emirates (UAE), the share went from 18 percent in February to 78 percent in March. It fell, rose again, and by November no part of the Gulf was back to its February level.
+
+![Ships with no beacon by month, in four parts of the Persian Gulf.](gulf_3_by_month.webp){.lightbox fig-alt="Line chart from January 2025 to November 2026. All four areas are fairly steady until the war begins on February 28, 2026. The UAE coast then jumps from 18 to 78 percent, and all four areas end higher than they began."}
+
+The chart starts in 2025, and the longer record matters. Off the UAE, the share averaged about 50 percent in 2019 and fell every year to 22 percent in 2025. Public tracking had been getting better for years. The war undid much of that in a month.
+
+## Black Sea
+
+The Black Sea took longer. Russia invaded Ukraine on February 24, 2022. This map shows the first half of 2021, before the invasion.
+
+![Before: January to June 2021. Each hexagon is 25 km across. Grey water had fewer than ten sightings.](black_sea_1_before.webp){.lightbox fig-alt="Hexagon map of the Black Sea in early 2021. Water near Odesa, Kerch, Novorossiysk, and Constanta is blue. The open sea in the middle is pale orange."}
+
+Near the main ports, most ships had a beacon. The open sea was already patchy, for reasons that aren't clear.
+
+![After: January to June 2026, on the same scale.](black_sea_2_after.webp){.lightbox fig-alt="Hexagon map of the Black Sea in early 2026. The Sea of Azov, the Kerch Strait, and the Russian coast are orange. The Romanian, Bulgarian, and western Turkish coasts are blue."}
+
+This map stops in June, before the attacks on ships surged in July. Even so, five years on, the Sea of Azov and the Russian coast had turned orange, while the waters off Romania and Bulgaria stayed mostly blue. The small orange block west of Crimea shouldn't be given much weight. It rests on few sightings, and some could be false radar hits.
+
+![Ships with no beacon by year, in four parts of the Black Sea. For Azov and Kerch, 2026 leaves out the months after July, when too few ships were seen.](black_sea_3_by_year.webp){.lightbox fig-alt="Line chart from 2019 to 2026. Azov and Kerch, and Crimea and the Russian coast, rise from about 20 percent in 2021 to 84 percent in 2026. The south and northwest stay below 50 percent."}
+
+The invasion itself barely shows around Crimea and the Russian coast. The share there was 21 percent in 2021 and 18 percent in 2022. Then it climbed, to 55 percent in 2024 and 84 percent in 2026.
+
+Part of that may be lost receivers, not silent ships. Global Fishing Watch and SkyTruth [report](https://globalfishingwatch.org/article/tankers-falsify-ais-tracking-positions-to-hide-entry-into-russian-black-sea-ports/) that a shore antenna at the Kerch Strait stopped working in late March 2023. The same report describes four tankers that broadcast false positions.
+
+Others see the same pattern. Jung [@jung_watching_2026], who uses Global Fishing Watch's data as a cross-check, finds that at the Russian port of Novorossiysk the share of ships with no match went from 1 percent in 2019 to 2021 to 66 percent in 2024.
+
+## Limitations
+
+- **Why a signal is missing.** Jamming, faking, switching off, and lost receivers all look the same here.
+- **Every ship.** Radar misses most boats under 15 meters and everything within 1 kilometer of shore, and it sees only the moment a satellite passes.
+- **How many different ships.** A ship seen on several passes is counted each time.
+- **Ship totals over time.** The satellites changed in July 2026, so compare percentages, not counts.
+
+## Conclusion
+
+This post compares radar and beacon signals over time in the Black Sea and Persian Gulf. It shows that many ships have no beacon signal in hostile waters. Captains switching off their beacons is a likely reason, but jamming, faked positions, and lost receivers also play a part, and the data can't separate them.
+
+At the height of each conflict so far, most ships near the fighting had no beacon signal:
+
+- **Persian Gulf:** 78 percent off the UAE coast in March 2026, up from 18 percent the month before. Around Hormuz and Bandar Abbas, 81 percent in November 2026, up from 61 percent in February.
+- **Black Sea:** 97 percent around Crimea and the Russian coast in September 2026, compared with an average of 21 percent in 2021, the year before the invasion.
+
+The findings are consistent with earlier research. Köseoğlu [@koseoglu_gnss_2026] cites a report of large vessels going dark near Hormuz, and Jung [@jung_watching_2026] found a similar climb at a Russian port, using some of the same data. What this post adds is a side-by-side view: the Gulf changed within weeks, while the Black Sea took years.
+
+One avenue for future research is whether beacon signals can help predict the course of a conflict. Does a return of signals come before a drop in hostilities, or only follow it? And does a loss of signals warn of attacks to come? There are hints both ways. Off the UAE, the share of ships with no beacon fell from 78 percent in March to 41 percent in April, the month of the ceasefire, then rose to 70 percent in May. Around Crimea and the Russian coast, it rose from 72 percent in April to 90 percent in June, just before the attacks on shipping surged in July. Two examples prove nothing, and monthly figures are too coarse to show which came first. A proper test would compare daily or weekly signals with dated records of attacks, across several conflicts.
+
+A better beacon is on the way. From 2028, ships may carry [a newer system](https://www.imo.org/en/mediacentre/meetingsummaries/pages/temporary-msc-111.aspx) that can check whether a signal is genuine. That should help against faked beacons, but not silent ones. When a tracking map shows empty water near a war, the ships may still be there. To know, someone has to look.
+
+## Data and credit
+
+[Powered by Global Fishing Watch.](https://globalfishingwatch.org) Ship detections are from its Sentinel-1 radar dataset, used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Port locations are from [IMF PortWatch](https://portwatch.imf.org), and coastlines are from GSHHG. The percentages, maps, and charts were made for this post.
+
+## References
+
+::: {#refs}
+:::
+
+## Reproducibility
+
+    ## ─ Session info ───────────────────────────────────────────────────────────────────────────────────
+    ##  setting  value
+    ##  version  R version 4.4.3 (2025-02-28)
+    ##  os       Ubuntu 24.04.3 LTS
+    ##  system   x86_64, linux-gnu
+    ##  ui       X11
+    ##  language (EN)
+    ##  collate  en_US.UTF-8
+    ##  ctype    en_US.UTF-8
+    ##  tz       America/New_York
+    ##  date     2026-12-31
+    ##  pandoc   3.8.2.1 @ /usr/bin/pandoc
+    ##  quarto   1.5.57 @ /usr/local/bin/quarto
+    ##
+    ## ─ Packages ───────────────────────────────────────────────────────────────────────────────────────
+    ##  package      * version date (UTC) lib source
+    ##  class          7.3-23  2025-01-01 [3] CRAN (R 4.4.3)
+    ##  classInt       0.4-11  2025-01-08 [1] RSPM (R 4.4.0)
+    ##  cli            3.6.6   2026-04-09 [1] RSPM (R 4.4.0)
+    ##  codetools      0.2-20  2024-03-31 [3] CRAN (R 4.4.3)
+    ##  cowplot        1.2.0   2025-07-07 [1] RSPM (R 4.4.0)
+    ##  DBI            1.2.3   2024-06-02 [2] RSPM (R 4.4.0)
+    ##  dplyr          1.1.4   2023-11-17 [2] RSPM (R 4.4.0)
+    ##  e1071          1.7-17  2025-12-18 [1] RSPM (R 4.4.0)
+    ##  farver         2.1.2   2024-05-13 [1] RSPM
+    ##  generics       0.1.3   2022-07-05 [2] RSPM (R 4.4.0)
+    ##  ggplot2      * 4.0.3   2026-04-22 [1] RSPM
+    ##  ggrepel        0.9.8   2026-03-17 [1] CRAN (R 4.4.3)
+    ##  glue           1.8.1   2026-04-17 [1] RSPM
+    ##  gtable         0.3.6   2024-10-25 [1] RSPM
+    ##  httr2        * 1.1.2   2025-03-26 [2] RSPM (R 4.4.0)
+    ##  jsonlite       2.0.0   2025-03-27 [1] RSPM
+    ##  KernSmooth     2.23-26 2025-01-01 [3] CRAN (R 4.4.3)
+    ##  lifecycle      1.0.5   2026-01-08 [1] RSPM
+    ##  magrittr       2.0.5   2026-04-04 [1] RSPM
+    ##  pillar         1.10.2  2025-04-05 [2] RSPM (R 4.4.0)
+    ##  pkgconfig      2.0.3   2019-09-22 [2] RSPM (R 4.4.0)
+    ##  proxy          0.4-29  2025-12-29 [1] RSPM (R 4.4.0)
+    ##  R6             2.6.1   2025-02-15 [1] RSPM
+    ##  rappdirs       0.3.3   2021-01-31 [2] RSPM (R 4.4.0)
+    ##  RColorBrewer   1.1-3   2022-04-03 [1] RSPM
+    ##  Rcpp           1.0.14  2025-01-12 [2] RSPM (R 4.4.0)
+    ##  rlang          1.3.0   2026-07-05 [1] RSPM (R 4.4.0)
+    ##  S7             0.2.2   2026-04-22 [1] RSPM
+    ##  scales         1.4.0   2025-04-24 [1] RSPM
+    ##  sessioninfo    1.2.3   2025-02-05 [2] RSPM (R 4.4.0)
+    ##  sf           * 1.1-4   2026-12-03 [1] RSPM (R 4.4.0)
+    ##  systemfonts    1.2.2   2025-04-04 [2] RSPM (R 4.4.0)
+    ##  terra        * 1.9-62  2026-12-15 [1] RSPM (R 4.4.0)
+    ##  tibble         3.2.1   2023-03-20 [2] RSPM (R 4.4.0)
+    ##  tidyselect     1.2.1   2024-03-11 [2] RSPM (R 4.4.0)
+    ##  units          1.1-0   2026-12-14 [1] RSPM (R 4.4.0)
+    ##  vctrs          0.7.3   2026-04-11 [1] RSPM
+    ##  withr          3.0.3   2026-06-19 [1] RSPM
+    ##
+    ##  [1] /home/rstudio/R/x86_64-pc-linux-gnu-library/4.4
+    ##  [2] /usr/local/lib/R/site-library
+    ##  [3] /usr/local/lib/R/library
+    ##  * ── Packages attached to the search path.
+    ##
+    ## ──────────────────────────────────────────────────────────────────────────────────────────────────
