@@ -7,6 +7,7 @@ $headings-font-weight: 700;
 // Okabe-Ito colorblind-safe palette. Only shades that pass WCAG AA (4.5:1) are used for text.
 $body-bg: #292a2d;
 $body-color: #c8c8d0;
+$pre-color: $body-color;   // plain text blocks; the base theme uses black
 $link-color: #56B4E9;        // Okabe-Ito sky blue
 $link-hover-color: #F0E442;  // Okabe-Ito yellow
 $navbar-bg: #252627;
