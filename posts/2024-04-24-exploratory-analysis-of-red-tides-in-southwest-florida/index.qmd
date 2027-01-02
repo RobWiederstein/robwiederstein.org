@@ -1,0 +1,449 @@
+---
+title: Exploratory Analysis of Red Tides in Southwest Florida
+author: Rob Wiederstein
+date: '2024-04-24'
+description: "What red tide is, where Florida's sampling records come from, and what they show from Tampa Bay to Naples since 1953."
+image: thumb.webp
+image-alt: 'Light micrograph of two Karenia brevis cells'
+open-graph:
+  image: share_1200_630.jpg
+  image-alt: "Light micrograph of two Karenia brevis cells"
+twitter-card:
+  image: share_1200_630.jpg
+  image-alt: "Light micrograph of two Karenia brevis cells"
+categories:
+- R
+- biology
+resources:
+- '*_files/**'
+- '*.png'
+- '*.jpg'
+- '*.jpeg'
+- '*.gif'
+- '*.svg'
+- '*.webp'
+engine: markdown
+---
+
+
+![*Karenia brevis* under a light microscope. Photo: [FWC Fish and Wildlife Research Institute](https://www.flickr.com/photos/myfwc/5807660623), [CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/).](share_1200_630.jpg){fig-alt="Light micrograph of two Karenia brevis cells"}
+
+# Overview
+
+Red tide is a recurring problem on Florida's southwest coast. It is a bloom of *Karenia brevis*, a single-celled organism that produces nerve toxins. A bloom can kill fish, manatees, dolphins and sea turtles, make shellfish unsafe to eat and irritate the lungs of people on the beach. Blooms return in most years and often last many months.
+
+This post is a background on red tide from Tampa Bay to Naples. It reviews how blooms arise, their health effects and their history, and describes the water sampling record that begins in 1953. It ends with an animated map of that record, year by year, and what the record can and cannot show. It closes with the part that satellites play.
+
+# Background
+
+A harmful algal bloom (HAB) is a buildup of algae that damages other life, whether through toxins, loss of oxygen or physical harm. "Red tide" is the common name for some of these blooms in the sea. Nutrient pollution is widely agreed to promote the development and persistence of many harmful blooms, although the causes differ from one species to another.[[\[1\]](#ref-heisler2008)]{.citation}
+
+## The organism
+
+The organism behind most of Florida's red tides is *Karenia brevis*, a small, single-celled dinoflagellate without armor plating that makes its own food by photosynthesis.[[\[2\]](#ref-steidinger2009)]{.citation} It produces brevetoxins, nerve toxins that kill fish and other animals and can make people ill.[[\[3\]](#ref-kirkpatrick2004)]{.citation}, [[\[4\]](#ref-brand2012)]{.citation} *K. brevis* is one species in the genus *Karenia*. Counts of the genus have grown as new species are described: at least 12 by one account and 15 by another, five of which occur in the Gulf of Mexico and can occur together.[[\[4\]](#ref-brand2012)]{.citation}, [[\[2\]](#ref-steidinger2009)]{.citation}
+
+*K. brevis* does best in salty water. It seldom thrives below a salinity of 24, which usually keeps blooms out of the upper reaches of estuaries such as Tampa Bay.[[\[2\]](#ref-steidinger2009)]{.citation} A culture taken from the Texas coast showed a similar need for high salinity.[[\[5\]](#ref-magana2006)]{.citation}
+
+## How blooms develop
+
+A bloom needs a seed population, and it passes through stages of initiation, growth, maintenance and termination. Off west Florida, blooms can start 18 to 74 km from shore and then be carried across the shelf and along the coast by winds and currents, although some stay offshore and never reach land.[[\[2\]](#ref-steidinger2009)]{.citation} *K. brevis* grows slowly, so physical processes that concentrate the cells are thought to be important.[[\[4\]](#ref-brand2012)]{.citation} Blooms are most common from late summer into winter.[[\[6\]](#ref-feinstein1955red)]{.citation}, [[\[7\]](#ref-turley2022)]{.citation}
+
+The National Centers for Coastal Ocean Science describes how a bloom reaches the beach: "During the early bloom period (typically each fall), Karenia brevis cells---which persist in the bottom waters offshore---can be moved onshore to the Southwest Florida coast by a process known as coastal upwelling. The graphics below demonstrate this process. Once near the coast, Karenia brevis cells can quickly reach levels that create a harmful algal bloom (HAB)."
+
+![](upwelling-graphic-scaled.webp){width="90%" style="display: block; margin: auto;"}
+
+Near shore the organism is far more plentiful. Between Tampa Bay and Sanibel, it was about 20 times more abundant within 5 km of the coast than 20 to 30 km out.[[\[8\]](#ref-brand2007)]{.citation}
+
+## Are blooms getting worse?
+
+The studies do not fully agree. Brand and Compton found *K. brevis* 13 to 18 times more abundant in 1994 to 2002 than in 1954 to 1963, and proposed that added nutrients from a growing population were the most likely cause.[[\[8\]](#ref-brand2007)]{.citation} Most of the large blooms in a severity index reaching back to 1953 came after 1994, but its authors caution that better sampling may explain some of the difference.[[\[9\]](#ref-stumpf2022)]{.citation} A later analysis using that index found blooms more severe since the mid-1990s and lasting four to five months longer, with links to warmer water and to the flow and nitrogen load of the Caloosahatchee River. It also notes that other studies have found little connection between blooms and nutrients from estuaries.[[\[10\]](#ref-glibert2025)]{.citation}
+
+## Health and wildlife
+
+People are exposed in two main ways. Eating contaminated shellfish causes neurotoxic shellfish poisoning (NSP), with stomach and nerve symptoms. Breathing the toxins, which enter the air when waves break the fragile cells open, irritates the eyes and airways.[[\[3\]](#ref-kirkpatrick2004)]{.citation}, [[\[9\]](#ref-stumpf2022)]{.citation} Onshore winds carry the spray to the beach. For most people the irritation passes quickly after leaving the beach or going into air conditioning, but people with asthma are more susceptible.[[\[3\]](#ref-kirkpatrick2004)]{.citation}, [[\[11\]](#ref-kirkpatrick2008)]{.citation} The wider health effects of breathing these aerosols are less clear, because few studies have measured the toxins in the air directly.[[\[12\]](#ref-lim2023)]{.citation}
+
+Blooms kill fish, marine mammals and sea turtles.[[\[9\]](#ref-stumpf2022)]{.citation} The danger can outlast the visible bloom. Brevetoxins can build up in fish and seagrass, and this explained deaths of dolphins and manatees at times when water surveys found only low concentrations of *K. brevis*.[[\[13\]](#ref-flewelling2005)]{.citation}
+
+As decaying algae sink, they can use up the oxygen near the bottom. On the West Florida Shelf, low-oxygen events coincided with major blooms in 2005, 2014 and 2018, and the evidence suggests, without proving, that the blooms contributed.[[\[7\]](#ref-turley2022)]{.citation}
+
+## History
+
+### Before the cause was known
+
+Red tide on this coast is not new. Fish kills in the Gulf that could be attributed to *K. brevis* date to 1528.[[\[9\]](#ref-stumpf2022)]{.citation} Large fish kills were recorded off Florida, Texas or Mexico in 1648, 1792, 1844 and in many years afterward, although no one then knew the cause.[[\[2\]](#ref-steidinger2009)]{.citation} An early resident of Manatee County recalled that in 1844 "a widespread destruction of all sorts of saltwater animal life occurred."[[\[6\]](#ref-feinstein1955red)]{.citation} The first well documented bloom is also dated to that year,[[\[7\]](#ref-turley2022)]{.citation} and reports of respiratory irritation were first linked to these events in 1875.[[\[7\]](#ref-turley2022)]{.citation}
+
+The outbreak of 1880 left detailed accounts. It began just after a severe August hurricane, and dead fish were reported from Tampa Bay south to the Florida Keys and the Tortugas.[[\[6\]](#ref-feinstein1955red)]{.citation} People fell ill after eating oysters. Around Tampa Bay, one witness reported that "the oyster saloons here were obliged to close, as the oysters came near killing several people."[[\[2\]](#ref-steidinger2009)]{.citation} In 1916, as fish died along the coast from Boca Grande to Marco, an observer wrote that the air "was charged with a suffocating gas" that irritated the air passages and produced the symptoms of colds.[[\[6\]](#ref-feinstein1955red)]{.citation}, [[\[2\]](#ref-steidinger2009)]{.citation} Further outbreaks were reported in 1924 and 1932.[[\[6\]](#ref-feinstein1955red)]{.citation}
+
+### The 1946 to 1947 red tide
+
+Mackerel fishermen noticed dead fish and turtles in streaks of discolored water 10 to 14 miles off Naples on November 20, 1946. The kill then moved north and toward shore. By January, dead fish at Fort Myers exceeded 170 for each foot of beach, and residents of Captiva Island were coughing from an odorless but stinging gas that came with the surf.[[\[6\]](#ref-feinstein1955red)]{.citation} The bloom lasted the better part of a year, reached 56 million cells per liter and ranks among the worst on record for its duration and fish kills.[[\[2\]](#ref-steidinger2009)]{.citation}
+
+It was also the turning point for research. Charles Davis described the organism from this bloom in 1948, naming it *Gymnodinium breve*, and modern study of Florida's red tide began.[[\[2\]](#ref-steidinger2009)]{.citation}
+
+### Building a record
+
+Feinstein and colleagues assembled the earlier outbreaks from newspapers, scientific accounts and other reports, while noting that many, especially before 1947, were probably never recorded.[[\[6\]](#ref-feinstein1955red)]{.citation} Regular sampling followed in late 1953.[[\[9\]](#ref-stumpf2022)]{.citation} The record that resulted has holes. There were no samples from fall 1964 to spring 1966 or from spring 1968 to spring 1971, and some notable later blooms were sampled for only two months. Sampling remained intermittent and often driven by events until the mid-1990s, when it became more systematic.[[\[9\]](#ref-stumpf2022)]{.citation}
+
+Even with those gaps, the record shows something unusual. Harmful blooms occur around the world, but according to Steidinger, nowhere else are blooms caused by dinoflagellates as frequent or as long lasting as those of *K. brevis* along Florida's west coast.[[\[2\]](#ref-steidinger2009)]{.citation}
+
+# Data
+
+## Source
+
+The records come from the [Harmful Algal BloomS Observing System](https://www.ncei.noaa.gov/products/harmful-algal-blooms-observing-system) (HABSOS), which NOAA's National Centers for Environmental Information (NCEI) maintains. HABSOS began as a pilot project in 2001 and combines *K. brevis* cell counts and related environmental measurements submitted by partners around the Gulf of Mexico.
+
+For Florida, the core of the record is the state's HAB monitoring database, kept by the Florida Fish and Wildlife Conservation Commission's Fish and Wildlife Research Institute (FWRI). Steidinger and others describe it as built from state and federal agencies, universities, private laboratories and other sources, including volunteers.[[\[14\]](#ref-steidinger2008gis)]{.citation} Regular sampling of blooms began in late 1953.[[\[9\]](#ref-stumpf2022)]{.citation}
+
+## Water Sampling
+
+Samples are collected by bucket or by a rosette of bottles. Those that cannot reach a lab within a day are preserved, and the *K. brevis* cells are counted under a microscope.[[\[15\]](#ref-stumpf2003)]{.citation} A count therefore takes time. In the early years of NOAA's bloom bulletins, results from state monitoring typically arrived two to seven days after collection.[[\[15\]](#ref-stumpf2003)]{.citation}
+
+### What is in it
+
+Each record is a water sample with a location, date, depth and *K. brevis* cell count. Some also carry salinity and water temperature, but only about half of the samples used here do. HABSOS groups the counts into categories:
+
+| Category     | Cells per liter        |
+|--------------|------------------------|
+| Not observed | 0                      |
+| Very low     | Fewer than 10,000      |
+| Low          | 10,000 to 99,999       |
+| Medium       | 100,000 to 999,999     |
+| High         | 1,000,000 or more      |
+
+This post uses the samples from Tampa Bay to Naples, about 164,000 of them from 1953 through 2026. Records through 2023 come from a download made in April 2024, and records from 2024 on from a download made on December 31, 2026. The newer file is missing most of 2022 and 2023.
+
+### Limitations
+
+The samples were not collected to a fixed plan. Much of the sampling responds to blooms already under way, in order to find them and to close shellfish harvesting areas, and so it favors inshore and surface water.[[\[14\]](#ref-steidinger2008gis)]{.citation} Effort has also changed a great deal. Across Florida, an average of 867 samples a year were collected from 1954 to 1994, and 2,929 a year from 1995 to 2003.[[\[14\]](#ref-steidinger2008gis)]{.citation}
+
+Researchers have handled this in different ways. Steidinger and others warn that the database cannot be used to assess whether blooms have become more frequent or intense.[[\[14\]](#ref-steidinger2008gis)]{.citation} Brand and Compton concluded that *K. brevis* had become more abundant, after restricting the comparison to the better-sampled periods of 1954 to 1963 and 1994 to 2002.[[\[8\]](#ref-brand2007)]{.citation} Turley and others grouped the counts by month and latitude to remove some of the bias from irregular sampling.[[\[7\]](#ref-turley2022)]{.citation}
+
+# Results
+
+![*Karenia brevis* samples from Tampa Bay to Naples, 1953 to 2026. Each dot is a sampling site, colored by its highest reading that year. Sampling has been very uneven, so a sparse year does not mean there was no red tide. Data: NOAA HABSOS.](sw-red-tide.gif){fig-alt="Animated yearly map of red tide sampling sites along the southwest Florida coast, colored by Karenia brevis level." width="80%" fig-align="center"}
+
+In each frame, a dot marks a sampling site and its color shows the highest category recorded there that year. Gray dots are sites that were sampled without finding *K. brevis*. Blank water means that no sample was taken, not that there was no red tide. The sample count in each frame shows how much the effort varies: there are none at all for 1970.
+
+# Satellites
+
+Water samples say what is in the water at one spot. Satellites add the wide view. The Coastal Zone Color Scanner, an early satellite sensor, first showed a major *K. brevis* bloom from space in 1978, and NOAA began using ocean color imagery in its red tide bulletins in 1999.[[\[15\]](#ref-stumpf2003)]{.citation}
+
+## A recent example
+
+![](swfl_satellite_20230306.png){width="100%" fig-alt="Two maps of the coast from Tampa Bay to Naples on March 6, 2023: satellite chlorophyll beside water samples colored by Karenia brevis level."}
+
+March 6, 2023, during the 2022 to 2023 red tide, was a clear day with heavy sampling. Of 70 samples in the mapped area, 33 held medium or high levels of *K. brevis*. The satellite shows a band rich in chlorophyll along the whole coast, but chlorophyll comes from all algae, and coastal water is often high in it. The image shows where algae were plentiful; the samples show where *K. brevis* was among them.
+
+## What is used now
+
+NOAA's National Centers for Coastal Ocean Science (NCCOS) processes [imagery for Florida](https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/florida-satellite-imagery/) from the European Sentinel-3 satellites, with pixels 300 m across. Two of the [products](https://coastalscience.noaa.gov/science-areas/habs/hab-monitoring-system/more-information/) are most useful for red tide:
+
+- **Relative fluorescence** picks up the faint red glow given off by algae.
+- **Chlorophyll anomaly** highlights water with more chlorophyll than its average over the previous two months, which can signal a new bloom.
+
+## How satellites and samples work together
+
+Neither is enough alone. A satellite cannot tell species apart, so samples are needed to confirm that a bright patch is *K. brevis*. The imagery, in turn, can show where to look. In January 2000, after a fish kill in the Florida Keys, an image pointed to an area northwest of Key West, and samples taken there confirmed a bloom. That October, imagery led to the first systematic sampling south of Sanibel.[[\[15\]](#ref-stumpf2003)]{.citation} NOAA's imagery pages lay recent cell counts over the satellite picture, so the two can be read together.
+
+## How this feeds the forecasts
+
+The [Gulf Coast forecast](https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/) offers several products. Satellite imagery shows where a bloom is and how far it reaches. The [respiratory forecast](https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/faqs/) for individual beaches is built differently: it combines recent cell counts with forecast winds, and it drops laboratory counts more than six days old. A beach that has not been sampled lately is therefore a gap that the satellite does not fill.
+
+## Limits
+
+The satellite sees only surface water, is blocked by clouds and is unlikely to pick up blooms within 300 m of shore, which is where people swim. A patchy bloom can also make a sample from a single point disagree with a pixel that averages a much larger area. In an early test from 1999 to 2001, using an older sensor, chlorophyll anomaly flags correctly identified bloom and non-bloom conditions along the west coast 75% of the time.[[\[15\]](#ref-stumpf2003)]{.citation}
+
+# Conclusion
+
+Interest in harmful algal blooms has grown, in part because of questions about how a warming climate will change them. The links are still being worked out, and a major review found the evidence limited and often conflicting.[[\[16\]](#ref-wells2015)]{.citation} For Florida, one recent analysis ties longer and more severe blooms to warmer water and to nutrients from rivers.[[\[10\]](#ref-glibert2025)]{.citation} The stakes reach the dinner table, since blooms can contaminate shellfish, kill fish and pass toxins up the food chain.[[\[4\]](#ref-brand2012)]{.citation}, [[\[13\]](#ref-flewelling2005)]{.citation}
+
+The problem is also global. The UNESCO Intergovernmental Oceanographic Commission and the Food and Agriculture Organization of the United Nations sponsor an [intergovernmental panel on harmful algal blooms](https://hab.ioc-unesco.org/), and the [International Society for the Study of Harmful Algae](https://issha.org/) brings researchers together. Florida's red tide has relatives elsewhere. Blooms of other *Karenia* species have been reported in Japan, Hong Kong, New Zealand, South Africa and Kuwait, among other places.[[\[4\]](#ref-brand2012)]{.citation}
+
+In 2026, the southwest coast of Florida was spared. The samples from Tampa Bay to Naples showed no *K. brevis* at bloom levels, although the Panhandle was not so fortunate. A quiet year is a good time to appreciate what stands behind that sentence: decades of people filling bottles from boats and beaches and counting cells under a microscope, often when there was nothing to find. Those zeros matter as much as the outbreaks, because they are how anyone knows what normal looks like.
+
+Thank you for reading.
+
+# Acknowledgements
+
+This blog post was made possible thanks to:
+
+- [Harmful Algal BloomS Observing System](https://www.ncei.noaa.gov/maps/habsos/maps.htm)
+
+- [Gulf of Mexico Harmful Algal Bloom Forecast](https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-of-mexico/)
+
+- [MOTE Beach Conditions Reporting System](https://visitbeaches.org)
+
+# References
+
+:::::::::::::::::: {#refs .references .csl-bib-body entry-spacing="0"}
+::::: {#ref-heisler2008 .csl-entry}
+::: csl-left-margin
+\[1\]
+:::
+
+::: csl-right-inline
+J. Heisler *et al.*, "Eutrophication and harmful algal blooms: A scientific consensus," *Harmful Algae*, vol. 8, no. 1, pp. 3--13, 2008, doi: [10.1016/j.hal.2008.08.006](https://doi.org/10.1016/j.hal.2008.08.006).
+:::
+:::::
+
+::::: {#ref-steidinger2009 .csl-entry}
+::: csl-left-margin
+\[2\]
+:::
+
+::: csl-right-inline
+K. A. Steidinger, "Historical perspective on *Karenia brevis* red tide research in the Gulf of Mexico," *Harmful Algae*, vol. 8, no. 4, pp. 549--561, Mar. 2009, doi: [10.1016/j.hal.2008.11.009](https://doi.org/10.1016/j.hal.2008.11.009).
+:::
+:::::
+
+::::: {#ref-kirkpatrick2004 .csl-entry}
+::: csl-left-margin
+\[3\]
+:::
+
+::: csl-right-inline
+B. Kirkpatrick *et al.*, "Literature review of Florida red tide: implications for human health effects," *Harmful Algae*, vol. 3, no. 2, pp. 99--115, 2004, doi: [10.1016/j.hal.2003.08.005](https://doi.org/10.1016/j.hal.2003.08.005).
+:::
+:::::
+
+::::: {#ref-brand2012 .csl-entry}
+::: csl-left-margin
+\[4\]
+:::
+
+::: csl-right-inline
+L. E. Brand, L. Campbell, and E. Bresnan, "*Karenia*: The biology and ecology of a toxic genus," *Harmful Algae*, vol. 14, pp. 156--178, 2012, doi: [10.1016/j.hal.2011.10.020](https://doi.org/10.1016/j.hal.2011.10.020).
+:::
+:::::
+
+::::: {#ref-magana2006 .csl-entry}
+::: csl-left-margin
+\[5\]
+:::
+
+::: csl-right-inline
+H. A. Magaña and T. A. Villareal, "The effect of environmental factors on the growth rate of *Karenia brevis* (Davis) G. Hansen and Moestrup," *Harmful Algae*, vol. 5, no. 2, pp. 192--198, 2006, doi: [10.1016/j.hal.2005.07.003](https://doi.org/10.1016/j.hal.2005.07.003).
+:::
+:::::
+
+::::: {#ref-feinstein1955red .csl-entry}
+::: csl-left-margin
+\[6\]
+:::
+
+::: csl-right-inline
+A. Feinstein, A. R. Ceurvels, R. F. Hutton, E. Snoek, and F. W. Smith, "Red tide outbreaks off the Florida west coast," *RED*, vol. 55, p. 15, 1955.
+:::
+:::::
+
+::::: {#ref-turley2022 .csl-entry}
+::: csl-left-margin
+\[7\]
+:::
+
+::: csl-right-inline
+B. D. Turley, M. Karnauskas, M. D. Campbell, D. S. Hanisko, and C. R. Kelble, "Relationships between blooms of *Karenia* *Brevis* and hypoxia across the West Florida Shelf," *Harmful Algae*, vol. 114, p. 102223, May 2022, doi: [10.1016/j.hal.2022.102223](https://doi.org/10.1016/j.hal.2022.102223). \[Online\]. Available: <https://www.sciencedirect.com/science/article/pii/S1568988322000518>. \[Accessed: 24-Apr-2024\]
+:::
+:::::
+
+::::: {#ref-brand2007 .csl-entry}
+::: csl-left-margin
+\[8\]
+:::
+
+::: csl-right-inline
+L. E. Brand and A. Compton, "Long-term increase in *Karenia brevis* abundance along the Southwest Florida Coast," *Harmful Algae*, vol. 6, no. 2, pp. 232--252, 2007, doi: [10.1016/j.hal.2006.08.005](https://doi.org/10.1016/j.hal.2006.08.005).
+:::
+:::::
+
+::::: {#ref-stumpf2022 .csl-entry}
+::: csl-left-margin
+\[9\]
+:::
+
+::: csl-right-inline
+R. P. Stumpf *et al.*, "Quantifying Karenia brevis bloom severity and respiratory irritation impact along the shoreline of Southwest Florida," *PLOS ONE*, vol. 17, no. 1, p. e0260755, Jan. 2022, doi: [10.1371/journal.pone.0260755](https://doi.org/10.1371/journal.pone.0260755). \[Online\]. Available: <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0260755>. \[Accessed: 24-Apr-2024\]
+:::
+:::::
+
+::::: {#ref-glibert2025 .csl-entry}
+::: csl-left-margin
+\[10\]
+:::
+
+::: csl-right-inline
+P. M. Glibert, C. A. Heil, and M. Li, "More sustained, more severe blooms and shifting monthly patterns of the toxigenic dinoflagellate *Karenia brevis* on the West Florida Shelf," *Harmful Algae*, vol. 150, p. 102967, 2025, doi: [10.1016/j.hal.2025.102967](https://doi.org/10.1016/j.hal.2025.102967).
+:::
+:::::
+
+::::: {#ref-kirkpatrick2008 .csl-entry}
+::: csl-left-margin
+\[11\]
+:::
+
+::: csl-right-inline
+B. Kirkpatrick *et al.*, "Florida Red Tide and Human Health: A Pilot Beach Conditions Reporting System to Minimize Human Exposure," *Science of the Total Environment*, vol. 402, no. 1, pp. 1--8, 2008, doi: [10.1016/j.scitotenv.2008.03.032](https://doi.org/10.1016/j.scitotenv.2008.03.032).
+:::
+:::::
+
+::::: {#ref-lim2023 .csl-entry}
+::: csl-left-margin
+\[12\]
+:::
+
+::: csl-right-inline
+C. C. Lim *et al.*, "Harmful algal bloom aerosols and human health," *eBioMedicine*, vol. 93, p. 104604, 2023, doi: [10.1016/j.ebiom.2023.104604](https://doi.org/10.1016/j.ebiom.2023.104604).
+:::
+:::::
+
+::::: {#ref-flewelling2005 .csl-entry}
+::: csl-left-margin
+\[13\]
+:::
+
+::: csl-right-inline
+L. J. Flewelling *et al.*, "Red tides and marine mammal mortalities," *Nature*, vol. 435, no. 7043, pp. 755--756, 2005, doi: [10.1038/nature435755a](https://doi.org/10.1038/nature435755a).
+:::
+:::::
+
+::::: {#ref-steidinger2008gis .csl-entry}
+::: csl-left-margin
+\[14\]
+:::
+
+::: csl-right-inline
+K. A. Steidinger, J. A. Tustison, R. H. Weisberg, A. Barth, and C. A. Heil, "Retrospective GIS analyses of the Florida red tide database," in *Proceedings of the 12th International Conference on Harmful Algae*, Copenhagen: ISSHA and IOC of UNESCO, 2008, pp. 93--96.
+:::
+:::::
+
+::::: {#ref-stumpf2003 .csl-entry}
+::: csl-left-margin
+\[15\]
+:::
+
+::: csl-right-inline
+R. P. Stumpf *et al.*, "Monitoring *Karenia brevis* blooms in the Gulf of Mexico using satellite ocean color imagery and other data," *Harmful Algae*, vol. 2, no. 2, pp. 147--160, 2003, doi: [10.1016/S1568-9883(02)00083-5](https://doi.org/10.1016/S1568-9883(02)00083-5).
+:::
+:::::
+
+::::: {#ref-wells2015 .csl-entry}
+::: csl-left-margin
+\[16\]
+:::
+
+::: csl-right-inline
+M. L. Wells *et al.*, "Harmful algal blooms and climate change: Learning from the past and present to forecast the future," *Harmful Algae*, vol. 49, pp. 68--93, 2015, doi: [10.1016/j.hal.2015.07.009](https://doi.org/10.1016/j.hal.2015.07.009).
+:::
+:::::
+
+::::: {#ref-R-base .csl-entry}
+::: csl-left-margin
+\[17\]
+:::
+
+::: csl-right-inline
+R Core Team, *R: A language and environment for statistical computing*. Vienna, Austria: R Foundation for Statistical Computing, 2024 \[Online\]. Available: <https://www.R-project.org/>
+:::
+:::::
+
+::::: {#ref-R-blogdown .csl-entry}
+::: csl-left-margin
+\[18\]
+:::
+
+::: csl-right-inline
+Y. Xie, C. Dervieux, and A. Presmanes Hill, *Blogdown: Create blogs and websites with r markdown*. 2024 \[Online\]. Available: <https://github.com/rstudio/blogdown>
+:::
+:::::
+::::::::::::::::::
+
+# Disclaimer
+
+The views, analysis and conclusions presented within this paper represent the author's alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.
+
+# Reproducibility
+
+    ─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+     setting  value
+     version  R version 4.3.2 (2023-10-31)
+     os       macOS Monterey 12.5.1
+     system   x86_64, darwin20
+     ui       X11
+     language (EN)
+     collate  en_US.UTF-8
+     ctype    en_US.UTF-8
+     tz       America/New_York
+     date     2024-04-24
+     pandoc   3.1.1 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/ (via rmarkdown)
+
+    ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+     package     * version date (UTC) lib source
+     blogdown    * 1.19    2024-02-01 [1] CRAN (R 4.3.2)
+     bookdown      0.39    2024-04-15 [1] CRAN (R 4.3.2)
+     bslib         0.7.0   2024-03-29 [1] CRAN (R 4.3.2)
+     cachem        1.0.8   2023-05-01 [1] CRAN (R 4.3.0)
+     cli           3.6.2   2023-12-11 [1] CRAN (R 4.3.0)
+     codetools     0.2-19  2023-02-01 [1] CRAN (R 4.3.2)
+     colorspace    2.1-0   2023-01-23 [1] CRAN (R 4.3.0)
+     devtools    * 2.4.5   2022-10-11 [1] CRAN (R 4.3.0)
+     digest        0.6.35  2024-03-11 [1] CRAN (R 4.3.2)
+     dplyr         1.1.4   2023-11-17 [1] CRAN (R 4.3.0)
+     ellipsis      0.3.2   2021-04-29 [1] CRAN (R 4.3.0)
+     evaluate      0.23    2023-11-01 [1] CRAN (R 4.3.0)
+     fansi         1.0.6   2023-12-08 [1] CRAN (R 4.3.0)
+     farver        2.1.1   2022-07-06 [1] CRAN (R 4.3.0)
+     fastmap       1.1.1   2023-02-24 [1] CRAN (R 4.3.0)
+     fs            1.6.3   2023-07-20 [1] CRAN (R 4.3.0)
+     generics      0.1.3   2022-07-05 [1] CRAN (R 4.3.0)
+     ggplot2     * 3.5.0   2024-02-23 [1] CRAN (R 4.3.2)
+     ggthemes    * 5.1.0   2024-02-10 [1] CRAN (R 4.3.2)
+     glue          1.7.0   2024-01-09 [1] CRAN (R 4.3.0)
+     gtable        0.3.4   2023-08-21 [1] CRAN (R 4.3.0)
+     highr         0.10    2022-12-22 [1] CRAN (R 4.3.0)
+     htmltools     0.5.8.1 2024-04-04 [1] CRAN (R 4.3.2)
+     htmlwidgets   1.6.4   2023-12-06 [1] CRAN (R 4.3.0)
+     httpuv        1.6.14  2024-01-26 [1] CRAN (R 4.3.2)
+     jquerylib     0.1.4   2021-04-26 [1] CRAN (R 4.3.0)
+     jsonlite      1.8.8   2023-12-04 [1] CRAN (R 4.3.0)
+     knitr         1.45    2023-10-30 [1] CRAN (R 4.3.0)
+     labeling      0.4.3   2023-08-29 [1] CRAN (R 4.3.0)
+     later         1.3.2   2023-12-06 [1] CRAN (R 4.3.0)
+     lifecycle     1.0.4   2023-11-07 [1] CRAN (R 4.3.0)
+     magrittr      2.0.3   2022-03-30 [1] CRAN (R 4.3.0)
+     memoise       2.0.1   2021-11-26 [1] CRAN (R 4.3.0)
+     mime          0.12    2021-09-28 [1] CRAN (R 4.3.0)
+     miniUI        0.1.1.1 2018-05-18 [1] CRAN (R 4.3.0)
+     munsell       0.5.1   2024-04-01 [1] CRAN (R 4.3.2)
+     pillar        1.9.0   2023-03-22 [1] CRAN (R 4.3.0)
+     pkgbuild      1.4.3   2023-12-10 [1] CRAN (R 4.3.0)
+     pkgconfig     2.0.3   2019-09-22 [1] CRAN (R 4.3.0)
+     pkgload       1.3.4   2024-01-16 [1] CRAN (R 4.3.0)
+     profvis       0.3.8   2023-05-02 [1] CRAN (R 4.3.0)
+     promises      1.2.1   2023-08-10 [1] CRAN (R 4.3.0)
+     purrr         1.0.2   2023-08-10 [1] CRAN (R 4.3.0)
+     R6            2.5.1   2021-08-19 [1] CRAN (R 4.3.0)
+     Rcpp          1.0.12  2024-01-09 [1] CRAN (R 4.3.0)
+     remotes       2.4.2.1 2023-07-18 [1] CRAN (R 4.3.0)
+     rlang         1.1.3   2024-01-10 [1] CRAN (R 4.3.0)
+     rmarkdown     2.26    2024-03-05 [1] CRAN (R 4.3.2)
+     rstudioapi    0.15.0  2023-07-07 [1] CRAN (R 4.3.0)
+     sass          0.4.9   2024-03-15 [1] CRAN (R 4.3.2)
+     scales        1.3.0   2023-11-28 [1] CRAN (R 4.3.0)
+     sessioninfo   1.2.2   2021-12-06 [1] CRAN (R 4.3.0)
+     shiny         1.8.0   2023-11-17 [1] CRAN (R 4.3.0)
+     stringi       1.8.3   2023-12-11 [1] CRAN (R 4.3.0)
+     stringr       1.5.1   2023-11-14 [1] CRAN (R 4.3.0)
+     tibble        3.2.1   2023-03-20 [1] CRAN (R 4.3.0)
+     tidyselect    1.2.0   2022-10-10 [1] CRAN (R 4.3.0)
+     urlchecker    1.0.1   2021-11-30 [1] CRAN (R 4.3.0)
+     usethis     * 2.2.3   2024-02-19 [1] CRAN (R 4.3.2)
+     utf8          1.2.4   2023-10-22 [1] CRAN (R 4.3.0)
+     vctrs         0.6.5   2023-12-01 [1] CRAN (R 4.3.0)
+     withr         3.0.0   2024-01-16 [1] CRAN (R 4.3.0)
+     xfun          0.43    2024-03-25 [1] CRAN (R 4.3.2)
+     xtable        1.8-4   2019-04-21 [1] CRAN (R 4.3.0)
+     yaml          2.3.8   2023-12-11 [1] CRAN (R 4.3.0)
+
+     [1] /Library/Frameworks/R.framework/Versions/4.3-x86_64/Resources/library
+
+    ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
