@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rob Wiederstein">
+<meta name="dcterms.date" content="2024-04-24">
+<meta name="description" content="What red tide is, where Florida’s sampling records come from, and what they show from Tampa Bay to Naples since 1953.">
+
+<title>Exploratory Analysis of Red Tides in Southwest Florida – Rob Wiederstein</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-b7e35f69248bb229baaa50ee2854dd31.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-ab6787844002ea1fae93e03cdfd23b9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preload" href="../../fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../../fonts/roboto-slab-700-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<!-- Quarto writes this tag only when search is on; its listing script needs it -->
+<meta name="quarto:offset" content="/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Exploratory Analysis of Red Tides in Southwest Florida – Rob Wiederstein">
+<meta property="og:description" content="What red tide is, where Florida’s sampling records come from, and what they show from Tampa Bay to Naples since 1953.">
+<meta property="og:image" content="https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/share_1200_630.jpg">
+<meta property="og:site_name" content="Rob Wiederstein">
+<meta property="og:image:alt" content="Light micrograph of two Karenia brevis cells">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Exploratory Analysis of Red Tides in Southwest Florida – Rob Wiederstein">
+<meta name="twitter:description" content="What red tide is, where Florida’s sampling records come from, and what they show from Tampa Bay to Naples since 1953.">
+<meta name="twitter:image" content="https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/share_1200_630.jpg">
+<meta name="twitter:image:alt" content="Light micrograph of two Karenia brevis cells">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Rob Wiederstein</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://recipes.robwiederstein.org"> 
+<span class="menu-text">Recipes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a>
+  <ul class="collapse">
+  <li><a href="#the-organism" id="toc-the-organism" class="nav-link" data-scroll-target="#the-organism">The organism</a></li>
+  <li><a href="#how-blooms-develop" id="toc-how-blooms-develop" class="nav-link" data-scroll-target="#how-blooms-develop">How blooms develop</a></li>
+  <li><a href="#are-blooms-getting-worse" id="toc-are-blooms-getting-worse" class="nav-link" data-scroll-target="#are-blooms-getting-worse">Are blooms getting worse?</a></li>
+  <li><a href="#health-and-wildlife" id="toc-health-and-wildlife" class="nav-link" data-scroll-target="#health-and-wildlife">Health and wildlife</a></li>
+  <li><a href="#history" id="toc-history" class="nav-link" data-scroll-target="#history">History</a>
+  <ul class="collapse">
+  <li><a href="#before-the-cause-was-known" id="toc-before-the-cause-was-known" class="nav-link" data-scroll-target="#before-the-cause-was-known">Before the cause was known</a></li>
+  <li><a href="#the-1946-to-1947-red-tide" id="toc-the-1946-to-1947-red-tide" class="nav-link" data-scroll-target="#the-1946-to-1947-red-tide">The 1946 to 1947 red tide</a></li>
+  <li><a href="#building-a-record" id="toc-building-a-record" class="nav-link" data-scroll-target="#building-a-record">Building a record</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#source" id="toc-source" class="nav-link" data-scroll-target="#source">Source</a></li>
+  <li><a href="#water-sampling" id="toc-water-sampling" class="nav-link" data-scroll-target="#water-sampling">Water Sampling</a>
+  <ul class="collapse">
+  <li><a href="#what-is-in-it" id="toc-what-is-in-it" class="nav-link" data-scroll-target="#what-is-in-it">What is in it</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#satellites" id="toc-satellites" class="nav-link" data-scroll-target="#satellites">Satellites</a>
+  <ul class="collapse">
+  <li><a href="#a-recent-example" id="toc-a-recent-example" class="nav-link" data-scroll-target="#a-recent-example">A recent example</a></li>
+  <li><a href="#what-is-used-now" id="toc-what-is-used-now" class="nav-link" data-scroll-target="#what-is-used-now">What is used now</a></li>
+  <li><a href="#how-satellites-and-samples-work-together" id="toc-how-satellites-and-samples-work-together" class="nav-link" data-scroll-target="#how-satellites-and-samples-work-together">How satellites and samples work together</a></li>
+  <li><a href="#how-this-feeds-the-forecasts" id="toc-how-this-feeds-the-forecasts" class="nav-link" data-scroll-target="#how-this-feeds-the-forecasts">How this feeds the forecasts</a></li>
+  <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">Limits</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#disclaimer" id="toc-disclaimer" class="nav-link" data-scroll-target="#disclaimer">Disclaimer</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Exploratory Analysis of Red Tides in Southwest Florida</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">biology</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    What red tide is, where Florida’s sampling records come from, and what they show from Tampa Bay to Naples since 1953.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rob Wiederstein </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">April 24, 2024</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="share_1200_630.jpg" class="img-fluid figure-img" alt="Light micrograph of two Karenia brevis cells"></p>
+<figcaption><em>Karenia brevis</em> under a light microscope. Photo: <a href="https://www.flickr.com/photos/myfwc/5807660623">FWC Fish and Wildlife Research Institute</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/2.0/">CC BY-NC-ND 2.0</a>.</figcaption>
+</figure>
+</div>
+<section id="overview" class="level1">
+<h1>Overview</h1>
+<p>Red tide is a recurring problem on Florida’s southwest coast. It is a bloom of <em>Karenia brevis</em>, a single-celled organism that produces nerve toxins. A bloom can kill fish, manatees, dolphins and sea turtles, make shellfish unsafe to eat and irritate the lungs of people on the beach. Blooms return in most years and often last many months.</p>
+<p>This post is a background on red tide from Tampa Bay to Naples. It reviews how blooms arise, their health effects and their history, and describes the water sampling record that begins in 1953. It ends with an animated map of that record, year by year, and what the record can and cannot show. It closes with the part that satellites play.</p>
+</section>
+<section id="background" class="level1">
+<h1>Background</h1>
+<p>A harmful algal bloom (HAB) is a buildup of algae that damages other life, whether through toxins, loss of oxygen or physical harm. “Red tide” is the common name for some of these blooms in the sea. Nutrient pollution is widely agreed to promote the development and persistence of many harmful blooms, although the causes differ from one species to another.<span class="citation"><a href="#ref-heisler2008">[1]</a></span></p>
+<section id="the-organism" class="level2">
+<h2 data-anchor-id="the-organism">The organism</h2>
+<p>The organism behind most of Florida’s red tides is <em>Karenia brevis</em>, a small, single-celled dinoflagellate without armor plating that makes its own food by photosynthesis.<span class="citation"><a href="#ref-steidinger2009">[2]</a></span> It produces brevetoxins, nerve toxins that kill fish and other animals and can make people ill.<span class="citation"><a href="#ref-kirkpatrick2004">[3]</a></span>, <span class="citation"><a href="#ref-brand2012">[4]</a></span> <em>K. brevis</em> is one species in the genus <em>Karenia</em>. Counts of the genus have grown as new species are described: at least 12 by one account and 15 by another, five of which occur in the Gulf of Mexico and can occur together.<span class="citation"><a href="#ref-brand2012">[4]</a></span>, <span class="citation"><a href="#ref-steidinger2009">[2]</a></span></p>
+<p><em>K. brevis</em> does best in salty water. It seldom thrives below a salinity of 24, which usually keeps blooms out of the upper reaches of estuaries such as Tampa Bay.<span class="citation"><a href="#ref-steidinger2009">[2]</a></span> A culture taken from the Texas coast showed a similar need for high salinity.<span class="citation"><a href="#ref-magana2006">[5]</a></span></p>
+</section>
+<section id="how-blooms-develop" class="level2">
+<h2 data-anchor-id="how-blooms-develop">How blooms develop</h2>
+<p>A bloom needs a seed population, and it passes through stages of initiation, growth, maintenance and termination. Off west Florida, blooms can start 18 to 74 km from shore and then be carried across the shelf and along the coast by winds and currents, although some stay offshore and never reach land.<span class="citation"><a href="#ref-steidinger2009">[2]</a></span> <em>K. brevis</em> grows slowly, so physical processes that concentrate the cells are thought to be important.<span class="citation"><a href="#ref-brand2012">[4]</a></span> Blooms are most common from late summer into winter.<span class="citation"><a href="#ref-feinstein1955red">[6]</a></span>, <span class="citation"><a href="#ref-turley2022">[7]</a></span></p>
+<p>The National Centers for Coastal Ocean Science describes how a bloom reaches the beach: “During the early bloom period (typically each fall), Karenia brevis cells—which persist in the bottom waters offshore—can be moved onshore to the Southwest Florida coast by a process known as coastal upwelling. The graphics below demonstrate this process. Once near the coast, Karenia brevis cells can quickly reach levels that create a harmful algal bloom (HAB).”</p>
+<p><img src="upwelling-graphic-scaled.webp" class="img-fluid" style="display: block; margin: auto;;width:90.0%" loading="lazy" decoding="async"></p>
+<p>Near shore the organism is far more plentiful. Between Tampa Bay and Sanibel, it was about 20 times more abundant within 5 km of the coast than 20 to 30 km out.<span class="citation"><a href="#ref-brand2007">[8]</a></span></p>
+</section>
+<section id="are-blooms-getting-worse" class="level2">
+<h2 data-anchor-id="are-blooms-getting-worse">Are blooms getting worse?</h2>
+<p>The studies do not fully agree. Brand and Compton found <em>K. brevis</em> 13 to 18 times more abundant in 1994 to 2002 than in 1954 to 1963, and proposed that added nutrients from a growing population were the most likely cause.<span class="citation"><a href="#ref-brand2007">[8]</a></span> Most of the large blooms in a severity index reaching back to 1953 came after 1994, but its authors caution that better sampling may explain some of the difference.<span class="citation"><a href="#ref-stumpf2022">[9]</a></span> A later analysis using that index found blooms more severe since the mid-1990s and lasting four to five months longer, with links to warmer water and to the flow and nitrogen load of the Caloosahatchee River. It also notes that other studies have found little connection between blooms and nutrients from estuaries.<span class="citation"><a href="#ref-glibert2025">[10]</a></span></p>
+</section>
+<section id="health-and-wildlife" class="level2">
+<h2 data-anchor-id="health-and-wildlife">Health and wildlife</h2>
+<p>People are exposed in two main ways. Eating contaminated shellfish causes neurotoxic shellfish poisoning (NSP), with stomach and nerve symptoms. Breathing the toxins, which enter the air when waves break the fragile cells open, irritates the eyes and airways.<span class="citation"><a href="#ref-kirkpatrick2004">[3]</a></span>, <span class="citation"><a href="#ref-stumpf2022">[9]</a></span> Onshore winds carry the spray to the beach. For most people the irritation passes quickly after leaving the beach or going into air conditioning, but people with asthma are more susceptible.<span class="citation"><a href="#ref-kirkpatrick2004">[3]</a></span>, <span class="citation"><a href="#ref-kirkpatrick2008">[11]</a></span> The wider health effects of breathing these aerosols are less clear, because few studies have measured the toxins in the air directly.<span class="citation"><a href="#ref-lim2023">[12]</a></span></p>
+<p>Blooms kill fish, marine mammals and sea turtles.<span class="citation"><a href="#ref-stumpf2022">[9]</a></span> The danger can outlast the visible bloom. Brevetoxins can build up in fish and seagrass, and this explained deaths of dolphins and manatees at times when water surveys found only low concentrations of <em>K. brevis</em>.<span class="citation"><a href="#ref-flewelling2005">[13]</a></span></p>
+<p>As decaying algae sink, they can use up the oxygen near the bottom. On the West Florida Shelf, low-oxygen events coincided with major blooms in 2005, 2014 and 2018, and the evidence suggests, without proving, that the blooms contributed.<span class="citation"><a href="#ref-turley2022">[7]</a></span></p>
+</section>
+<section id="history" class="level2">
+<h2 data-anchor-id="history">History</h2>
+<section id="before-the-cause-was-known" class="level3">
+<h3 data-anchor-id="before-the-cause-was-known">Before the cause was known</h3>
+<p>Red tide on this coast is not new. Fish kills in the Gulf that could be attributed to <em>K. brevis</em> date to 1528.<span class="citation"><a href="#ref-stumpf2022">[9]</a></span> Large fish kills were recorded off Florida, Texas or Mexico in 1648, 1792, 1844 and in many years afterward, although no one then knew the cause.<span class="citation"><a href="#ref-steidinger2009">[2]</a></span> An early resident of Manatee County recalled that in 1844 “a widespread destruction of all sorts of saltwater animal life occurred.”<span class="citation"><a href="#ref-feinstein1955red">[6]</a></span> The first well documented bloom is also dated to that year,<span class="citation"><a href="#ref-turley2022">[7]</a></span> and reports of respiratory irritation were first linked to these events in 1875.<span class="citation"><a href="#ref-turley2022">[7]</a></span></p>
+<p>The outbreak of 1880 left detailed accounts. It began just after a severe August hurricane, and dead fish were reported from Tampa Bay south to the Florida Keys and the Tortugas.<span class="citation"><a href="#ref-feinstein1955red">[6]</a></span> People fell ill after eating oysters. Around Tampa Bay, one witness reported that “the oyster saloons here were obliged to close, as the oysters came near killing several people.”<span class="citation"><a href="#ref-steidinger2009">[2]</a></span> In 1916, as fish died along the coast from Boca Grande to Marco, an observer wrote that the air “was charged with a suffocating gas” that irritated the air passages and produced the symptoms of colds.<span class="citation"><a href="#ref-feinstein1955red">[6]</a></span>, <span class="citation"><a href="#ref-steidinger2009">[2]</a></span> Further outbreaks were reported in 1924 and 1932.<span class="citation"><a href="#ref-feinstein1955red">[6]</a></span></p>
+</section>
+<section id="the-1946-to-1947-red-tide" class="level3">
+<h3 data-anchor-id="the-1946-to-1947-red-tide">The 1946 to 1947 red tide</h3>
+<p>Mackerel fishermen noticed dead fish and turtles in streaks of discolored water 10 to 14 miles off Naples on November 20, 1946. The kill then moved north and toward shore. By January, dead fish at Fort Myers exceeded 170 for each foot of beach, and residents of Captiva Island were coughing from an odorless but stinging gas that came with the surf.<span class="citation"><a href="#ref-feinstein1955red">[6]</a></span> The bloom lasted the better part of a year, reached 56 million cells per liter and ranks among the worst on record for its duration and fish kills.<span class="citation"><a href="#ref-steidinger2009">[2]</a></span></p>
+<p>It was also the turning point for research. Charles Davis described the organism from this bloom in 1948, naming it <em>Gymnodinium breve</em>, and modern study of Florida’s red tide began.<span class="citation"><a href="#ref-steidinger2009">[2]</a></span></p>
+</section>
+<section id="building-a-record" class="level3">
+<h3 data-anchor-id="building-a-record">Building a record</h3>
+<p>Feinstein and colleagues assembled the earlier outbreaks from newspapers, scientific accounts and other reports, while noting that many, especially before 1947, were probably never recorded.<span class="citation"><a href="#ref-feinstein1955red">[6]</a></span> Regular sampling followed in late 1953.<span class="citation"><a href="#ref-stumpf2022">[9]</a></span> The record that resulted has holes. There were no samples from fall 1964 to spring 1966 or from spring 1968 to spring 1971, and some notable later blooms were sampled for only two months. Sampling remained intermittent and often driven by events until the mid-1990s, when it became more systematic.<span class="citation"><a href="#ref-stumpf2022">[9]</a></span></p>
+<p>Even with those gaps, the record shows something unusual. Harmful blooms occur around the world, but according to Steidinger, nowhere else are blooms caused by dinoflagellates as frequent or as long lasting as those of <em>K. brevis</em> along Florida’s west coast.<span class="citation"><a href="#ref-steidinger2009">[2]</a></span></p>
+</section>
+</section>
+</section>
+<section id="data" class="level1">
+<h1>Data</h1>
+<section id="source" class="level2">
+<h2 data-anchor-id="source">Source</h2>
+<p>The records come from the <a href="https://www.ncei.noaa.gov/products/harmful-algal-blooms-observing-system">Harmful Algal BloomS Observing System</a> (HABSOS), which NOAA’s National Centers for Environmental Information (NCEI) maintains. HABSOS began as a pilot project in 2001 and combines <em>K. brevis</em> cell counts and related environmental measurements submitted by partners around the Gulf of Mexico.</p>
+<p>For Florida, the core of the record is the state’s HAB monitoring database, kept by the Florida Fish and Wildlife Conservation Commission’s Fish and Wildlife Research Institute (FWRI). Steidinger and others describe it as built from state and federal agencies, universities, private laboratories and other sources, including volunteers.<span class="citation"><a href="#ref-steidinger2008gis">[14]</a></span> Regular sampling of blooms began in late 1953.<span class="citation"><a href="#ref-stumpf2022">[9]</a></span></p>
+</section>
+<section id="water-sampling" class="level2">
+<h2 data-anchor-id="water-sampling">Water Sampling</h2>
+<p>Samples are collected by bucket or by a rosette of bottles. Those that cannot reach a lab within a day are preserved, and the <em>K. brevis</em> cells are counted under a microscope.<span class="citation"><a href="#ref-stumpf2003">[15]</a></span> A count therefore takes time. In the early years of NOAA’s bloom bulletins, results from state monitoring typically arrived two to seven days after collection.<span class="citation"><a href="#ref-stumpf2003">[15]</a></span></p>
+<section id="what-is-in-it" class="level3">
+<h3 data-anchor-id="what-is-in-it">What is in it</h3>
+<p>Each record is a water sample with a location, date, depth and <em>K. brevis</em> cell count. Some also carry salinity and water temperature, but only about half of the samples used here do. HABSOS groups the counts into categories:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Cells per liter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Not observed</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Very low</td>
+<td>Fewer than 10,000</td>
+</tr>
+<tr class="odd">
+<td>Low</td>
+<td>10,000 to 99,999</td>
+</tr>
+<tr class="even">
+<td>Medium</td>
+<td>100,000 to 999,999</td>
+</tr>
+<tr class="odd">
+<td>High</td>
+<td>1,000,000 or more</td>
+</tr>
+</tbody>
+</table>
+<p>This post uses the samples from Tampa Bay to Naples, about 164,000 of them from 1953 through 2026. Records through 2023 come from a download made in April 2024, and records from 2024 on from a download made on December 31, 2026. The newer file is missing most of 2022 and 2023.</p>
+</section>
+<section id="limitations" class="level3">
+<h3 data-anchor-id="limitations">Limitations</h3>
+<p>The samples were not collected to a fixed plan. Much of the sampling responds to blooms already under way, in order to find them and to close shellfish harvesting areas, and so it favors inshore and surface water.<span class="citation"><a href="#ref-steidinger2008gis">[14]</a></span> Effort has also changed a great deal. Across Florida, an average of 867 samples a year were collected from 1954 to 1994, and 2,929 a year from 1995 to 2003.<span class="citation"><a href="#ref-steidinger2008gis">[14]</a></span></p>
+<p>Researchers have handled this in different ways. Steidinger and others warn that the database cannot be used to assess whether blooms have become more frequent or intense.<span class="citation"><a href="#ref-steidinger2008gis">[14]</a></span> Brand and Compton concluded that <em>K. brevis</em> had become more abundant, after restricting the comparison to the better-sampled periods of 1954 to 1963 and 1994 to 2002.<span class="citation"><a href="#ref-brand2007">[8]</a></span> Turley and others grouped the counts by month and latitude to remove some of the bias from irregular sampling.<span class="citation"><a href="#ref-turley2022">[7]</a></span></p>
+</section>
+</section>
+</section>
+<section id="results" class="level1">
+<h1>Results</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="sw-red-tide.gif" class="img-fluid figure-img" style="width:80.0%" loading="lazy" decoding="async" alt="Animated yearly map of red tide sampling sites along the southwest Florida coast, colored by Karenia brevis level."></p>
+<figcaption><em>Karenia brevis</em> samples from Tampa Bay to Naples, 1953 to 2026. Each dot is a sampling site, colored by its highest reading that year. Sampling has been very uneven, so a sparse year does not mean there was no red tide. Data: NOAA HABSOS.</figcaption>
+</figure>
+</div>
+<p>In each frame, a dot marks a sampling site and its color shows the highest category recorded there that year. Gray dots are sites that were sampled without finding <em>K. brevis</em>. Blank water means that no sample was taken, not that there was no red tide. The sample count in each frame shows how much the effort varies: there are none at all for 1970.</p>
+</section>
+<section id="satellites" class="level1">
+<h1>Satellites</h1>
+<p>Water samples say what is in the water at one spot. Satellites add the wide view. The Coastal Zone Color Scanner, an early satellite sensor, first showed a major <em>K. brevis</em> bloom from space in 1978, and NOAA began using ocean color imagery in its red tide bulletins in 1999.<span class="citation"><a href="#ref-stumpf2003">[15]</a></span></p>
+<section id="a-recent-example" class="level2">
+<h2 data-anchor-id="a-recent-example">A recent example</h2>
+<p><img src="swfl_satellite_20230306.png" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Two maps of the coast from Tampa Bay to Naples on March 6, 2023: satellite chlorophyll beside water samples colored by Karenia brevis level."></p>
+<p>March 6, 2023, during the 2022 to 2023 red tide, was a clear day with heavy sampling. Of 70 samples in the mapped area, 33 held medium or high levels of <em>K. brevis</em>. The satellite shows a band rich in chlorophyll along the whole coast, but chlorophyll comes from all algae, and coastal water is often high in it. The image shows where algae were plentiful; the samples show where <em>K. brevis</em> was among them.</p>
+</section>
+<section id="what-is-used-now" class="level2">
+<h2 data-anchor-id="what-is-used-now">What is used now</h2>
+<p>NOAA’s National Centers for Coastal Ocean Science (NCCOS) processes <a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/florida-satellite-imagery/">imagery for Florida</a> from the European Sentinel-3 satellites, with pixels 300 m across. Two of the <a href="https://coastalscience.noaa.gov/science-areas/habs/hab-monitoring-system/more-information/">products</a> are most useful for red tide:</p>
+<ul>
+<li><strong>Relative fluorescence</strong> picks up the faint red glow given off by algae.</li>
+<li><strong>Chlorophyll anomaly</strong> highlights water with more chlorophyll than its average over the previous two months, which can signal a new bloom.</li>
+</ul>
+</section>
+<section id="how-satellites-and-samples-work-together" class="level2">
+<h2 data-anchor-id="how-satellites-and-samples-work-together">How satellites and samples work together</h2>
+<p>Neither is enough alone. A satellite cannot tell species apart, so samples are needed to confirm that a bright patch is <em>K. brevis</em>. The imagery, in turn, can show where to look. In January 2000, after a fish kill in the Florida Keys, an image pointed to an area northwest of Key West, and samples taken there confirmed a bloom. That October, imagery led to the first systematic sampling south of Sanibel.<span class="citation"><a href="#ref-stumpf2003">[15]</a></span> NOAA’s imagery pages lay recent cell counts over the satellite picture, so the two can be read together.</p>
+</section>
+<section id="how-this-feeds-the-forecasts" class="level2">
+<h2 data-anchor-id="how-this-feeds-the-forecasts">How this feeds the forecasts</h2>
+<p>The <a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/">Gulf Coast forecast</a> offers several products. Satellite imagery shows where a bloom is and how far it reaches. The <a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/faqs/">respiratory forecast</a> for individual beaches is built differently: it combines recent cell counts with forecast winds, and it drops laboratory counts more than six days old. A beach that has not been sampled lately is therefore a gap that the satellite does not fill.</p>
+</section>
+<section id="limits" class="level2">
+<h2 data-anchor-id="limits">Limits</h2>
+<p>The satellite sees only surface water, is blocked by clouds and is unlikely to pick up blooms within 300 m of shore, which is where people swim. A patchy bloom can also make a sample from a single point disagree with a pixel that averages a much larger area. In an early test from 1999 to 2001, using an older sensor, chlorophyll anomaly flags correctly identified bloom and non-bloom conditions along the west coast 75% of the time.<span class="citation"><a href="#ref-stumpf2003">[15]</a></span></p>
+</section>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>Interest in harmful algal blooms has grown, in part because of questions about how a warming climate will change them. The links are still being worked out, and a major review found the evidence limited and often conflicting.<span class="citation"><a href="#ref-wells2015">[16]</a></span> For Florida, one recent analysis ties longer and more severe blooms to warmer water and to nutrients from rivers.<span class="citation"><a href="#ref-glibert2025">[10]</a></span> The stakes reach the dinner table, since blooms can contaminate shellfish, kill fish and pass toxins up the food chain.<span class="citation"><a href="#ref-brand2012">[4]</a></span>, <span class="citation"><a href="#ref-flewelling2005">[13]</a></span></p>
+<p>The problem is also global. The UNESCO Intergovernmental Oceanographic Commission and the Food and Agriculture Organization of the United Nations sponsor an <a href="https://hab.ioc-unesco.org/">intergovernmental panel on harmful algal blooms</a>, and the <a href="https://issha.org/">International Society for the Study of Harmful Algae</a> brings researchers together. Florida’s red tide has relatives elsewhere. Blooms of other <em>Karenia</em> species have been reported in Japan, Hong Kong, New Zealand, South Africa and Kuwait, among other places.<span class="citation"><a href="#ref-brand2012">[4]</a></span></p>
+<p>In 2026, the southwest coast of Florida was spared. The samples from Tampa Bay to Naples showed no <em>K. brevis</em> at bloom levels, although the Panhandle was not so fortunate. A quiet year is a good time to appreciate what stands behind that sentence: decades of people filling bottles from boats and beaches and counting cells under a microscope, often when there was nothing to find. Those zeros matter as much as the outbreaks, because they are how anyone knows what normal looks like.</p>
+<p>Thank you for reading.</p>
+</section>
+<section id="acknowledgements" class="level1">
+<h1>Acknowledgements</h1>
+<p>This blog post was made possible thanks to:</p>
+<ul>
+<li><p><a href="https://www.ncei.noaa.gov/maps/habsos/maps.htm">Harmful Algal BloomS Observing System</a></p></li>
+<li><p><a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-of-mexico/">Gulf of Mexico Harmful Algal Bloom Forecast</a></p></li>
+<li><p><a href="https://visitbeaches.org">MOTE Beach Conditions Reporting System</a></p></li>
+</ul>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-heisler2008" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[1]
+</div>
+<div class="csl-right-inline">
+J. Heisler <em>et al.</em>, “Eutrophication and harmful algal blooms: A scientific consensus,” <em>Harmful Algae</em>, vol.&nbsp;8, no. 1, pp.&nbsp;3–13, 2008, doi: <a href="https://doi.org/10.1016/j.hal.2008.08.006">10.1016/j.hal.2008.08.006</a>.
+</div>
+</div>
+<div id="ref-steidinger2009" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[2]
+</div>
+<div class="csl-right-inline">
+K. A. Steidinger, “Historical perspective on <em>Karenia brevis</em> red tide research in the Gulf of Mexico,” <em>Harmful Algae</em>, vol.&nbsp;8, no. 4, pp.&nbsp;549–561, Mar.&nbsp;2009, doi: <a href="https://doi.org/10.1016/j.hal.2008.11.009">10.1016/j.hal.2008.11.009</a>.
+</div>
+</div>
+<div id="ref-kirkpatrick2004" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[3]
+</div>
+<div class="csl-right-inline">
+B. Kirkpatrick <em>et al.</em>, “Literature review of Florida red tide: implications for human health effects,” <em>Harmful Algae</em>, vol.&nbsp;3, no. 2, pp.&nbsp;99–115, 2004, doi: <a href="https://doi.org/10.1016/j.hal.2003.08.005">10.1016/j.hal.2003.08.005</a>.
+</div>
+</div>
+<div id="ref-brand2012" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[4]
+</div>
+<div class="csl-right-inline">
+L. E. Brand, L. Campbell, and E. Bresnan, “<em>Karenia</em>: The biology and ecology of a toxic genus,” <em>Harmful Algae</em>, vol.&nbsp;14, pp.&nbsp;156–178, 2012, doi: <a href="https://doi.org/10.1016/j.hal.2011.10.020">10.1016/j.hal.2011.10.020</a>.
+</div>
+</div>
+<div id="ref-magana2006" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[5]
+</div>
+<div class="csl-right-inline">
+H. A. Magaña and T. A. Villareal, “The effect of environmental factors on the growth rate of <em>Karenia brevis</em> (Davis) G. Hansen and Moestrup,” <em>Harmful Algae</em>, vol.&nbsp;5, no. 2, pp.&nbsp;192–198, 2006, doi: <a href="https://doi.org/10.1016/j.hal.2005.07.003">10.1016/j.hal.2005.07.003</a>.
+</div>
+</div>
+<div id="ref-feinstein1955red" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[6]
+</div>
+<div class="csl-right-inline">
+A. Feinstein, A. R. Ceurvels, R. F. Hutton, E. Snoek, and F. W. Smith, “Red tide outbreaks off the Florida west coast,” <em>RED</em>, vol.&nbsp;55, p.&nbsp;15, 1955.
+</div>
+</div>
+<div id="ref-turley2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[7]
+</div>
+<div class="csl-right-inline">
+B. D. Turley, M. Karnauskas, M. D. Campbell, D. S. Hanisko, and C. R. Kelble, “Relationships between blooms of <em>Karenia</em> <em>Brevis</em> and hypoxia across the West Florida Shelf,” <em>Harmful Algae</em>, vol.&nbsp;114, p.&nbsp;102223, May 2022, doi: <a href="https://doi.org/10.1016/j.hal.2022.102223">10.1016/j.hal.2022.102223</a>. [Online]. Available: <a href="https://www.sciencedirect.com/science/article/pii/S1568988322000518" class="uri">https://www.sciencedirect.com/science/article/pii/S1568988322000518</a>. [Accessed: 24-Apr-2024]
+</div>
+</div>
+<div id="ref-brand2007" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[8]
+</div>
+<div class="csl-right-inline">
+L. E. Brand and A. Compton, “Long-term increase in <em>Karenia brevis</em> abundance along the Southwest Florida Coast,” <em>Harmful Algae</em>, vol.&nbsp;6, no. 2, pp.&nbsp;232–252, 2007, doi: <a href="https://doi.org/10.1016/j.hal.2006.08.005">10.1016/j.hal.2006.08.005</a>.
+</div>
+</div>
+<div id="ref-stumpf2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[9]
+</div>
+<div class="csl-right-inline">
+R. P. Stumpf <em>et al.</em>, “Quantifying Karenia brevis bloom severity and respiratory irritation impact along the shoreline of Southwest Florida,” <em>PLOS ONE</em>, vol.&nbsp;17, no. 1, p.&nbsp;e0260755, Jan.&nbsp;2022, doi: <a href="https://doi.org/10.1371/journal.pone.0260755">10.1371/journal.pone.0260755</a>. [Online]. Available: <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0260755" class="uri">https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0260755</a>. [Accessed: 24-Apr-2024]
+</div>
+</div>
+<div id="ref-glibert2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[10]
+</div>
+<div class="csl-right-inline">
+P. M. Glibert, C. A. Heil, and M. Li, “More sustained, more severe blooms and shifting monthly patterns of the toxigenic dinoflagellate <em>Karenia brevis</em> on the West Florida Shelf,” <em>Harmful Algae</em>, vol.&nbsp;150, p.&nbsp;102967, 2025, doi: <a href="https://doi.org/10.1016/j.hal.2025.102967">10.1016/j.hal.2025.102967</a>.
+</div>
+</div>
+<div id="ref-kirkpatrick2008" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[11]
+</div>
+<div class="csl-right-inline">
+B. Kirkpatrick <em>et al.</em>, “Florida Red Tide and Human Health: A Pilot Beach Conditions Reporting System to Minimize Human Exposure,” <em>Science of the Total Environment</em>, vol.&nbsp;402, no. 1, pp.&nbsp;1–8, 2008, doi: <a href="https://doi.org/10.1016/j.scitotenv.2008.03.032">10.1016/j.scitotenv.2008.03.032</a>.
+</div>
+</div>
+<div id="ref-lim2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[12]
+</div>
+<div class="csl-right-inline">
+C. C. Lim <em>et al.</em>, “Harmful algal bloom aerosols and human health,” <em>eBioMedicine</em>, vol.&nbsp;93, p.&nbsp;104604, 2023, doi: <a href="https://doi.org/10.1016/j.ebiom.2023.104604">10.1016/j.ebiom.2023.104604</a>.
+</div>
+</div>
+<div id="ref-flewelling2005" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[13]
+</div>
+<div class="csl-right-inline">
+L. J. Flewelling <em>et al.</em>, “Red tides and marine mammal mortalities,” <em>Nature</em>, vol.&nbsp;435, no. 7043, pp.&nbsp;755–756, 2005, doi: <a href="https://doi.org/10.1038/nature435755a">10.1038/nature435755a</a>.
+</div>
+</div>
+<div id="ref-steidinger2008gis" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[14]
+</div>
+<div class="csl-right-inline">
+K. A. Steidinger, J. A. Tustison, R. H. Weisberg, A. Barth, and C. A. Heil, “Retrospective GIS analyses of the Florida red tide database,” in <em>Proceedings of the 12th International Conference on Harmful Algae</em>, Copenhagen: ISSHA and IOC of UNESCO, 2008, pp.&nbsp;93–96.
+</div>
+</div>
+<div id="ref-stumpf2003" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[15]
+</div>
+<div class="csl-right-inline">
+R. P. Stumpf <em>et al.</em>, “Monitoring <em>Karenia brevis</em> blooms in the Gulf of Mexico using satellite ocean color imagery and other data,” <em>Harmful Algae</em>, vol.&nbsp;2, no. 2, pp.&nbsp;147–160, 2003, doi: <a href="https://doi.org/10.1016/S1568-9883(02)00083-5">10.1016/S1568-9883(02)00083-5</a>.
+</div>
+</div>
+<div id="ref-wells2015" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[16]
+</div>
+<div class="csl-right-inline">
+M. L. Wells <em>et al.</em>, “Harmful algal blooms and climate change: Learning from the past and present to forecast the future,” <em>Harmful Algae</em>, vol.&nbsp;49, pp.&nbsp;68–93, 2015, doi: <a href="https://doi.org/10.1016/j.hal.2015.07.009">10.1016/j.hal.2015.07.009</a>.
+</div>
+</div>
+<div id="ref-R-base" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[17]
+</div>
+<div class="csl-right-inline">
+R Core Team, <em>R: A language and environment for statistical computing</em>. Vienna, Austria: R Foundation for Statistical Computing, 2024 [Online]. Available: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>
+</div>
+</div>
+<div id="ref-R-blogdown" class="csl-entry" role="listitem">
+<div class="csl-left-margin">
+[18]
+</div>
+<div class="csl-right-inline">
+Y. Xie, C. Dervieux, and A. Presmanes Hill, <em>Blogdown: Create blogs and websites with r markdown</em>. 2024 [Online]. Available: <a href="https://github.com/rstudio/blogdown" class="uri">https://github.com/rstudio/blogdown</a>
+</div>
+</div>
+</div>
+</section>
+<section id="disclaimer" class="level1">
+<h1>Disclaimer</h1>
+<p>The views, analysis and conclusions presented within this paper represent the author’s alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.</p>
+</section>
+<section id="reproducibility" class="level1">
+<h1>Reproducibility</h1>
+<pre><code>─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.3.2 (2023-10-31)
+ os       macOS Monterey 12.5.1
+ system   x86_64, darwin20
+ ui       X11
+ language (EN)
+ collate  en_US.UTF-8
+ ctype    en_US.UTF-8
+ tz       America/New_York
+ date     2024-04-24
+ pandoc   3.1.1 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/ (via rmarkdown)
+
+─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ package     * version date (UTC) lib source
+ blogdown    * 1.19    2024-02-01 [1] CRAN (R 4.3.2)
+ bookdown      0.39    2024-04-15 [1] CRAN (R 4.3.2)
+ bslib         0.7.0   2024-03-29 [1] CRAN (R 4.3.2)
+ cachem        1.0.8   2023-05-01 [1] CRAN (R 4.3.0)
+ cli           3.6.2   2023-12-11 [1] CRAN (R 4.3.0)
+ codetools     0.2-19  2023-02-01 [1] CRAN (R 4.3.2)
+ colorspace    2.1-0   2023-01-23 [1] CRAN (R 4.3.0)
+ devtools    * 2.4.5   2022-10-11 [1] CRAN (R 4.3.0)
+ digest        0.6.35  2024-03-11 [1] CRAN (R 4.3.2)
+ dplyr         1.1.4   2023-11-17 [1] CRAN (R 4.3.0)
+ ellipsis      0.3.2   2021-04-29 [1] CRAN (R 4.3.0)
+ evaluate      0.23    2023-11-01 [1] CRAN (R 4.3.0)
+ fansi         1.0.6   2023-12-08 [1] CRAN (R 4.3.0)
+ farver        2.1.1   2022-07-06 [1] CRAN (R 4.3.0)
+ fastmap       1.1.1   2023-02-24 [1] CRAN (R 4.3.0)
+ fs            1.6.3   2023-07-20 [1] CRAN (R 4.3.0)
+ generics      0.1.3   2022-07-05 [1] CRAN (R 4.3.0)
+ ggplot2     * 3.5.0   2024-02-23 [1] CRAN (R 4.3.2)
+ ggthemes    * 5.1.0   2024-02-10 [1] CRAN (R 4.3.2)
+ glue          1.7.0   2024-01-09 [1] CRAN (R 4.3.0)
+ gtable        0.3.4   2023-08-21 [1] CRAN (R 4.3.0)
+ highr         0.10    2022-12-22 [1] CRAN (R 4.3.0)
+ htmltools     0.5.8.1 2024-04-04 [1] CRAN (R 4.3.2)
+ htmlwidgets   1.6.4   2023-12-06 [1] CRAN (R 4.3.0)
+ httpuv        1.6.14  2024-01-26 [1] CRAN (R 4.3.2)
+ jquerylib     0.1.4   2021-04-26 [1] CRAN (R 4.3.0)
+ jsonlite      1.8.8   2023-12-04 [1] CRAN (R 4.3.0)
+ knitr         1.45    2023-10-30 [1] CRAN (R 4.3.0)
+ labeling      0.4.3   2023-08-29 [1] CRAN (R 4.3.0)
+ later         1.3.2   2023-12-06 [1] CRAN (R 4.3.0)
+ lifecycle     1.0.4   2023-11-07 [1] CRAN (R 4.3.0)
+ magrittr      2.0.3   2022-03-30 [1] CRAN (R 4.3.0)
+ memoise       2.0.1   2021-11-26 [1] CRAN (R 4.3.0)
+ mime          0.12    2021-09-28 [1] CRAN (R 4.3.0)
+ miniUI        0.1.1.1 2018-05-18 [1] CRAN (R 4.3.0)
+ munsell       0.5.1   2024-04-01 [1] CRAN (R 4.3.2)
+ pillar        1.9.0   2023-03-22 [1] CRAN (R 4.3.0)
+ pkgbuild      1.4.3   2023-12-10 [1] CRAN (R 4.3.0)
+ pkgconfig     2.0.3   2019-09-22 [1] CRAN (R 4.3.0)
+ pkgload       1.3.4   2024-01-16 [1] CRAN (R 4.3.0)
+ profvis       0.3.8   2023-05-02 [1] CRAN (R 4.3.0)
+ promises      1.2.1   2023-08-10 [1] CRAN (R 4.3.0)
+ purrr         1.0.2   2023-08-10 [1] CRAN (R 4.3.0)
+ R6            2.5.1   2021-08-19 [1] CRAN (R 4.3.0)
+ Rcpp          1.0.12  2024-01-09 [1] CRAN (R 4.3.0)
+ remotes       2.4.2.1 2023-07-18 [1] CRAN (R 4.3.0)
+ rlang         1.1.3   2024-01-10 [1] CRAN (R 4.3.0)
+ rmarkdown     2.26    2024-03-05 [1] CRAN (R 4.3.2)
+ rstudioapi    0.15.0  2023-07-07 [1] CRAN (R 4.3.0)
+ sass          0.4.9   2024-03-15 [1] CRAN (R 4.3.2)
+ scales        1.3.0   2023-11-28 [1] CRAN (R 4.3.0)
+ sessioninfo   1.2.2   2021-12-06 [1] CRAN (R 4.3.0)
+ shiny         1.8.0   2023-11-17 [1] CRAN (R 4.3.0)
+ stringi       1.8.3   2023-12-11 [1] CRAN (R 4.3.0)
+ stringr       1.5.1   2023-11-14 [1] CRAN (R 4.3.0)
+ tibble        3.2.1   2023-03-20 [1] CRAN (R 4.3.0)
+ tidyselect    1.2.0   2022-10-10 [1] CRAN (R 4.3.0)
+ urlchecker    1.0.1   2021-11-30 [1] CRAN (R 4.3.0)
+ usethis     * 2.2.3   2024-02-19 [1] CRAN (R 4.3.2)
+ utf8          1.2.4   2023-10-22 [1] CRAN (R 4.3.0)
+ vctrs         0.6.5   2023-12-01 [1] CRAN (R 4.3.0)
+ withr         3.0.0   2024-01-16 [1] CRAN (R 4.3.0)
+ xfun          0.43    2024-03-25 [1] CRAN (R 4.3.2)
+ xtable        1.8-4   2019-04-21 [1] CRAN (R 4.3.0)
+ yaml          2.3.8   2023-12-11 [1] CRAN (R 4.3.0)
+
+ [1] /Library/Frameworks/R.framework/Versions/4.3-x86_64/Resources/library
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/www\.robwiederstein\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><span class="copy">© 2021–2026 Rob Wiederstein</span><span class="sep"> · </span><span class="built-with">Built with <svg class="footer-heart" viewbox="0 0 16 16" width="1em" height="1em" fill="currentColor" role="img" aria-label="love"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"></path></svg> + <a href="https://quarto.org">Quarto</a></span></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

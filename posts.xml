@@ -5828,6 +5828,428 @@ Y. Xie, C. Dervieux, and A. Presmanes Hill, <em>Blogdown: Create blogs and websi
   <media:content url="https://www.robwiederstein.org/posts/2024-09-16-color-palette-selection-from-historic-maps/thumb.webp" medium="image" type="image/webp"/>
 </item>
 <item>
+  <title>Exploratory Analysis of Red Tides in Southwest Florida</title>
+  <dc:creator>Rob Wiederstein</dc:creator>
+  <link>https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/share_1200_630.jpg" class="img-fluid figure-img" alt="Light micrograph of two Karenia brevis cells"></p>
+<figcaption><em>Karenia brevis</em> under a light microscope. Photo: <a href="https://www.flickr.com/photos/myfwc/5807660623">FWC Fish and Wildlife Research Institute</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/2.0/">CC BY-NC-ND 2.0</a>.</figcaption>
+</figure>
+</div>
+<section id="overview" class="level1">
+<h1>Overview</h1>
+<p>Red tide is a recurring problem on Florida’s southwest coast. It is a bloom of <em>Karenia brevis</em>, a single-celled organism that produces nerve toxins. A bloom can kill fish, manatees, dolphins and sea turtles, make shellfish unsafe to eat and irritate the lungs of people on the beach. Blooms return in most years and often last many months.</p>
+<p>This post is a background on red tide from Tampa Bay to Naples. It reviews how blooms arise, their health effects and their history, and describes the water sampling record that begins in 1953. It ends with an animated map of that record, year by year, and what the record can and cannot show. It closes with the part that satellites play.</p>
+</section>
+<section id="background" class="level1">
+<h1>Background</h1>
+<p>A harmful algal bloom (HAB) is a buildup of algae that damages other life, whether through toxins, loss of oxygen or physical harm. “Red tide” is the common name for some of these blooms in the sea. Nutrient pollution is widely agreed to promote the development and persistence of many harmful blooms, although the causes differ from one species to another.<span class="citation">[1]</span></p>
+<section id="the-organism" class="level2">
+<h2 data-anchor-id="the-organism">The organism</h2>
+<p>The organism behind most of Florida’s red tides is <em>Karenia brevis</em>, a small, single-celled dinoflagellate without armor plating that makes its own food by photosynthesis.<span class="citation">[2]</span> It produces brevetoxins, nerve toxins that kill fish and other animals and can make people ill.<span class="citation">[3]</span>, <span class="citation">[4]</span> <em>K. brevis</em> is one species in the genus <em>Karenia</em>. Counts of the genus have grown as new species are described: at least 12 by one account and 15 by another, five of which occur in the Gulf of Mexico and can occur together.<span class="citation">[4]</span>, <span class="citation">[2]</span></p>
+<p><em>K. brevis</em> does best in salty water. It seldom thrives below a salinity of 24, which usually keeps blooms out of the upper reaches of estuaries such as Tampa Bay.<span class="citation">[2]</span> A culture taken from the Texas coast showed a similar need for high salinity.<span class="citation">[5]</span></p>
+</section>
+<section id="how-blooms-develop" class="level2">
+<h2 data-anchor-id="how-blooms-develop">How blooms develop</h2>
+<p>A bloom needs a seed population, and it passes through stages of initiation, growth, maintenance and termination. Off west Florida, blooms can start 18 to 74 km from shore and then be carried across the shelf and along the coast by winds and currents, although some stay offshore and never reach land.<span class="citation">[2]</span> <em>K. brevis</em> grows slowly, so physical processes that concentrate the cells are thought to be important.<span class="citation">[4]</span> Blooms are most common from late summer into winter.<span class="citation">[6]</span>, <span class="citation">[7]</span></p>
+<p>The National Centers for Coastal Ocean Science describes how a bloom reaches the beach: “During the early bloom period (typically each fall), Karenia brevis cells—which persist in the bottom waters offshore—can be moved onshore to the Southwest Florida coast by a process known as coastal upwelling. The graphics below demonstrate this process. Once near the coast, Karenia brevis cells can quickly reach levels that create a harmful algal bloom (HAB).”</p>
+<p><img src="https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/upwelling-graphic-scaled.webp" class="img-fluid" style="display: block; margin: auto;;width:90.0%" loading="lazy" decoding="async"></p>
+<p>Near shore the organism is far more plentiful. Between Tampa Bay and Sanibel, it was about 20 times more abundant within 5 km of the coast than 20 to 30 km out.<span class="citation">[8]</span></p>
+</section>
+<section id="are-blooms-getting-worse" class="level2">
+<h2 data-anchor-id="are-blooms-getting-worse">Are blooms getting worse?</h2>
+<p>The studies do not fully agree. Brand and Compton found <em>K. brevis</em> 13 to 18 times more abundant in 1994 to 2002 than in 1954 to 1963, and proposed that added nutrients from a growing population were the most likely cause.<span class="citation">[8]</span> Most of the large blooms in a severity index reaching back to 1953 came after 1994, but its authors caution that better sampling may explain some of the difference.<span class="citation">[9]</span> A later analysis using that index found blooms more severe since the mid-1990s and lasting four to five months longer, with links to warmer water and to the flow and nitrogen load of the Caloosahatchee River. It also notes that other studies have found little connection between blooms and nutrients from estuaries.<span class="citation">[10]</span></p>
+</section>
+<section id="health-and-wildlife" class="level2">
+<h2 data-anchor-id="health-and-wildlife">Health and wildlife</h2>
+<p>People are exposed in two main ways. Eating contaminated shellfish causes neurotoxic shellfish poisoning (NSP), with stomach and nerve symptoms. Breathing the toxins, which enter the air when waves break the fragile cells open, irritates the eyes and airways.<span class="citation">[3]</span>, <span class="citation">[9]</span> Onshore winds carry the spray to the beach. For most people the irritation passes quickly after leaving the beach or going into air conditioning, but people with asthma are more susceptible.<span class="citation">[3]</span>, <span class="citation">[11]</span> The wider health effects of breathing these aerosols are less clear, because few studies have measured the toxins in the air directly.<span class="citation">[12]</span></p>
+<p>Blooms kill fish, marine mammals and sea turtles.<span class="citation">[9]</span> The danger can outlast the visible bloom. Brevetoxins can build up in fish and seagrass, and this explained deaths of dolphins and manatees at times when water surveys found only low concentrations of <em>K. brevis</em>.<span class="citation">[13]</span></p>
+<p>As decaying algae sink, they can use up the oxygen near the bottom. On the West Florida Shelf, low-oxygen events coincided with major blooms in 2005, 2014 and 2018, and the evidence suggests, without proving, that the blooms contributed.<span class="citation">[7]</span></p>
+</section>
+<section id="history" class="level2">
+<h2 data-anchor-id="history">History</h2>
+<section id="before-the-cause-was-known" class="level3">
+<h3 data-anchor-id="before-the-cause-was-known">Before the cause was known</h3>
+<p>Red tide on this coast is not new. Fish kills in the Gulf that could be attributed to <em>K. brevis</em> date to 1528.<span class="citation">[9]</span> Large fish kills were recorded off Florida, Texas or Mexico in 1648, 1792, 1844 and in many years afterward, although no one then knew the cause.<span class="citation">[2]</span> An early resident of Manatee County recalled that in 1844 “a widespread destruction of all sorts of saltwater animal life occurred.”<span class="citation">[6]</span> The first well documented bloom is also dated to that year,<span class="citation">[7]</span> and reports of respiratory irritation were first linked to these events in 1875.<span class="citation">[7]</span></p>
+<p>The outbreak of 1880 left detailed accounts. It began just after a severe August hurricane, and dead fish were reported from Tampa Bay south to the Florida Keys and the Tortugas.<span class="citation">[6]</span> People fell ill after eating oysters. Around Tampa Bay, one witness reported that “the oyster saloons here were obliged to close, as the oysters came near killing several people.”<span class="citation">[2]</span> In 1916, as fish died along the coast from Boca Grande to Marco, an observer wrote that the air “was charged with a suffocating gas” that irritated the air passages and produced the symptoms of colds.<span class="citation">[6]</span>, <span class="citation">[2]</span> Further outbreaks were reported in 1924 and 1932.<span class="citation">[6]</span></p>
+</section>
+<section id="the-1946-to-1947-red-tide" class="level3">
+<h3 data-anchor-id="the-1946-to-1947-red-tide">The 1946 to 1947 red tide</h3>
+<p>Mackerel fishermen noticed dead fish and turtles in streaks of discolored water 10 to 14 miles off Naples on November 20, 1946. The kill then moved north and toward shore. By January, dead fish at Fort Myers exceeded 170 for each foot of beach, and residents of Captiva Island were coughing from an odorless but stinging gas that came with the surf.<span class="citation">[6]</span> The bloom lasted the better part of a year, reached 56 million cells per liter and ranks among the worst on record for its duration and fish kills.<span class="citation">[2]</span></p>
+<p>It was also the turning point for research. Charles Davis described the organism from this bloom in 1948, naming it <em>Gymnodinium breve</em>, and modern study of Florida’s red tide began.<span class="citation">[2]</span></p>
+</section>
+<section id="building-a-record" class="level3">
+<h3 data-anchor-id="building-a-record">Building a record</h3>
+<p>Feinstein and colleagues assembled the earlier outbreaks from newspapers, scientific accounts and other reports, while noting that many, especially before 1947, were probably never recorded.<span class="citation">[6]</span> Regular sampling followed in late 1953.<span class="citation">[9]</span> The record that resulted has holes. There were no samples from fall 1964 to spring 1966 or from spring 1968 to spring 1971, and some notable later blooms were sampled for only two months. Sampling remained intermittent and often driven by events until the mid-1990s, when it became more systematic.<span class="citation">[9]</span></p>
+<p>Even with those gaps, the record shows something unusual. Harmful blooms occur around the world, but according to Steidinger, nowhere else are blooms caused by dinoflagellates as frequent or as long lasting as those of <em>K. brevis</em> along Florida’s west coast.<span class="citation">[2]</span></p>
+</section>
+</section>
+</section>
+<section id="data" class="level1">
+<h1>Data</h1>
+<section id="source" class="level2">
+<h2 data-anchor-id="source">Source</h2>
+<p>The records come from the <a href="https://www.ncei.noaa.gov/products/harmful-algal-blooms-observing-system">Harmful Algal BloomS Observing System</a> (HABSOS), which NOAA’s National Centers for Environmental Information (NCEI) maintains. HABSOS began as a pilot project in 2001 and combines <em>K. brevis</em> cell counts and related environmental measurements submitted by partners around the Gulf of Mexico.</p>
+<p>For Florida, the core of the record is the state’s HAB monitoring database, kept by the Florida Fish and Wildlife Conservation Commission’s Fish and Wildlife Research Institute (FWRI). Steidinger and others describe it as built from state and federal agencies, universities, private laboratories and other sources, including volunteers.<span class="citation">[14]</span> Regular sampling of blooms began in late 1953.<span class="citation">[9]</span></p>
+</section>
+<section id="water-sampling" class="level2">
+<h2 data-anchor-id="water-sampling">Water Sampling</h2>
+<p>Samples are collected by bucket or by a rosette of bottles. Those that cannot reach a lab within a day are preserved, and the <em>K. brevis</em> cells are counted under a microscope.<span class="citation">[15]</span> A count therefore takes time. In the early years of NOAA’s bloom bulletins, results from state monitoring typically arrived two to seven days after collection.<span class="citation">[15]</span></p>
+<section id="what-is-in-it" class="level3">
+<h3 data-anchor-id="what-is-in-it">What is in it</h3>
+<p>Each record is a water sample with a location, date, depth and <em>K. brevis</em> cell count. Some also carry salinity and water temperature, but only about half of the samples used here do. HABSOS groups the counts into categories:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Cells per liter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Not observed</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Very low</td>
+<td>Fewer than 10,000</td>
+</tr>
+<tr class="odd">
+<td>Low</td>
+<td>10,000 to 99,999</td>
+</tr>
+<tr class="even">
+<td>Medium</td>
+<td>100,000 to 999,999</td>
+</tr>
+<tr class="odd">
+<td>High</td>
+<td>1,000,000 or more</td>
+</tr>
+</tbody>
+</table>
+<p>This post uses the samples from Tampa Bay to Naples, about 164,000 of them from 1953 through 2026. Records through 2023 come from a download made in April 2024, and records from 2024 on from a download made on December 31, 2026. The newer file is missing most of 2022 and 2023.</p>
+</section>
+<section id="limitations" class="level3">
+<h3 data-anchor-id="limitations">Limitations</h3>
+<p>The samples were not collected to a fixed plan. Much of the sampling responds to blooms already under way, in order to find them and to close shellfish harvesting areas, and so it favors inshore and surface water.<span class="citation">[14]</span> Effort has also changed a great deal. Across Florida, an average of 867 samples a year were collected from 1954 to 1994, and 2,929 a year from 1995 to 2003.<span class="citation">[14]</span></p>
+<p>Researchers have handled this in different ways. Steidinger and others warn that the database cannot be used to assess whether blooms have become more frequent or intense.<span class="citation">[14]</span> Brand and Compton concluded that <em>K. brevis</em> had become more abundant, after restricting the comparison to the better-sampled periods of 1954 to 1963 and 1994 to 2002.<span class="citation">[8]</span> Turley and others grouped the counts by month and latitude to remove some of the bias from irregular sampling.<span class="citation">[7]</span></p>
+</section>
+</section>
+</section>
+<section id="results" class="level1">
+<h1>Results</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/sw-red-tide.gif" class="img-fluid figure-img" style="width:80.0%" loading="lazy" decoding="async" alt="Animated yearly map of red tide sampling sites along the southwest Florida coast, colored by Karenia brevis level."></p>
+<figcaption><em>Karenia brevis</em> samples from Tampa Bay to Naples, 1953 to 2026. Each dot is a sampling site, colored by its highest reading that year. Sampling has been very uneven, so a sparse year does not mean there was no red tide. Data: NOAA HABSOS.</figcaption>
+</figure>
+</div>
+<p>In each frame, a dot marks a sampling site and its color shows the highest category recorded there that year. Gray dots are sites that were sampled without finding <em>K. brevis</em>. Blank water means that no sample was taken, not that there was no red tide. The sample count in each frame shows how much the effort varies: there are none at all for 1970.</p>
+</section>
+<section id="satellites" class="level1">
+<h1>Satellites</h1>
+<p>Water samples say what is in the water at one spot. Satellites add the wide view. The Coastal Zone Color Scanner, an early satellite sensor, first showed a major <em>K. brevis</em> bloom from space in 1978, and NOAA began using ocean color imagery in its red tide bulletins in 1999.<span class="citation">[15]</span></p>
+<section id="a-recent-example" class="level2">
+<h2 data-anchor-id="a-recent-example">A recent example</h2>
+<p><img src="https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/swfl_satellite_20230306.png" class="img-fluid" style="width:100.0%" loading="lazy" decoding="async" alt="Two maps of the coast from Tampa Bay to Naples on March 6, 2023: satellite chlorophyll beside water samples colored by Karenia brevis level."></p>
+<p>March 6, 2023, during the 2022 to 2023 red tide, was a clear day with heavy sampling. Of 70 samples in the mapped area, 33 held medium or high levels of <em>K. brevis</em>. The satellite shows a band rich in chlorophyll along the whole coast, but chlorophyll comes from all algae, and coastal water is often high in it. The image shows where algae were plentiful; the samples show where <em>K. brevis</em> was among them.</p>
+</section>
+<section id="what-is-used-now" class="level2">
+<h2 data-anchor-id="what-is-used-now">What is used now</h2>
+<p>NOAA’s National Centers for Coastal Ocean Science (NCCOS) processes <a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/florida-satellite-imagery/">imagery for Florida</a> from the European Sentinel-3 satellites, with pixels 300 m across. Two of the <a href="https://coastalscience.noaa.gov/science-areas/habs/hab-monitoring-system/more-information/">products</a> are most useful for red tide:</p>
+<ul>
+<li><strong>Relative fluorescence</strong> picks up the faint red glow given off by algae.</li>
+<li><strong>Chlorophyll anomaly</strong> highlights water with more chlorophyll than its average over the previous two months, which can signal a new bloom.</li>
+</ul>
+</section>
+<section id="how-satellites-and-samples-work-together" class="level2">
+<h2 data-anchor-id="how-satellites-and-samples-work-together">How satellites and samples work together</h2>
+<p>Neither is enough alone. A satellite cannot tell species apart, so samples are needed to confirm that a bright patch is <em>K. brevis</em>. The imagery, in turn, can show where to look. In January 2000, after a fish kill in the Florida Keys, an image pointed to an area northwest of Key West, and samples taken there confirmed a bloom. That October, imagery led to the first systematic sampling south of Sanibel.<span class="citation">[15]</span> NOAA’s imagery pages lay recent cell counts over the satellite picture, so the two can be read together.</p>
+</section>
+<section id="how-this-feeds-the-forecasts" class="level2">
+<h2 data-anchor-id="how-this-feeds-the-forecasts">How this feeds the forecasts</h2>
+<p>The <a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/">Gulf Coast forecast</a> offers several products. Satellite imagery shows where a bloom is and how far it reaches. The <a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/faqs/">respiratory forecast</a> for individual beaches is built differently: it combines recent cell counts with forecast winds, and it drops laboratory counts more than six days old. A beach that has not been sampled lately is therefore a gap that the satellite does not fill.</p>
+</section>
+<section id="limits" class="level2">
+<h2 data-anchor-id="limits">Limits</h2>
+<p>The satellite sees only surface water, is blocked by clouds and is unlikely to pick up blooms within 300 m of shore, which is where people swim. A patchy bloom can also make a sample from a single point disagree with a pixel that averages a much larger area. In an early test from 1999 to 2001, using an older sensor, chlorophyll anomaly flags correctly identified bloom and non-bloom conditions along the west coast 75% of the time.<span class="citation">[15]</span></p>
+</section>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>Interest in harmful algal blooms has grown, in part because of questions about how a warming climate will change them. The links are still being worked out, and a major review found the evidence limited and often conflicting.<span class="citation">[16]</span> For Florida, one recent analysis ties longer and more severe blooms to warmer water and to nutrients from rivers.<span class="citation">[10]</span> The stakes reach the dinner table, since blooms can contaminate shellfish, kill fish and pass toxins up the food chain.<span class="citation">[4]</span>, <span class="citation">[13]</span></p>
+<p>The problem is also global. The UNESCO Intergovernmental Oceanographic Commission and the Food and Agriculture Organization of the United Nations sponsor an <a href="https://hab.ioc-unesco.org/">intergovernmental panel on harmful algal blooms</a>, and the <a href="https://issha.org/">International Society for the Study of Harmful Algae</a> brings researchers together. Florida’s red tide has relatives elsewhere. Blooms of other <em>Karenia</em> species have been reported in Japan, Hong Kong, New Zealand, South Africa and Kuwait, among other places.<span class="citation">[4]</span></p>
+<p>In 2026, the southwest coast of Florida was spared. The samples from Tampa Bay to Naples showed no <em>K. brevis</em> at bloom levels, although the Panhandle was not so fortunate. A quiet year is a good time to appreciate what stands behind that sentence: decades of people filling bottles from boats and beaches and counting cells under a microscope, often when there was nothing to find. Those zeros matter as much as the outbreaks, because they are how anyone knows what normal looks like.</p>
+<p>Thank you for reading.</p>
+</section>
+<section id="acknowledgements" class="level1">
+<h1>Acknowledgements</h1>
+<p>This blog post was made possible thanks to:</p>
+<ul>
+<li><p><a href="https://www.ncei.noaa.gov/maps/habsos/maps.htm">Harmful Algal BloomS Observing System</a></p></li>
+<li><p><a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-of-mexico/">Gulf of Mexico Harmful Algal Bloom Forecast</a></p></li>
+<li><p><a href="https://visitbeaches.org">MOTE Beach Conditions Reporting System</a></p></li>
+</ul>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0">
+<div id="ref-heisler2008" class="csl-entry">
+<div class="csl-left-margin">
+[1]
+</div>
+<div class="csl-right-inline">
+J. Heisler <em>et al.</em>, “Eutrophication and harmful algal blooms: A scientific consensus,” <em>Harmful Algae</em>, vol.&nbsp;8, no. 1, pp.&nbsp;3–13, 2008, doi: <a href="https://doi.org/10.1016/j.hal.2008.08.006">10.1016/j.hal.2008.08.006</a>.
+</div>
+</div>
+<div id="ref-steidinger2009" class="csl-entry">
+<div class="csl-left-margin">
+[2]
+</div>
+<div class="csl-right-inline">
+K. A. Steidinger, “Historical perspective on <em>Karenia brevis</em> red tide research in the Gulf of Mexico,” <em>Harmful Algae</em>, vol.&nbsp;8, no. 4, pp.&nbsp;549–561, Mar.&nbsp;2009, doi: <a href="https://doi.org/10.1016/j.hal.2008.11.009">10.1016/j.hal.2008.11.009</a>.
+</div>
+</div>
+<div id="ref-kirkpatrick2004" class="csl-entry">
+<div class="csl-left-margin">
+[3]
+</div>
+<div class="csl-right-inline">
+B. Kirkpatrick <em>et al.</em>, “Literature review of Florida red tide: implications for human health effects,” <em>Harmful Algae</em>, vol.&nbsp;3, no. 2, pp.&nbsp;99–115, 2004, doi: <a href="https://doi.org/10.1016/j.hal.2003.08.005">10.1016/j.hal.2003.08.005</a>.
+</div>
+</div>
+<div id="ref-brand2012" class="csl-entry">
+<div class="csl-left-margin">
+[4]
+</div>
+<div class="csl-right-inline">
+L. E. Brand, L. Campbell, and E. Bresnan, “<em>Karenia</em>: The biology and ecology of a toxic genus,” <em>Harmful Algae</em>, vol.&nbsp;14, pp.&nbsp;156–178, 2012, doi: <a href="https://doi.org/10.1016/j.hal.2011.10.020">10.1016/j.hal.2011.10.020</a>.
+</div>
+</div>
+<div id="ref-magana2006" class="csl-entry">
+<div class="csl-left-margin">
+[5]
+</div>
+<div class="csl-right-inline">
+H. A. Magaña and T. A. Villareal, “The effect of environmental factors on the growth rate of <em>Karenia brevis</em> (Davis) G. Hansen and Moestrup,” <em>Harmful Algae</em>, vol.&nbsp;5, no. 2, pp.&nbsp;192–198, 2006, doi: <a href="https://doi.org/10.1016/j.hal.2005.07.003">10.1016/j.hal.2005.07.003</a>.
+</div>
+</div>
+<div id="ref-feinstein1955red" class="csl-entry">
+<div class="csl-left-margin">
+[6]
+</div>
+<div class="csl-right-inline">
+A. Feinstein, A. R. Ceurvels, R. F. Hutton, E. Snoek, and F. W. Smith, “Red tide outbreaks off the Florida west coast,” <em>RED</em>, vol.&nbsp;55, p.&nbsp;15, 1955.
+</div>
+</div>
+<div id="ref-turley2022" class="csl-entry">
+<div class="csl-left-margin">
+[7]
+</div>
+<div class="csl-right-inline">
+B. D. Turley, M. Karnauskas, M. D. Campbell, D. S. Hanisko, and C. R. Kelble, “Relationships between blooms of <em>Karenia</em> <em>Brevis</em> and hypoxia across the West Florida Shelf,” <em>Harmful Algae</em>, vol.&nbsp;114, p.&nbsp;102223, May 2022, doi: <a href="https://doi.org/10.1016/j.hal.2022.102223">10.1016/j.hal.2022.102223</a>. [Online]. Available: <a href="https://www.sciencedirect.com/science/article/pii/S1568988322000518" class="uri">https://www.sciencedirect.com/science/article/pii/S1568988322000518</a>. [Accessed: 24-Apr-2024]
+</div>
+</div>
+<div id="ref-brand2007" class="csl-entry">
+<div class="csl-left-margin">
+[8]
+</div>
+<div class="csl-right-inline">
+L. E. Brand and A. Compton, “Long-term increase in <em>Karenia brevis</em> abundance along the Southwest Florida Coast,” <em>Harmful Algae</em>, vol.&nbsp;6, no. 2, pp.&nbsp;232–252, 2007, doi: <a href="https://doi.org/10.1016/j.hal.2006.08.005">10.1016/j.hal.2006.08.005</a>.
+</div>
+</div>
+<div id="ref-stumpf2022" class="csl-entry">
+<div class="csl-left-margin">
+[9]
+</div>
+<div class="csl-right-inline">
+R. P. Stumpf <em>et al.</em>, “Quantifying Karenia brevis bloom severity and respiratory irritation impact along the shoreline of Southwest Florida,” <em>PLOS ONE</em>, vol.&nbsp;17, no. 1, p.&nbsp;e0260755, Jan.&nbsp;2022, doi: <a href="https://doi.org/10.1371/journal.pone.0260755">10.1371/journal.pone.0260755</a>. [Online]. Available: <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0260755" class="uri">https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0260755</a>. [Accessed: 24-Apr-2024]
+</div>
+</div>
+<div id="ref-glibert2025" class="csl-entry">
+<div class="csl-left-margin">
+[10]
+</div>
+<div class="csl-right-inline">
+P. M. Glibert, C. A. Heil, and M. Li, “More sustained, more severe blooms and shifting monthly patterns of the toxigenic dinoflagellate <em>Karenia brevis</em> on the West Florida Shelf,” <em>Harmful Algae</em>, vol.&nbsp;150, p.&nbsp;102967, 2025, doi: <a href="https://doi.org/10.1016/j.hal.2025.102967">10.1016/j.hal.2025.102967</a>.
+</div>
+</div>
+<div id="ref-kirkpatrick2008" class="csl-entry">
+<div class="csl-left-margin">
+[11]
+</div>
+<div class="csl-right-inline">
+B. Kirkpatrick <em>et al.</em>, “Florida Red Tide and Human Health: A Pilot Beach Conditions Reporting System to Minimize Human Exposure,” <em>Science of the Total Environment</em>, vol.&nbsp;402, no. 1, pp.&nbsp;1–8, 2008, doi: <a href="https://doi.org/10.1016/j.scitotenv.2008.03.032">10.1016/j.scitotenv.2008.03.032</a>.
+</div>
+</div>
+<div id="ref-lim2023" class="csl-entry">
+<div class="csl-left-margin">
+[12]
+</div>
+<div class="csl-right-inline">
+C. C. Lim <em>et al.</em>, “Harmful algal bloom aerosols and human health,” <em>eBioMedicine</em>, vol.&nbsp;93, p.&nbsp;104604, 2023, doi: <a href="https://doi.org/10.1016/j.ebiom.2023.104604">10.1016/j.ebiom.2023.104604</a>.
+</div>
+</div>
+<div id="ref-flewelling2005" class="csl-entry">
+<div class="csl-left-margin">
+[13]
+</div>
+<div class="csl-right-inline">
+L. J. Flewelling <em>et al.</em>, “Red tides and marine mammal mortalities,” <em>Nature</em>, vol.&nbsp;435, no. 7043, pp.&nbsp;755–756, 2005, doi: <a href="https://doi.org/10.1038/nature435755a">10.1038/nature435755a</a>.
+</div>
+</div>
+<div id="ref-steidinger2008gis" class="csl-entry">
+<div class="csl-left-margin">
+[14]
+</div>
+<div class="csl-right-inline">
+K. A. Steidinger, J. A. Tustison, R. H. Weisberg, A. Barth, and C. A. Heil, “Retrospective GIS analyses of the Florida red tide database,” in <em>Proceedings of the 12th International Conference on Harmful Algae</em>, Copenhagen: ISSHA and IOC of UNESCO, 2008, pp.&nbsp;93–96.
+</div>
+</div>
+<div id="ref-stumpf2003" class="csl-entry">
+<div class="csl-left-margin">
+[15]
+</div>
+<div class="csl-right-inline">
+R. P. Stumpf <em>et al.</em>, “Monitoring <em>Karenia brevis</em> blooms in the Gulf of Mexico using satellite ocean color imagery and other data,” <em>Harmful Algae</em>, vol.&nbsp;2, no. 2, pp.&nbsp;147–160, 2003, doi: <a href="https://doi.org/10.1016/S1568-9883(02)00083-5">10.1016/S1568-9883(02)00083-5</a>.
+</div>
+</div>
+<div id="ref-wells2015" class="csl-entry">
+<div class="csl-left-margin">
+[16]
+</div>
+<div class="csl-right-inline">
+M. L. Wells <em>et al.</em>, “Harmful algal blooms and climate change: Learning from the past and present to forecast the future,” <em>Harmful Algae</em>, vol.&nbsp;49, pp.&nbsp;68–93, 2015, doi: <a href="https://doi.org/10.1016/j.hal.2015.07.009">10.1016/j.hal.2015.07.009</a>.
+</div>
+</div>
+<div id="ref-R-base" class="csl-entry">
+<div class="csl-left-margin">
+[17]
+</div>
+<div class="csl-right-inline">
+R Core Team, <em>R: A language and environment for statistical computing</em>. Vienna, Austria: R Foundation for Statistical Computing, 2024 [Online]. Available: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>
+</div>
+</div>
+<div id="ref-R-blogdown" class="csl-entry">
+<div class="csl-left-margin">
+[18]
+</div>
+<div class="csl-right-inline">
+Y. Xie, C. Dervieux, and A. Presmanes Hill, <em>Blogdown: Create blogs and websites with r markdown</em>. 2024 [Online]. Available: <a href="https://github.com/rstudio/blogdown" class="uri">https://github.com/rstudio/blogdown</a>
+</div>
+</div>
+</div>
+</section>
+<section id="disclaimer" class="level1">
+<h1>Disclaimer</h1>
+<p>The views, analysis and conclusions presented within this paper represent the author’s alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.</p>
+</section>
+<section id="reproducibility" class="level1">
+<h1>Reproducibility</h1>
+<pre><code>─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.3.2 (2023-10-31)
+ os       macOS Monterey 12.5.1
+ system   x86_64, darwin20
+ ui       X11
+ language (EN)
+ collate  en_US.UTF-8
+ ctype    en_US.UTF-8
+ tz       America/New_York
+ date     2024-04-24
+ pandoc   3.1.1 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/ (via rmarkdown)
+
+─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ package     * version date (UTC) lib source
+ blogdown    * 1.19    2024-02-01 [1] CRAN (R 4.3.2)
+ bookdown      0.39    2024-04-15 [1] CRAN (R 4.3.2)
+ bslib         0.7.0   2024-03-29 [1] CRAN (R 4.3.2)
+ cachem        1.0.8   2023-05-01 [1] CRAN (R 4.3.0)
+ cli           3.6.2   2023-12-11 [1] CRAN (R 4.3.0)
+ codetools     0.2-19  2023-02-01 [1] CRAN (R 4.3.2)
+ colorspace    2.1-0   2023-01-23 [1] CRAN (R 4.3.0)
+ devtools    * 2.4.5   2022-10-11 [1] CRAN (R 4.3.0)
+ digest        0.6.35  2024-03-11 [1] CRAN (R 4.3.2)
+ dplyr         1.1.4   2023-11-17 [1] CRAN (R 4.3.0)
+ ellipsis      0.3.2   2021-04-29 [1] CRAN (R 4.3.0)
+ evaluate      0.23    2023-11-01 [1] CRAN (R 4.3.0)
+ fansi         1.0.6   2023-12-08 [1] CRAN (R 4.3.0)
+ farver        2.1.1   2022-07-06 [1] CRAN (R 4.3.0)
+ fastmap       1.1.1   2023-02-24 [1] CRAN (R 4.3.0)
+ fs            1.6.3   2023-07-20 [1] CRAN (R 4.3.0)
+ generics      0.1.3   2022-07-05 [1] CRAN (R 4.3.0)
+ ggplot2     * 3.5.0   2024-02-23 [1] CRAN (R 4.3.2)
+ ggthemes    * 5.1.0   2024-02-10 [1] CRAN (R 4.3.2)
+ glue          1.7.0   2024-01-09 [1] CRAN (R 4.3.0)
+ gtable        0.3.4   2023-08-21 [1] CRAN (R 4.3.0)
+ highr         0.10    2022-12-22 [1] CRAN (R 4.3.0)
+ htmltools     0.5.8.1 2024-04-04 [1] CRAN (R 4.3.2)
+ htmlwidgets   1.6.4   2023-12-06 [1] CRAN (R 4.3.0)
+ httpuv        1.6.14  2024-01-26 [1] CRAN (R 4.3.2)
+ jquerylib     0.1.4   2021-04-26 [1] CRAN (R 4.3.0)
+ jsonlite      1.8.8   2023-12-04 [1] CRAN (R 4.3.0)
+ knitr         1.45    2023-10-30 [1] CRAN (R 4.3.0)
+ labeling      0.4.3   2023-08-29 [1] CRAN (R 4.3.0)
+ later         1.3.2   2023-12-06 [1] CRAN (R 4.3.0)
+ lifecycle     1.0.4   2023-11-07 [1] CRAN (R 4.3.0)
+ magrittr      2.0.3   2022-03-30 [1] CRAN (R 4.3.0)
+ memoise       2.0.1   2021-11-26 [1] CRAN (R 4.3.0)
+ mime          0.12    2021-09-28 [1] CRAN (R 4.3.0)
+ miniUI        0.1.1.1 2018-05-18 [1] CRAN (R 4.3.0)
+ munsell       0.5.1   2024-04-01 [1] CRAN (R 4.3.2)
+ pillar        1.9.0   2023-03-22 [1] CRAN (R 4.3.0)
+ pkgbuild      1.4.3   2023-12-10 [1] CRAN (R 4.3.0)
+ pkgconfig     2.0.3   2019-09-22 [1] CRAN (R 4.3.0)
+ pkgload       1.3.4   2024-01-16 [1] CRAN (R 4.3.0)
+ profvis       0.3.8   2023-05-02 [1] CRAN (R 4.3.0)
+ promises      1.2.1   2023-08-10 [1] CRAN (R 4.3.0)
+ purrr         1.0.2   2023-08-10 [1] CRAN (R 4.3.0)
+ R6            2.5.1   2021-08-19 [1] CRAN (R 4.3.0)
+ Rcpp          1.0.12  2024-01-09 [1] CRAN (R 4.3.0)
+ remotes       2.4.2.1 2023-07-18 [1] CRAN (R 4.3.0)
+ rlang         1.1.3   2024-01-10 [1] CRAN (R 4.3.0)
+ rmarkdown     2.26    2024-03-05 [1] CRAN (R 4.3.2)
+ rstudioapi    0.15.0  2023-07-07 [1] CRAN (R 4.3.0)
+ sass          0.4.9   2024-03-15 [1] CRAN (R 4.3.2)
+ scales        1.3.0   2023-11-28 [1] CRAN (R 4.3.0)
+ sessioninfo   1.2.2   2021-12-06 [1] CRAN (R 4.3.0)
+ shiny         1.8.0   2023-11-17 [1] CRAN (R 4.3.0)
+ stringi       1.8.3   2023-12-11 [1] CRAN (R 4.3.0)
+ stringr       1.5.1   2023-11-14 [1] CRAN (R 4.3.0)
+ tibble        3.2.1   2023-03-20 [1] CRAN (R 4.3.0)
+ tidyselect    1.2.0   2022-10-10 [1] CRAN (R 4.3.0)
+ urlchecker    1.0.1   2021-11-30 [1] CRAN (R 4.3.0)
+ usethis     * 2.2.3   2024-02-19 [1] CRAN (R 4.3.2)
+ utf8          1.2.4   2023-10-22 [1] CRAN (R 4.3.0)
+ vctrs         0.6.5   2023-12-01 [1] CRAN (R 4.3.0)
+ withr         3.0.0   2024-01-16 [1] CRAN (R 4.3.0)
+ xfun          0.43    2024-03-25 [1] CRAN (R 4.3.2)
+ xtable        1.8-4   2019-04-21 [1] CRAN (R 4.3.0)
+ yaml          2.3.8   2023-12-11 [1] CRAN (R 4.3.0)
+
+ [1] /Library/Frameworks/R.framework/Versions/4.3-x86_64/Resources/library
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>biology</category>
+  <guid>https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/</guid>
+  <pubDate>Wed, 24 Apr 2024 00:00:00 GMT</pubDate>
+  <media:content url="https://www.robwiederstein.org/posts/2024-04-24-exploratory-analysis-of-red-tides-in-southwest-florida/thumb.webp" medium="image" type="image/webp"/>
+</item>
+<item>
   <title>Predicting Building Energy Usage</title>
   <dc:creator>Rob Wiederstein</dc:creator>
   <link>https://www.robwiederstein.org/posts/2023-01-18-predicting-building-energy-usage/</link>
@@ -8878,218 +9300,6 @@ D. Robinson and J. Silge, <em>Tidytext: Text mining using dplyr, ggplot2, and ot
   <guid>https://www.robwiederstein.org/posts/2022-10-19-multilingual-letter-frequency-in-literature/</guid>
   <pubDate>Wed, 19 Oct 2022 00:00:00 GMT</pubDate>
   <media:content url="https://www.robwiederstein.org/posts/2022-10-19-multilingual-letter-frequency-in-literature/thumb.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-  <title>A Zotero and Rmarkdown Workflow</title>
-  <dc:creator>Rob Wiederstein</dc:creator>
-  <link>https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/feature.webp" class="img-fluid figure-img" alt="rmarkdown plus zotero"></p>
-<figcaption>Rmarkdown plus Zotero</figcaption>
-</figure>
-</div>
-<section id="overview" class="level1">
-<h1>Overview</h1>
-<p>You can use Rmarkdown to generate LaTeK documents and Zotero to track your citations. You need a working download of Zotero along with the add-in “Better Bibtex for Zotero”. I use the IDE Rstudio for R. You’ll need to install the “citr” and “rmarkdown” packages. Once you have these prerequisites, this post explains a possible workflow. I’d recommend and largely followed the <a href="https://bookdown.org/yihui/rmarkdown-cookbook/">“R Markdown Cookbook”</a> for inserting a bibliography.</p>
-</section>
-<section id="create-rmarkdown-document" class="level1">
-<h1>Create Rmarkdown document</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/create-rmarkdown.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="704"></p>
-</section>
-<section id="set-output" class="level1">
-<h1>Set Output</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/set-output-pdf.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="525"></p>
-</section>
-<section id="insert-yaml" class="level1">
-<h1>Insert YAML</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/insert-yaml.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="698"></p>
-</section>
-<section id="insert-markdown" class="level1">
-<h1>Insert Markdown</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/insert-markdown.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="700"></p>
-</section>
-<section id="export-zotero-collection" class="level1">
-<h1>Export Zotero Collection</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/export-zotero-collection.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="611"></p>
-</section>
-<section id="export-biblatex-format" class="level1">
-<h1>Export Biblatex Format</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/export-better-biblatex-format.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="416"></p>
-</section>
-<section id="download-zotero-style" class="level1">
-<h1>Download Zotero Style</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/download-csl-file.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="689"></p>
-</section>
-<section id="save-.csl-and-.bib-to-root" class="level1">
-<h1>Save <code>.csl</code> and <code>.bib</code> to root</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/bib-csl-in-root.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="609"></p>
-</section>
-<section id="trigger-citr-menu" class="level1">
-<h1>Trigger citr menu</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/citr-menu.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="616"></p>
-</section>
-<section id="insert-citation" class="level1">
-<h1>Insert Citation</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/citr-insert.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="617"></p>
-</section>
-<section id="document" class="level1">
-<h1>Document</h1>
-<p><img src="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/tufte-citation.webp" class="img-fluid" style="display: block; margin: auto;" loading="lazy" decoding="async" width="703"></p>
-</section>
-<section id="conclusion" class="level1">
-<h1>Conclusion</h1>
-<p>The post describes a workflow where journal articles can be annotated/highlighted in Zotero and then inserted into Rmarkdown documents. Once the documents are “knit,” a PDF is created using LaTeK typography.</p>
-</section>
-<section id="references" class="level1">
-<h1>References</h1>
-<div id="refs" class="references csl-bib-body">
-<div id="ref-R-base" class="csl-entry">
-<div class="csl-left-margin">
-[1]
-</div>
-<div class="csl-right-inline">
-R Core Team, <em>R: A language and environment for statistical computing</em>. Vienna, Austria: R Foundation for Statistical Computing, 2022 [Online]. Available: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>
-</div>
-</div>
-<div id="ref-R-blogdown" class="csl-entry">
-<div class="csl-left-margin">
-[2]
-</div>
-<div class="csl-right-inline">
-Y. Xie, C. Dervieux, and A. Presmanes Hill, <em>Blogdown: Create blogs and websites with r markdown</em>. 2022 [Online]. Available: <a href="https://CRAN.R-project.org/package=blogdown" class="uri">https://CRAN.R-project.org/package=blogdown</a>
-</div>
-</div>
-<div id="ref-R-citr" class="csl-entry">
-<div class="csl-left-margin">
-[3]
-</div>
-<div class="csl-right-inline">
-F. Aust, <em>Citr: RStudio add-in to insert markdown citations</em>. 2019 [Online]. Available: <a href="https://github.com/crsh/citr" class="uri">https://github.com/crsh/citr</a>
-</div>
-</div>
-<div id="ref-R-rmarkdown" class="csl-entry">
-<div class="csl-left-margin">
-[4]
-</div>
-<div class="csl-right-inline">
-J. Allaire <em>et al.</em>, <em>Rmarkdown: Dynamic documents for r</em>. 2022 [Online]. Available: <a href="https://CRAN.R-project.org/package=rmarkdown" class="uri">https://CRAN.R-project.org/package=rmarkdown</a>
-</div>
-</div>
-</div>
-</section>
-<section id="disclaimer" class="level1">
-<h1>Disclaimer</h1>
-<p>The views, analysis and conclusions presented within this paper represent the author’s alone and not of any other person, organization or government entity. While I have made every reasonable effort to ensure that the information in this article was correct, it will nonetheless contain errors, inaccuracies and inconsistencies. It is a working paper subject to revision without notice as additional information becomes available. Any liability is disclaimed as to any party for any loss, damage, or disruption caused by errors or omissions, whether such errors or omissions result from negligence, accident, or any other cause. The author(s) received no financial support for the research, authorship, and/or publication of this article.</p>
-</section>
-<section id="reproducibility" class="level1">
-<h1>Reproducibility</h1>
-<pre><code>─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
- setting  value
- version  R version 4.1.3 (2022-03-10)
- os       macOS Big Sur/Monterey 10.16
- system   x86_64, darwin17.0
- ui       X11
- language (EN)
- collate  en_US.UTF-8
- ctype    en_US.UTF-8
- tz       America/New_York
- date     2022-09-10
- pandoc   2.18 @ /Applications/RStudio.app/Contents/MacOS/quarto/bin/tools/ (via rmarkdown)
-
-─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
- package     * version    date (UTC) lib source
- assertthat    0.2.1      2019-03-21 [1] CRAN (R 4.1.0)
- blogdown    * 1.11       2022-08-09 [1] CRAN (R 4.1.2)
- bookdown      0.28       2022-08-09 [1] CRAN (R 4.1.2)
- bslib         0.4.0.9000 2022-08-26 [1] Github (rstudio/bslib@fa2e03c)
- cachem        1.0.6      2021-08-19 [1] CRAN (R 4.1.0)
- callr         3.7.2      2022-08-22 [1] CRAN (R 4.1.2)
- cli           3.3.0      2022-04-25 [1] CRAN (R 4.1.2)
- codetools     0.2-18     2020-11-04 [1] CRAN (R 4.1.3)
- colorspace    2.0-3      2022-02-21 [1] CRAN (R 4.1.2)
- crayon        1.5.1      2022-03-26 [1] CRAN (R 4.1.0)
- DBI           1.1.3      2022-06-18 [1] CRAN (R 4.1.2)
- devtools    * 2.4.4      2022-07-20 [1] CRAN (R 4.1.2)
- digest        0.6.29     2021-12-01 [1] CRAN (R 4.1.0)
- dplyr         1.0.9      2022-04-28 [1] CRAN (R 4.1.2)
- ellipsis      0.3.2      2021-04-29 [1] CRAN (R 4.1.0)
- evaluate      0.16       2022-08-09 [1] CRAN (R 4.1.2)
- fansi         1.0.3      2022-03-24 [1] CRAN (R 4.1.2)
- fastmap       1.1.0      2021-01-25 [1] CRAN (R 4.1.0)
- fs            1.5.2      2021-12-08 [1] CRAN (R 4.1.0)
- generics      0.1.3      2022-07-05 [1] CRAN (R 4.1.2)
- ggplot2     * 3.3.6      2022-05-03 [1] CRAN (R 4.1.2)
- ggthemes    * 4.2.4      2021-01-20 [1] CRAN (R 4.1.0)
- glue          1.6.2      2022-02-24 [1] CRAN (R 4.1.2)
- gtable        0.3.0      2019-03-25 [1] CRAN (R 4.1.0)
- highr         0.9        2021-04-16 [1] CRAN (R 4.1.0)
- htmltools     0.5.3      2022-07-18 [1] CRAN (R 4.1.2)
- htmlwidgets   1.5.4      2021-09-08 [1] CRAN (R 4.1.0)
- httpuv        1.6.5      2022-01-05 [1] CRAN (R 4.1.2)
- jquerylib     0.1.4      2021-04-26 [1] CRAN (R 4.1.0)
- jsonlite      1.8.0      2022-02-22 [1] CRAN (R 4.1.2)
- knitr         1.40       2022-08-24 [1] CRAN (R 4.1.3)
- later         1.3.0      2021-08-18 [1] CRAN (R 4.1.0)
- lifecycle     1.0.1      2021-09-24 [1] CRAN (R 4.1.0)
- magrittr      2.0.3      2022-03-30 [1] CRAN (R 4.1.2)
- memoise       2.0.1      2021-11-26 [1] CRAN (R 4.1.0)
- mime          0.12       2021-09-28 [1] CRAN (R 4.1.0)
- miniUI        0.1.1.1    2018-05-18 [1] CRAN (R 4.1.0)
- munsell       0.5.0      2018-06-12 [1] CRAN (R 4.1.0)
- pillar        1.8.1      2022-08-19 [1] CRAN (R 4.1.2)
- pkgbuild      1.3.1      2021-12-20 [1] CRAN (R 4.1.0)
- pkgconfig     2.0.3      2019-09-22 [1] CRAN (R 4.1.0)
- pkgload       1.3.0      2022-06-27 [1] CRAN (R 4.1.2)
- png           0.1-7      2013-12-03 [1] CRAN (R 4.1.0)
- prettyunits   1.1.1      2020-01-24 [1] CRAN (R 4.1.0)
- processx      3.7.0      2022-07-07 [1] CRAN (R 4.1.2)
- profvis       0.3.7      2020-11-02 [1] CRAN (R 4.1.0)
- promises      1.2.0.1    2021-02-11 [1] CRAN (R 4.1.0)
- ps            1.7.1      2022-06-18 [1] CRAN (R 4.1.2)
- purrr         0.3.4      2020-04-17 [1] CRAN (R 4.1.0)
- R6            2.5.1      2021-08-19 [1] CRAN (R 4.1.0)
- Rcpp          1.0.9      2022-07-08 [1] CRAN (R 4.1.2)
- remotes       2.4.2      2021-11-30 [1] CRAN (R 4.1.0)
- rlang         1.0.4      2022-07-12 [1] CRAN (R 4.1.2)
- rmarkdown     2.16       2022-08-24 [1] CRAN (R 4.1.3)
- rstudioapi    0.14       2022-08-22 [1] CRAN (R 4.1.2)
- sass          0.4.2      2022-07-16 [1] CRAN (R 4.1.2)
- scales        1.2.1      2022-08-20 [1] CRAN (R 4.1.2)
- sessioninfo   1.2.2      2021-12-06 [1] CRAN (R 4.1.0)
- shiny         1.7.2      2022-07-19 [1] CRAN (R 4.1.2)
- stringi       1.7.8      2022-07-11 [1] CRAN (R 4.1.2)
- stringr       1.4.1      2022-08-20 [1] CRAN (R 4.1.2)
- tibble        3.1.8      2022-07-22 [1] CRAN (R 4.1.2)
- tidyselect    1.1.2      2022-02-21 [1] CRAN (R 4.1.2)
- urlchecker    1.0.1      2021-11-30 [1] CRAN (R 4.1.0)
- usethis     * 2.1.6      2022-05-25 [1] CRAN (R 4.1.2)
- utf8          1.2.2      2021-07-24 [1] CRAN (R 4.1.0)
- vctrs         0.4.1      2022-04-13 [1] CRAN (R 4.1.2)
- withr         2.5.0      2022-03-03 [1] CRAN (R 4.1.0)
- xfun          0.32       2022-08-10 [1] CRAN (R 4.1.2)
- xtable        1.8-4      2019-04-21 [1] CRAN (R 4.1.0)
- yaml          2.3.5      2022-02-21 [1] CRAN (R 4.1.2)
-
- [1] /Library/Frameworks/R.framework/Versions/4.1/Resources/library
-
-──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>Zotero</category>
-  <guid>https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/</guid>
-  <pubDate>Sat, 10 Sep 2022 00:00:00 GMT</pubDate>
-  <media:content url="https://www.robwiederstein.org/posts/2022-09-10-a-zotero-and-rmarkdown-workflow/thumb.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
